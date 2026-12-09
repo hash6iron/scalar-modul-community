@@ -9,7 +9,7 @@
 
 Calculation sheets (MODUL) for **SCALAR**, the scientific calculator firmware for the ClockworkPi PicoCalc, created and shared by the community.
 
-**New to SCALAR?** Get it on itch.io: ITCH_URL
+**New to SCALAR?** Get it on itch.io: [scalarcalc.itch.io/scalar](https://scalarcalc.itch.io/scalar)
 
 ## Get modules
 
@@ -39,7 +39,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Hojas de cálculo MODUL para **SCALAR**, el firmware de calculadora científica para la ClockworkPi PicoCalc, creadas y compartidas por la comunidad.
 
-**¿No conoces SCALAR?** Consíguelo en itch.io: ITCH_URL
+**¿No conoces SCALAR?** Consíguelo en itch.io: [scalarcalc.itch.io/scalar](https://scalarcalc.itch.io/scalar)
 
 ## Descargar módulos
 
