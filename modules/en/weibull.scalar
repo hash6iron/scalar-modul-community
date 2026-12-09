@@ -1,7 +1,7 @@
 #SCALAR-MODULE: 2
 #MODULE: Weibull reliability
 #CATEGORY: Statistics and quality
-IMAGE img/banera.bmp
+IMAGE img/bathtub.bmp
 TEXT Reliability, failure rate, mean life, preventive replacement and series or parallel systems.
 H Data
 FIELD be|Shape β||2|0.2|20

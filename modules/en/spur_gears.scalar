@@ -1,0 +1,49 @@
+#SCALAR-MODULE: 2
+#MODULE: Spur gears
+#CATEGORY: Mechanics
+IMAGE img/gear.bmp
+TEXT Geometry, speeds, forces and bending stress (Lewis) of a pair of 20° spur gears.
+H Data
+FIELD m|Module|mm|2|0.1|100
+FIELD za|Pinion teeth z1||18|12|300
+FIELD zb|Gear teeth z2||45|12|1000
+FIELD b|Face width|mm|20|0.5|2000
+FIELD P|Power|kW|1.5|0.0001|100000
+FIELD na|Pinion speed|rpm|1450|0.01|100000
+FIELD re|Efficiency|%|98|10|100
+FIELD sa|Allowable stress|MPa|180|1|2000
+BUTTON CALC|CALCULATE
+RESULTS
+LET da|m*za
+LET db|m*zb
+LET i|zb/za
+LET Ta|P*1000*60/(2*pi*na)
+LET v|pi*da*na/60000
+LET Ft|2000*Ta/da
+LET Fr|Ft*tan(20*pi/180)
+LET Y|0.154-0.912/za
+LET Kv|(6+v)/6
+LET s|Ft*Kv/(b*m*pi*Y)
+H Geometry
+OUT Pitch diameter d1|da|mm
+OUT Pitch diameter d2|db|mm
+OUT Pinion outside diameter|da+2*m|mm
+OUT Centre distance|(da+db)/2|mm
+OUT Gear ratio|i||5
+H Kinematics and forces
+OUT Gear speed|na/i|rpm
+OUT Pinion torque|Ta|N·m
+OUT Gear torque|Ta*i*re/100|N·m
+OUT Pitch line velocity|v|m/s
+OUT Tangential force|Ft|N
+OUT Radial force|Fr|N
+H Strength
+FORMULA σ = Ft·Kv/(b·m·π·y)
+OUT Lewis factor y|Y||4
+OUT Bending stress|s|MPa
+OK ?s<=sa|Withstands: factor {sa/s:3}.
+WARN ?s>sa|Fails: increase the module or the width ({s/sa*b:3} mm).
+WARN ?za<17|Fewer than 17 teeth: risk of undercut without correction.
+PLOT Stress (MPa) vs face width|Ft*Kv/(x*m*pi*Y);sa|b/2|2*b|b (mm)|stress;allowable
+MARK b|s|
+#END-MODULE

@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Line: voltage drop
+#CATEGORY: Electricity
+IMAGE img/line.bmp
+TEXT Voltage drop and cross-section of a low-voltage line, without reactance (valid up to 120 mm²).
+H Data
+CHOICE si|System|1|Single-phase 230 V=1|Three-phase 400 V=3
+FIELD P|Power|W|5750|1|10M
+FIELD fp|Power factor||0.9|0.1|1
+FIELD L|Line length|m|30|0.1|100000
+FIELD S|Chosen cross-section|mm²|6|0.5|1000
+CHOICE ga|Conductor|2|Cu 20 °C=58|Cu 70 °C=48|Cu 90 °C=44|Al 70 °C=30
+FIELD cm|Maximum drop|%|3|0.1|20
+BUTTON CALC|CALCULATE
+RESULTS
+LET tr|u(si-2)
+LET U|230+170*tr
+LET ki|1+tr*(sqrt(3)-1)
+LET I|P/(ki*U*fp)
+LET dv|(2-tr)*P*L/(ga*S*U)
+LET pc|100*dv/U
+LET Sm|(2-tr)*P*L/(ga*U*U*cm/100)
+H Results
+FORMULA S = k·P·L / (γ·e·U),  k = 2 or 1
+OUT Current|I|A
+OUT Voltage drop|dv|V
+OUT Voltage drop|pc|%|4
+OUT Minimum section for the drop|Sm|mm²
+OUT Current density|I/S|A/mm²|4
+OUT Line losses|(2+tr)*L/(ga*S)*I^2|W
+OK ?pc<=cm|Complies: {pc:3} % against {cm:3} % allowed.
+WARN ?pc>cm|Does not comply: {pc:3} %. Use at least {Sm:4} mm² (next standard size).
+TEXT Check the current-carrying capacity for the installation separately.
+PLOT Drop (%) vs length|100*(2-tr)*P*x/(ga*S*U*U);cm|0|2*L|L (m)|drop;limit
+MARK L|pc|
+TABLE By cross-section|S (mm²)|2.5|25|10|drop (%)=100*(2-tr)*P*L/(ga*x*U*U);A/mm²=I/x
+#END-MODULE

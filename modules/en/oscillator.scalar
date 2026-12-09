@@ -1,0 +1,39 @@
+#SCALAR-MODULE: 2
+#MODULE: Mass-spring oscillator
+#CATEGORY: Physics
+IMAGE img/spring.bmp
+TEXT Free vibration of a mass with spring and damper, released from x0 with velocity v0.
+H Data
+FIELD m|Mass m|kg|2|0.000001|1M
+FIELD k|Stiffness k|N/m|200|0.000001|1G
+FIELD c|Damping c|N·s/m|6|0|1M
+FIELD x0|Initial position x0|m|0.1|-1000|1000
+FIELD v0|Initial velocity v0|m/s|0|-1000|1000
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET wn|sqrt(k/m)
+LET ze|c/(2*sqrt(k*m))
+LET wd|wn*sqrt(abs(1-ze^2))
+H Parameters
+FORMULA m·x'' + c·x' + k·x = 0
+OUT Natural frequency ωn|wn|rad/s
+OUT Natural frequency|wn/(2*pi)|Hz
+OUT Damping ratio|ze||4
+OUT Critical damping|2*sqrt(k*m)|N·s/m
+OK ?ze<1|Underdamped: oscillates at {wd/(2*pi):4} Hz and the amplitude decays.
+WARN ?ze>=1|Critically damped or overdamped: returns without oscillating.
+LET w1|max(wd,0.000001*wn)
+LET os|u(1-ze)
+LET B|(v0+ze*wn*x0)/w1
+LET T|6/(max(ze,0.05)*wn)
+LET Tf|min(T,12*pi/wn)
+FN ee|exp(-ze*wn*x)
+FN cc|os*cos(w1*x)+(1-os)*cosh(min(w1*x,300))
+FN ss|os*sin(w1*x)+(1-os)*sinh(min(w1*x,300))
+H Response
+PLOT Position x(t) (m)|ee*(x0*cc+B*ss)|0|Tf|t (s)
+OUT Initial energy|k*x0^2/2+m*v0^2/2|J
+OUT Logarithmic decrement|os*2*pi*ze/sqrt(max(1-ze^2,0.000001))||4
+OUT 2 % settling time|4/max(ze*wn,0.000000001)|s
+#END-MODULE

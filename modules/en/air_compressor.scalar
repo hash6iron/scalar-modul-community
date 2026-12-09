@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Compressor and air receiver
+#CATEGORY: Pneumatics
+IMAGE img/compressor.bmp
+TEXT Filling time, compression power and starts per hour of a compressed air system.
+H Data
+FIELD q|Compressor flow|Nl/min|600|0.1|1M
+FIELD V|Receiver volume|l|300|0.1|1M
+FIELD pa|Cut-in pressure|bar|6|0|100
+FIELD pb|Cut-out pressure|bar|8|0.01|100
+FIELD c|Consumption|Nl/min|250|0|1M
+FIELD n|Polytropic exponent||1.3|1.01|1.5
+FIELD et|Overall efficiency|%|65|10|100
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK pb>pa|The cut-out pressure must be higher
+CHECK q>c|The compressor does not cover the consumption
+LET p0|1.01325
+LET Va|V*(pb-pa)/p0
+LET t0|V*pb/p0/q
+LET tm|Va/(q-c)
+LET tp|Va/max(c,0.000001)
+LET rc|(pb+p0)/p0
+LET W|q/60000*p0*100000*n/(n-1)*(rc^((n-1)/n)-1)/1000
+H Receiver
+OUT Usable air between pressures|Va|Nl
+OUT First fill with no consumption|t0|min
+OUT Running time|tm|min
+OUT Stopped time|min(tp,1000000)|min
+OUT Starts per hour|60/(tm+tp)||4
+WARN ?60/(tm+tp)>15|Too many starts (over 15 per hour): use a larger receiver.
+H Compression
+OUT Compression ratio|rc||4
+OUT Theoretical power|W|kW
+OUT Electrical power|W*100/et|kW
+OUT Energy per Nm³|W*100/et/(q*0.06)|kWh
+OUT Outlet temperature (20 °C)|293.15*rc^((n-1)/n)-273.15|°C
+PLOT Pressure during first fill (bar)|min(x*q*p0/V,pb)|0|1.2*t0|t (min)
+MARK t0|pb|cut-out
+#END-MODULE

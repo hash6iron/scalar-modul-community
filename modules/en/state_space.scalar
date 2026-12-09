@@ -1,0 +1,53 @@
+#SCALAR-MODULE: 2
+#MODULE: State space and observer
+#CATEGORY: Control
+IMAGE img/loop.bmp
+TEXT State feedback and Luenberger observer for an axis: x1' = x2, x2' = -b·x2 + k·u. Only the position x1 is measured.
+H Plant
+FIELD k|Gain k||4|-1M|1M
+FIELD b|Friction b|1/s|0.5|0|1M
+H Design
+FIELD wn|Control frequency|rad/s|3|0.0001|100000
+FIELD ze|Damping||0.8|0.1|2
+FIELD fo|Observer: speed (times)||4|1|20
+FIELD um|Action limit ±||10|0.000001|1G
+FIELD r|Position setpoint||1|-1M|1M
+FIELD x0|Initial observer error||0.3|-1M|1M
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK abs(k)>0|The plant is not controllable with k = 0
+LET K1|wn^2/k
+LET K2|(2*ze*wn-b)/k
+LET wo|fo*wn
+LET L1|2*ze*wo-b
+LET L2|wo^2-b*L1
+H Gains
+FORMULA u = K1·(r - x1) - K2·x2
+OUT K1|K1|
+OUT K2|K2|
+OUT Observer L1|L1|
+OUT Observer L2|L2|
+OUT Controllability determinant|-k^2|
+OUT Observability determinant|1|
+LET dt|0.04/wo
+LET T|min(10/(ze*wn),1500*dt)
+LET xa|0
+LET xb|0
+LET ha|x0
+LET hb|0
+LET pk|0
+STEP c|max(-um,min(um,K1*(r-ha)-K2*hb))
+STEP er|xa-ha
+STEP na|xa+dt*xb
+STEP xb|xb+dt*(k*c-b*xb)
+STEP xa|na
+STEP nh|ha+dt*(hb+L1*er)
+STEP hb|hb+dt*(k*c-b*hb+L2*er)
+STEP ha|nh
+STEP pk|max(pk,xa/(r+0.000000001))
+SIM Real and estimated position|xa;ha;r|dt|T/dt|t (s)|real;estim.;r
+OUT Overshoot|100*max(pk-1,0)|%|4
+OUT Final error|r-xa|
+OUT Final estimation error|xa-ha|
+#END-MODULE

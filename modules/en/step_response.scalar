@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Step response
+#CATEGORY: Control
+IMAGE img/step.bmp
+TEXT Time-domain specifications of a system G(s) = K·ωn²/(s² + 2ζωn·s + ωn²) for a step input.
+H Data
+FIELD K|Gain K||1|-1M|1M
+FIELD wn|Natural frequency ωn|rad/s|5|0.000001|1M
+FIELD ze|Damping ζ||0.4|0.01|5
+FIELD A|Step amplitude||1|-1M|1M
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET os|u(0.9999-ze)
+LET q|sqrt(max(abs(1-ze^2),0.0001))
+LET wd|wn*q
+LET Mp|os*exp(-pi*ze/q)
+LET yf|K*A
+LET sl|max(ze-(1-os)*q,0.0001)*wn
+H Specifications
+OK ?ze<1|Underdamped: oscillates before settling.
+BOX ?ze>=1|Overdamped or critical: no overshoot.
+OUT Final value|yf|
+OUT Overshoot Mp|100*Mp|%|4
+OUT Peak value|yf*(1+Mp)|
+OUT Peak time|os*pi/wd|s
+OUT Rise time (0-100 %)|os*(pi-acos(min(ze,1)))/wd|s
+OUT 2 % settling|4/sl|s
+OUT 5 % settling|3/sl|s
+OUT Bandwidth|wn*sqrt(1-2*ze^2+sqrt(4*ze^4-4*ze^2+2))|rad/s
+OUT Resonant peak|1/(2*ze*sqrt(max(1-ze^2,0.0001)))||4
+H Poles
+OUT Real part|-ze*wn|rad/s
+OUT Imaginary part|os*wd|rad/s
+FN ex|exp(-min(ze*wn*x,300))
+FN ar|min(wd*x,300)
+FN c|os*cos(ar)+(1-os)*cosh(ar)
+FN s|os*sin(ar)+(1-os)*sinh(ar)
+PLOT Response y(t)|yf*(1-ex*(c+ze/q*s));yf|0|6/sl|t (s)|output;final
+MARK os*pi/wd|os*yf*(1+Mp)|peak
+#END-MODULE

@@ -1,0 +1,34 @@
+#SCALAR-MODULE: 2
+#MODULE: Galvanic cell (Nernst)
+#CATEGORY: Chemistry
+IMAGE img/cell.bmp
+TEXT Electromotive force of a cell with metal electrodes and any concentrations.
+H Data
+CHOICE Ea|Anode|1|Zn=-0.7618|Fe=-0.447|Mg=-2.372|Al=-1.662|Ni=-0.257|Pb=-0.1262
+CHOICE Ec|Cathode|1|Cu=0.3419|Ag=0.7996|Pb=-0.1262|Ni=-0.257|Au=1.498
+FIELD za|Anode electrons||2|1|4
+FIELD zc|Cathode electrons||2|1|4
+FIELD ca|[Ion] at the anode|mol/l|0.1|1f|20
+FIELD cc|[Ion] at the cathode|mol/l|1|1f|20
+FIELD tc|Temperature|°C|25|-50|200
+BUTTON CALC|CALCULATE
+RESULTS
+LET T|tc+273.15
+LET kk|8.314462618*T/96485.33212
+LET E0|Ec-Ea
+LET Eq|E0-kk*(ln(ca)/za-ln(cc)/zc)
+LET zr|max(za,zc)/min(za,zc)
+LET zi|u(floor(zr)+0.000001-zr)
+LET n|zi*max(za,zc)+(1-zi)*za*zc
+H Results
+FORMULA E = E0 - (RT/nF)·ln Q
+OUT Standard potential|E0|V
+OUT Electromotive force E|Eq|V
+OUT Gibbs energy ΔG|-n*96.48533212*Eq|kJ
+OUT Equilibrium log K|n*E0/(kk*ln(10))||5
+OK ?Eq>0|Spontaneous reaction: it works as a cell.
+WARN ?Eq<=0|Not spontaneous: the electrodes would have to be swapped (electrolysis).
+TEXT ΔG and K refer to {n} electrons.
+PLOT E vs log[ion] at the cathode (V)|E0-kk*(ln(ca)/za-x*ln(10)/zc)|-6|1|log c
+MARK log(cc)|Eq|current
+#END-MODULE

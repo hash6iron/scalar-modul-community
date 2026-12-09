@@ -1,0 +1,35 @@
+#SCALAR-MODULE: 2
+#MODULE: Preparing solutions
+#CATEGORY: Chemistry
+IMAGE img/solution.bmp
+TEXT Mass of solute needed to prepare a solution, or volume to take from a concentrated commercial one.
+H Data
+CHOICE Ms|Solute|1|NaCl=58.44|NaOH=40|KOH=56.11|HCl=36.46|H2SO4=98.08|HNO3=63.01|Glucose=180.16|CuSO4·5H2O=249.69
+FIELD c|Final concentration|mol/l|0.5|1u|50
+FIELD V|Final volume|ml|250|0.01|1M
+FIELD pu|Solute purity|%|98|0.1|100
+FIELD de|Density (if liquid)|g/ml|1.84|0.1|20
+FIELD ve|Volume of it to dilute|ml|10|0|1M
+FIELD Vf|Volume after dilution|ml|100|0.01|1M
+BUTTON CALC|CALCULATE
+RESULTS
+LET nm|c*V/1000
+LET mp|nm*Ms
+LET mr|mp*100/pu
+LET Cm|10*pu*de/Ms
+H Solid solute
+FORMULA m = c·V·M / purity
+OUT Amount of substance|nm|mol
+OUT Pure mass|mp|g
+OUT Mass to weigh|mr|g
+H Concentrated liquid solute
+OUT Commercial concentration|Cm|mol/l
+OUT Volume to take|1000*nm/Cm|ml
+WARN ?Cm<c|The commercial solution is less concentrated than required.
+H Diluting the prepared solution
+CHECK Vf>=ve|The final volume must exceed the volume taken
+OUT Concentration after dilution|c*ve/Vf|mol/l
+BOX By mass: {mp/V*1000:4} g/l of {Ms:5} g/mol.
+PLOT Concentration on dilution (mol/l)|c*ve/x|max(ve,0.01)|max(10*ve,Vf)|final V (ml)
+MARK Vf|c*ve/Vf|
+#END-MODULE

@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Gaussian laser beam
+#CATEGORY: Optics and acoustics
+IMAGE img/beam.bmp
+TEXT Gaussian beam propagation, intensity, focusing with a lens and approximate eye-safe distance.
+H Data
+FIELD la|Wavelength|nm|532|1|1M
+FIELD w0|Waist radius w0|mm|0.5|0.0001|10000
+FIELD M2|Beam quality M²||1.1|1|1000
+FIELD P|Power|mW|5|0.000001|1G
+FIELD z|Distance|m|20|0|1G
+FIELD f|Lens focal length|mm|100|0.1|100000
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET l|la*0.000001
+LET zr|pi*w0^2/(M2*l)/1000
+LET w|w0*sqrt(1+(z/zr)^2)
+LET th|M2*l/(pi*w0)
+LET wf|M2*l*f/(pi*w0)
+LET I0|2*P/(pi*w0^2)
+H Propagation
+FORMULA w(z) = w0·√(1 + (z/zR)²)
+OUT Rayleigh range|zr|m
+OUT Divergence (half-angle)|th*1000|mrad
+OUT Radius at {z} m|w|mm
+OUT Diameter at {z} m|2*w|mm
+OUT Radius of curvature|z+zr^2/max(z,0.000001)|m
+H Intensity
+OUT At the waist|I0*0.1|W/cm²
+OUT At {z} m|2*P/(pi*w^2)*0.1|W/cm²
+H With the lens
+OUT Focal spot radius|wf*1000|µm
+OUT Depth of focus|2*pi*wf^2/(M2*l)|mm
+OUT Intensity at focus|2*P/(pi*wf^2)*0.1|W/cm²
+BOX ?P<=1|Class 2 power or lower (if visible).
+WARN ?P>5|Over 5 mW: eye hazard, wear protection.
+PLOT Beam radius (mm)|w0*sqrt(1+(x/zr)^2)|0|max(2*z,3*zr)|z (m)
+MARK z|w|
+#END-MODULE

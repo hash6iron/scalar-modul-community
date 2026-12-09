@@ -1,7 +1,7 @@
 #SCALAR-MODULE: 2
 #MODULE: Traffic: Erlang B and C
 #CATEGORY: Networks
-IMAGE img/colas.bmp
+IMAGE img/queues.bmp
 TEXT Sizing lines or agents: blocking probability (Erlang B) and waiting probability (Erlang C).
 H Data
 FIELD la|Calls per hour||120|0.0001|1M

@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Reinforced concrete beam
+#CATEGORY: Infrastructure
+IMAGE img/concrete.bmp
+TEXT Simple bending of a rectangular section with rectangular stress block (Eurocode 2, up to C50/60): required reinforcement and resisting moment.
+H Data
+FIELD b|Width b|mm|300|50|5000
+FIELD h|Total depth h|mm|500|80|5000
+FIELD r|Cover to bar centre|mm|50|10|500
+CHOICE fk|Concrete|2|C20=20|C25=25|C30=30|C35=35|C40=40|C50=50
+CHOICE fy|Steel|2|B400=400|B500=500
+FIELD Md|Design moment|kN·m|150|0.01|100000
+FIELD n|Number of bars||5|1|100
+FIELD ph|Bar diameter|mm|16|5|50
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK r<h/2|The cover is too large
+LET d|h-r
+LET fc|fk/1.5
+LET fd|fy/1.15
+LET mu|Md*1000000/(b*d^2*fc)
+LET As|n*pi*ph^2/4
+CHECK mu<0.48|Section insufficient: increase the depth
+LET w|1-sqrt(1-2*mu)
+LET An|w*b*d*fc/fd
+LET xn|w*d/0.8
+LET am|max(0.26*0.3*fk^(2/3)/fy,0.0013)*b*d
+LET xr|As*fd/(0.8*b*fc)
+LET MR|As*fd*(d-0.4*xr)/1000000
+H Required reinforcement
+FORMULA μ = Md/(b·d²·fcd)   ω = 1 - √(1 - 2μ)
+OUT Effective depth|d|mm
+OUT Reduced moment μ|mu||4
+OUT Neutral axis depth|xn|mm
+OUT Required steel area|An|mm²
+OUT Minimum steel area|am|mm²
+WARN ?xn>0.45*d|Deep neutral axis (x/d over 0.45): low ductility.
+H With the chosen bars
+OUT Steel area provided|As|mm²
+OUT Resisting moment|MR|kN·m
+OK ?As>=max(An,am)|The reinforcement is sufficient.
+WARN ?As<max(An,am)|Not enough reinforcement.
+OUT Clear spacing between bars|(b-2*r-(n-1)*ph)/max(n-1,1)|mm
+FN xx|x*fd/(0.8*b*fc)
+PLOT Resisting moment (kN·m)|x*fd*(d-0.4*xx)/1000000|0|2*max(An,As)|As (mm²)
+MARK As|MR|current
+MARK An|Md|required
+#END-MODULE

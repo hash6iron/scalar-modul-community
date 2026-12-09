@@ -1,0 +1,490 @@
+{
+ "active_filter.scalar": {
+  "old": "filtro_activo.scalar",
+  "sha256": "2e35c5ab8f2097da79fcd09e6129703be9a049f784819300c59d38c38c4d4ba3"
+ },
+ "air_compressor.scalar": {
+  "old": "compresor_deposito.scalar",
+  "sha256": "3858bd841dfb9f414edc83593985360196d00fa0f4c6d8f8aab3e33853b19e7e"
+ },
+ "aircraft_lift.scalar": {
+  "old": "ala_avion.scalar",
+  "sha256": "b0c47ad4aff2d4537b8ea92849b13ad72fb1d75717fb15edafbd7ef3124b71ee"
+ },
+ "area_coordinates.scalar": {
+  "old": "area_coordenadas.scalar",
+  "sha256": "e2cb2f4ac233e0a35ea9c420121c534d046116c83e44ff0f306d133da3f63af8"
+ },
+ "arm_forward.scalar": {
+  "old": "brazo_directa.scalar",
+  "sha256": "76b4493424dd82284b58ff3c23e48cdc10a267295780fbcc37b2b6213099aa71"
+ },
+ "arm_inverse.scalar": {
+  "old": "brazo_inversa.scalar",
+  "sha256": "72794ed06a6118d1330747122271b52137bf7c19f702868346e226379a29df32"
+ },
+ "arrhenius.scalar": {
+  "old": "arrhenius.scalar",
+  "sha256": "62e55e65e17cef80a90da2108c069921061a8de9988709243b7a8e8e9d1cd47d"
+ },
+ "asset_depreciation.scalar": {
+  "old": "amortizacion_activo.scalar",
+  "sha256": "b12e96ff450ab9ab51e24fbce6688df6fa4cb1dfbea87bdeb524c890a04f390d"
+ },
+ "beam_point_load.scalar": {
+  "old": "viga_puntual.scalar",
+  "sha256": "2d573e0c289bb2d942c63631e9e490e54921b7165aed87b4e2aa73590617659c"
+ },
+ "belt_drive.scalar": {
+  "old": "correa.scalar",
+  "sha256": "53b8b1538cdf203f9dbfd08a7657aed3613ba0840de235a2cbd5ba76461da068"
+ },
+ "bjt_bias.scalar": {
+  "old": "polarizacion_bjt.scalar",
+  "sha256": "d8713732e67c0b003b3870ec4731818eb733f07eb10b601f81526d840a4ad49e"
+ },
+ "black_scholes.scalar": {
+  "old": "black_scholes.scalar",
+  "sha256": "fd8407eaeab9451cc731cee30e3b9e29df8dd5e51d559571a8562261cb243a1c"
+ },
+ "bmi_energy.scalar": {
+  "old": "imc_energia.scalar",
+  "sha256": "7a75f0e32efb4588b5077ec220b45216ccd1f5e736b016a24de05eaebb7353f8"
+ },
+ "bode_nyquist.scalar": {
+  "old": "bode_nyquist.scalar",
+  "sha256": "f104a05c496db710ecbf1719c5b000b228659be2104bcd36709fab39531a1957"
+ },
+ "bolted_joint.scalar": {
+  "old": "union_atornillada.scalar",
+  "sha256": "4993fa41299a9156c4bc193ef3abeced74a8e0f73b0c601da38ace6f96eb2e9e"
+ },
+ "bond.scalar": {
+  "old": "bono.scalar",
+  "sha256": "f773d12ef1a9f5a98c1ee3446455c4ef52f8d8d3a79aa588797d4ad6dbc5346a"
+ },
+ "break_even.scalar": {
+  "old": "punto_muerto.scalar",
+  "sha256": "d6d078f1876336d082354b54e276e60f124c6a13a08069d4d19332581386a114"
+ },
+ "buck_converter.scalar": {
+  "old": "convertidor_buck.scalar",
+  "sha256": "455b420a9a03446de67e78e5f0c31c173b4266bd707d0fa9e076d09b02884341"
+ },
+ "buckling.scalar": {
+  "old": "pandeo.scalar",
+  "sha256": "09a31aebe17dc2a1245f2db4b1ff4c1f511fefd9fe59d87f4d30e15220730423"
+ },
+ "carbon_footprint.scalar": {
+  "old": "huella_carbono.scalar",
+  "sha256": "bcb8bb1eace9fb3e3886037c8b5229d5c2e38f5482fb3fbef1c3676d397612f1"
+ },
+ "carnot_cycle.scalar": {
+  "old": "ciclo_carnot.scalar",
+  "sha256": "aca73849e860c32853993da8ce59472269b02798507c8cf03bbc5d04d36402b9"
+ },
+ "concrete_beam.scalar": {
+  "old": "viga_hormigon.scalar",
+  "sha256": "6d7e71ab836f49bb1fe4a311ad1307f5566b10cbed2271a3af12e3a67dc8cc66"
+ },
+ "confidence_interval.scalar": {
+  "old": "intervalo_confianza.scalar",
+  "sha256": "5c72fcc01e55918dcf4db9bb8f14a718048c2b1a009d857ea75073d3b0eb9a2c"
+ },
+ "differential_robot.scalar": {
+  "old": "robot_diferencial.scalar",
+  "sha256": "1dd34719b316cf9dfe5e8250d0d950a75a6ae3299ff3c58135c107b5b221e9d7"
+ },
+ "diffraction.scalar": {
+  "old": "difraccion.scalar",
+  "sha256": "65adf128ecf000e81dcc84ce9e64e512e52b8eeb6d3dd89c5e3e65b5de5d6331"
+ },
+ "doppler.scalar": {
+  "old": "doppler.scalar",
+  "sha256": "ce9839a3184361606ae3b269ba4c987c1aa87fbfafb4bbf7e6757cd6d9dca9da"
+ },
+ "economic_order.scalar": {
+  "old": "lote_economico.scalar",
+  "sha256": "d56c842c1ed33310342667f0ace5c81ca6706d7d2a2e22cc02f2def8ccea7a06"
+ },
+ "erlang.scalar": {
+  "old": "erlang.scalar",
+  "sha256": "5624255d9604ecb4e833d9fa4c2a2303e3340461f095390bf92d69d09f694a79"
+ },
+ "fft_spectrum.scalar": {
+  "old": "fft_espectro.scalar",
+  "sha256": "fc2527038d1009c415a6b4c49f9bed879afda92ceba92ed03c316cbfbfef1e87"
+ },
+ "fir_filter.scalar": {
+  "old": "filtro_fir.scalar",
+  "sha256": "4e560463debc043830feef0db06771807ee124ad2715c0db7bf11bb4d4c936d6"
+ },
+ "footing.scalar": {
+  "old": "zapata.scalar",
+  "sha256": "09fa54542e6298cf1e19a2b957a9e8e18998ebc32ab2aba78ce02eaf78361679"
+ },
+ "gaussian_plume.scalar": {
+  "old": "dispersion_gauss.scalar",
+  "sha256": "ff4835b9d35fa3c9e8d79b4f035925c9aa8ac855c7771754e5e7e2c7096c9f9b"
+ },
+ "great_circle.scalar": {
+  "old": "ortodromica.scalar",
+  "sha256": "47c5bce086aed891d77bd699d90b809166541c55b672a09d3aa82bc591250e1e"
+ },
+ "heat_exchanger.scalar": {
+  "old": "intercambiador.scalar",
+  "sha256": "c463691e6ababb398d02bc876c350231eb9942507a6731ca5d97701fb742bb67"
+ },
+ "helical_spring.scalar": {
+  "old": "resorte_helicoidal.scalar",
+  "sha256": "140d5a6aac9cdb2c234b9b95056233d4ac7ca509f57a551141ccf3e19d7ebbcc"
+ },
+ "hohmann.scalar": {
+  "old": "hohmann.scalar",
+  "sha256": "dc45087e676bc948db5d8dee9068bdb01b54c477d8e36db89b26158a229671e4"
+ },
+ "hydraulic_press.scalar": {
+  "old": "prensa_hidraulica.scalar",
+  "sha256": "2b3969c114fc560ad37634c99517490def8c331203745cab51dec4a715d4440f"
+ },
+ "ideal_gas.scalar": {
+  "old": "gas_ideal.scalar",
+  "sha256": "c3f84c7294daf5f9b00e4907f1a5a0947f2fdd32bafb6d5eee0d6d2a334c09ce"
+ },
+ "iir_filter.scalar": {
+  "old": "filtro_iir.scalar",
+  "sha256": "58329b3765742ffed149c20455f78ce81337028fb6fd3de18faa971d814ff7ae"
+ },
+ "inclined_plane.scalar": {
+  "old": "plano_inclinado.scalar",
+  "sha256": "af8dfdf90348c8eca074b8bdcb37dbe3e57270afb41f5f26a0693ddff15f43aa"
+ },
+ "induction_motor.scalar": {
+  "old": "motor_asincrono.scalar",
+  "sha256": "83310d5cc6e3bf856f536273388124826a0309e8fe474b459c1ea2fc8fd69311"
+ },
+ "inverted_pendulum.scalar": {
+  "old": "pendulo_invertido.scalar",
+  "sha256": "aaf5cf23eff74ef2a56d3870ba2055ad3e7308e5c03a01a8b3d2f1ff1976e1d3"
+ },
+ "ipv4_subnet.scalar": {
+  "old": "subred_ipv4.scalar",
+  "sha256": "06ebf43f4e41d8ed70af3074dd15273c7414865b3875f9c7da5b31e8c92c2b1f"
+ },
+ "ipv6_plan.scalar": {
+  "old": "ipv6_plan.scalar",
+  "sha256": "2ce40ea44c7a946253fd7301a9da15f8a66bf43a2591d44744c7afee5149f737"
+ },
+ "kalman_filter.scalar": {
+  "old": "filtro_kalman.scalar",
+  "sha256": "cac203ef62ac43a366d5fad10c15ecb1ba3df070d298dbbae4f98d1e2a90f462"
+ },
+ "kepler.scalar": {
+  "old": "kepler.scalar",
+  "sha256": "a653acdceb4a5285be343b606e0c31e096175756f02bc768d96a61b61ec8c8f5"
+ },
+ "laser_beam.scalar": {
+  "old": "haz_laser.scalar",
+  "sha256": "d41e35971f895be386cc1a6f5d11916b34530825e5470579e4fd676c881b2fd7"
+ },
+ "led_resistor.scalar": {
+  "old": "led_resistencia.scalar",
+  "sha256": "8c78ddb8e9884ed243730d3414bef796d9070f54a8d0a0a0683da77db71223b3"
+ },
+ "level_control.scalar": {
+  "old": "control_nivel.scalar",
+  "sha256": "5072f7d94f1cf44d4afc1a514effb77567ea4c80ba08ea0eae51d347244efc3f"
+ },
+ "levelling.scalar": {
+  "old": "nivelacion.scalar",
+  "sha256": "0554ce6a2be1b85e62864d536267ce021d8148d64a9803d9ae437176c73d61ed"
+ },
+ "loan.scalar": {
+  "old": "prestamo.scalar",
+  "sha256": "e0bc9a5f454c4743f9492380ea17a7e1d53dc53e43a400564a7198b27c41cd14"
+ },
+ "manning_channel.scalar": {
+  "old": "canal_manning.scalar",
+  "sha256": "3806d455a0847c741d995913ae0978240f809079bb36467125a77ad7982aa3c7"
+ },
+ "microstrip.scalar": {
+  "old": "microtira.scalar",
+  "sha256": "8f7022d11bc73ebd94844b5712d2994c0272303cbdd83c8735dee74bb34d830b"
+ },
+ "modulation_ber.scalar": {
+  "old": "modulacion_ber.scalar",
+  "sha256": "286d258b623fd73c0d6e185bb0e390888552f0b995c91af5d1eea59d5eed2d70"
+ },
+ "mohr_circle.scalar": {
+  "old": "circulo_mohr.scalar",
+  "sha256": "7676e5c4247510e99a71d8b8e7980b438957b812501223d062f1e3833a289310"
+ },
+ "ne555_astable.scalar": {
+  "old": "ne555_astable.scalar",
+  "sha256": "8232712cbe117823c5b847bdd4ab8e6576f5fcb51d20f9d23d3e97324d2f5346"
+ },
+ "nernst_cell.scalar": {
+  "old": "pila_nernst.scalar",
+  "sha256": "3fe1753d10cf409276899eb029b31aac143869aa4b80dd0f496ddc7d89a2dad2"
+ },
+ "normal.scalar": {
+  "old": "normal.scalar",
+  "sha256": "0ca24f2298f20953f2dbc0e86fd849f725656465795270165159398e522e7b6b"
+ },
+ "npv_irr.scalar": {
+  "old": "van_tir.scalar",
+  "sha256": "8c4ec1193bb9fb9fa4c53a185bc067934ff195928d758d5c9e8f7568f6d42af2"
+ },
+ "op_amp.scalar": {
+  "old": "amplificador_operacional.scalar",
+  "sha256": "f1f6e1ac95d43d09dcb525f0684409953b9c6d35d6a3cc1274cca9785e9744b6"
+ },
+ "optical_fibre.scalar": {
+  "old": "fibra_optica.scalar",
+  "sha256": "37f435628916a804bebf722c29b9594840db65e998a6385ee644caadcec2bb54"
+ },
+ "oscillator.scalar": {
+  "old": "oscilador.scalar",
+  "sha256": "7c3ce571e57cbc9dde16c42c9ce252fde286e99a2ddb35dcf5b726bc6781945d"
+ },
+ "pendulum.scalar": {
+  "old": "pendulo.scalar",
+  "sha256": "d3809d22da74bbb305aa9a228c6255b94fb50358c9088d09816ed7b2dace8d4e"
+ },
+ "pharmacokinetics.scalar": {
+  "old": "farmacocinetica.scalar",
+  "sha256": "9b06cdd92eba75284f55509455f19f6afee7848c735d87f83ded2ac83af6b6b0"
+ },
+ "photovoltaic.scalar": {
+  "old": "fotovoltaica.scalar",
+  "sha256": "18d63516a7b4621b6fe74687221d5e70082a7854df69076764320290f184e957"
+ },
+ "pid_control.scalar": {
+  "old": "control_pid.scalar",
+  "sha256": "bf2acf6b448883f0b165d46509e632b0049a07122d22bc7f45c6dbdb4365850e"
+ },
+ "pid_tuning.scalar": {
+  "old": "sintonia_pid.scalar",
+  "sha256": "7fbb3abd581c635447ae0834cb0af8ccc2b60aea8800d7e9f9213d22f8a1c53d"
+ },
+ "pipe_loss.scalar": {
+  "old": "tuberia.scalar",
+  "sha256": "8e53df3a0b69933dc31a70ad5f7596dd4e0c5552b88bab28c7d9a3a34f9109f1"
+ },
+ "pneumatic_cylinder.scalar": {
+  "old": "cilindro_neumatico.scalar",
+  "sha256": "73abf5e064fa8dee456839e80c0b95487e7d90609ea9b9bbb566f6542319ba5a"
+ },
+ "portfolio.scalar": {
+  "old": "cartera.scalar",
+  "sha256": "680123e20ffed79a6112d0e23a83edc3ae8f69e1023e91a1f13296d90ae300f9"
+ },
+ "predictive_control.scalar": {
+  "old": "control_predictivo.scalar",
+  "sha256": "54439d98a6947ce804cecefaa2d0394b429d668238e76e4b1df7c2e7358dad58"
+ },
+ "process_control.scalar": {
+  "old": "control_procesos.scalar",
+  "sha256": "2c44a1a7f926e492292e60322a78d20bc61cf8dff2658810363d15b397d863ad"
+ },
+ "projectile.scalar": {
+  "old": "tiro_parabolico.scalar",
+  "sha256": "70b7935b54c236f2eb6c75bdb5f340a6688085ce16f8652f2f91a0ab418b65f0"
+ },
+ "pump.scalar": {
+  "old": "bomba.scalar",
+  "sha256": "76603b7050e3621731a65cb555f087a0bc9b64875d168e96dd357b79279a26a5"
+ },
+ "radiation_dose.scalar": {
+  "old": "dosis_radiacion.scalar",
+  "sha256": "5a563abb16b5fc0642a4d5ed2053a75220ab12025f85573aff3bbd9eeab68a01"
+ },
+ "radio_link.scalar": {
+  "old": "radioenlace.scalar",
+  "sha256": "1b3fb127490a8f63d07e2626358f612a1c6cb970f3febd36e504176797faa592"
+ },
+ "rational_flow.scalar": {
+  "old": "caudal_racional.scalar",
+  "sha256": "f58d61bec8d6db94cf09cf289242867f4ed4f76ad5813e3468e7b2ac3e3c5e6f"
+ },
+ "rc_filter.scalar": {
+  "old": "filtro_rc.scalar",
+  "sha256": "3873de538e138f9450c88c7bef5e6282e3f9810db07a373b6cc75121742e4385"
+ },
+ "refraction.scalar": {
+  "old": "refraccion.scalar",
+  "sha256": "ede4b656f7e16d098292b2d62828361dc65d46d52e1b1a342fa12b9f4debad15"
+ },
+ "resistors.scalar": {
+  "old": "resistencias.scalar",
+  "sha256": "2067d9015db982dedf5dc56170b7d86d958a7c7d675e7502abfbe94ca0d2a2ec"
+ },
+ "retaining_wall.scalar": {
+  "old": "muro_contencion.scalar",
+  "sha256": "1cd1b721219c8c56bacd9ca474c4a5615005dba54e907aa94eafed8af6e6a62f"
+ },
+ "reverberation.scalar": {
+  "old": "reverberacion.scalar",
+  "sha256": "d981f7e8213952813dbfd3da93a306ce4e55c3844753e9370ab3ba60e2905e22"
+ },
+ "road_curve.scalar": {
+  "old": "curva_carretera.scalar",
+  "sha256": "0fb7dcaa1ce1ad3ce91556f79cefee24c15d63f50cb81b05fbd3cf8cca3a743b"
+ },
+ "rocket.scalar": {
+  "old": "cohete.scalar",
+  "sha256": "0918c36736b4ab4f1069c6e993013b853a84682f47b7cfc153b11c669d09ef4e"
+ },
+ "root_locus.scalar": {
+  "old": "lugar_raices.scalar",
+  "sha256": "2f82266622fd19923441820981fdd9863a051047f7f1aa90b07030af5a28fece"
+ },
+ "sampling.scalar": {
+  "old": "muestreo.scalar",
+  "sha256": "6c0c8efe20f20ca4e882ae8788e65f5de9b24d0b4e1e01cd9977ec449b945f68"
+ },
+ "savings_plan.scalar": {
+  "old": "plan_ahorro.scalar",
+  "sha256": "5534cb0687178ef802fcd6329254dbb9e115217a4c1288fc54c6eb171876b13a"
+ },
+ "series_rlc.scalar": {
+  "old": "rlc_serie.scalar",
+  "sha256": "33dc0d89cd62d94c9b0068f0176d504f092fab8d4d274fd205a5ed40dbbd0c76"
+ },
+ "servo_selection.scalar": {
+  "old": "seleccion_servo.scalar",
+  "sha256": "cad0c5161e9cfb1dbbf5dc0bb39909e3e3941da8a483bf282100bea8c3cf127c"
+ },
+ "shaft_torsion.scalar": {
+  "old": "arbol_torsion.scalar",
+  "sha256": "4c911888685e306b7ffe38886069784f8e9c531a5414369b303a635f9899abe7"
+ },
+ "shannon_capacity.scalar": {
+  "old": "capacidad_shannon.scalar",
+  "sha256": "14f143e2c80aa79337750a6ec9ce782bacb709727028c1bce81434bf8f320ad7"
+ },
+ "sir_epidemic.scalar": {
+  "old": "epidemia_sir.scalar",
+  "sha256": "403a9c2800e8d63e29345eebd33fa5311639834e624b312817077ce71c2f75d3"
+ },
+ "smith_chart.scalar": {
+  "old": "carta_smith.scalar",
+  "sha256": "2ec669f859d20f023414a1cb32577595439c12b6534b022b247f4721611a6ad6"
+ },
+ "solar_self_consumption.scalar": {
+  "old": "autoconsumo.scalar",
+  "sha256": "c6911c69b235605b8867f75eb2106b3a17c7309d3b658349d888161a71d2adea"
+ },
+ "solutions.scalar": {
+  "old": "disolucion.scalar",
+  "sha256": "9380f73dab4b54a84530e2dd0f1720b03d98e1f61c084aecebabe26602c2ddef"
+ },
+ "sound_level.scalar": {
+  "old": "nivel_sonoro.scalar",
+  "sha256": "f9bab065a048aebaec5ba7ddb2afe7968a28abd2fc474da9e94810e80b75c3e6"
+ },
+ "spur_gears.scalar": {
+  "old": "engranajes.scalar",
+  "sha256": "33f98eedf5818582be5ff2b197eea9d642a2f47776876308f9cd465f8d03c7dc"
+ },
+ "standard_atmosphere.scalar": {
+  "old": "atmosfera.scalar",
+  "sha256": "fc76fb965ae87fe2a6d8d8b9d958d9560108a76d3d6e5d0900effba2af176583"
+ },
+ "state_space.scalar": {
+  "old": "espacio_estados.scalar",
+  "sha256": "f0fd8fb577bcbfc466da6f26e736aac4bdaf435ae7facff5781aeb86bb834e6b"
+ },
+ "step_response.scalar": {
+  "old": "respuesta_escalon.scalar",
+  "sha256": "f4351cf4981f8d8a9262d7fa32e2f39bfdcc92cb813b014c0531853910ad5441"
+ },
+ "suction_cup.scalar": {
+  "old": "ventosa.scalar",
+  "sha256": "c99d2bc1d0502d78a9f2817bc3bd45e22ed40254928785dd90c6573405efcb82"
+ },
+ "supply_demand.scalar": {
+  "old": "oferta_demanda.scalar",
+  "sha256": "b278dd92ee4bcbbeda607ccadb0b45dc457138968f5d612edc5a94ba04905daa"
+ },
+ "tank_draining.scalar": {
+  "old": "vaciado_deposito.scalar",
+  "sha256": "bc9c2b7cfd0384723582d368caa7c5f4f5bd89847f35c078a660f2146cf87aa0"
+ },
+ "tcp_latency.scalar": {
+  "old": "latencia_tcp.scalar",
+  "sha256": "2817a4282964bab8b3be43e9f2a3f0c412cc1a75decc763836091b0b1c32873c"
+ },
+ "tensile_test.scalar": {
+  "old": "ensayo_traccion.scalar",
+  "sha256": "5b46d67ec81087c63cc11cb8e5c22ece8268a9e279f2931a0710bf82a220c9e5"
+ },
+ "thermal_expansion.scalar": {
+  "old": "dilatacion.scalar",
+  "sha256": "355c0be26b3b543ea097a580d6d12ea4b477997cfb07f5e295a1a8bd0527248e"
+ },
+ "thermostat.scalar": {
+  "old": "termostato.scalar",
+  "sha256": "fc49bbf5da70fb4f2387c032e173ff3d8075bb301ba14f0443841a6f46dc309b"
+ },
+ "thin_lens.scalar": {
+  "old": "lente_delgada.scalar",
+  "sha256": "5a2dd668e56a5e5bdc67b2c73907e5822c305d9bbe80963bda7ceded9cb9f8cf"
+ },
+ "three_phase.scalar": {
+  "old": "trifasica.scalar",
+  "sha256": "84c47976594465ece965da5057d28a6fc2d518956c62f84ea97f37589405151b"
+ },
+ "titration.scalar": {
+  "old": "valoracion.scalar",
+  "sha256": "346bf022865da6d9d92355660066ee5935cf3125c4e9898dbdb9e844abd10180"
+ },
+ "transformer.scalar": {
+  "old": "transformador.scalar",
+  "sha256": "c00a099b4b6a5060a31e5fd9523968acf40b547cba55e3766c02431808ec28db"
+ },
+ "transmission_line.scalar": {
+  "old": "linea_transmision.scalar",
+  "sha256": "47c105c9bb29383d6647f994f43bd208d7357760ef1a6b6b9ed349769096aad6"
+ },
+ "two_sample_test.scalar": {
+  "old": "contraste_medias.scalar",
+  "sha256": "8ac1a82238d10abe86f2db9f48ed0bf0015ddd28e2646aef26d4df9de1c1586c"
+ },
+ "utm.scalar": {
+  "old": "utm.scalar",
+  "sha256": "1dbfb5d95b71b672ecbf82d490ba479283c5a8f39064647bfc906d591c96fb6c"
+ },
+ "valve_flow.scalar": {
+  "old": "caudal_valvula.scalar",
+  "sha256": "b703be682807139bed680ad8e5a6c260dec2f46e07cbc7e8fbfe72efa1eb549e"
+ },
+ "venturi.scalar": {
+  "old": "venturi.scalar",
+  "sha256": "2911ead911d9181b18887aa69211a9a3d1fdb3661cdee1e5c7a0c79073f9a2b4"
+ },
+ "voltage_drop.scalar": {
+  "old": "linea_bt.scalar",
+  "sha256": "f9b03fcc79786db90e3647e66782db5dec8d3c47f66470b5e28b3bdddc3ecc14"
+ },
+ "wall_heat.scalar": {
+  "old": "pared_calor.scalar",
+  "sha256": "458fc399dd93f868f07292793f2962ede42abe7139cd2d4930da8b3b72a708a6"
+ },
+ "weibull.scalar": {
+  "old": "weibull.scalar",
+  "sha256": "087e50f7649e9cce98cd564165b21bc521504ca4ee2d827b5eb2c2e0832f739a"
+ },
+ "wind_triangle.scalar": {
+  "old": "triangulo_viento.scalar",
+  "sha256": "0f8b5e2a0067e3db7d8d7bb7115a93b75ee4ca61535b1bf7002a5daf2d4178d1"
+ },
+ "wind_turbine.scalar": {
+  "old": "aerogenerador.scalar",
+  "sha256": "086cdb8c4167639d223be8af10d70f1a340934aa784c9061f5f327a7eb154c7c"
+ },
+ "yagi_antenna.scalar": {
+  "old": "antena_yagi.scalar",
+  "sha256": "e87ed119b1b969e12511bfee69baf8573138795453d15850e5fe03740695a475"
+ }
+}

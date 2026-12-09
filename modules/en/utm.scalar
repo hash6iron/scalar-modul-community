@@ -1,7 +1,7 @@
 #SCALAR-MODULE: 2
 #MODULE: UTM coordinates (WGS84)
 #CATEGORY: Surveying and geodesy
-IMAGE img/huso.bmp
+IMAGE img/zone.bmp
 TEXT From latitude and longitude to UTM with the Krüger series (millimetre accuracy), convergence and scale factor.
 H Data (west and south negative)
 FIELD lg|Latitude: degrees|°|40|-84|84

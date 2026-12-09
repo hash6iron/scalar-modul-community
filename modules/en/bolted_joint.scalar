@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Bolted joint
+#CATEGORY: Mechanics
+IMAGE img/bolt.bmp
+TEXT Preload, tightening torque and safety of a bolt with external tensile load (ISO metric thread).
+H Data
+CHOICE d|Bolt|4|M5=5|M6=6|M8=8|M10=10|M12=12|M16=16|M20=20|M24=24
+FIELD p|Pitch|mm|1.5|0.2|6
+CHOICE sy|Property class|3|5.6=300|6.8=480|8.8=640|10.9=900|12.9=1080
+FIELD pr|Preload vs yield|%|70|10|95
+FIELD K|Nut factor K||0.2|0.05|0.5
+FIELD F|External load per bolt|kN|10|0|10000
+FIELD C|Joint stiffness constant C||0.25|0.01|1
+BUTTON CALC|CALCULATE
+RESULTS
+LET As|pi/4*(d-0.9382*p)^2
+LET Fv|pr/100*sy*As/1000
+LET Ta|K*Fv*d
+LET Fb|Fv+C*F
+LET sg|Fb*1000/As
+LET Fs|Fv/(1-C+0.000001)
+H Tightening
+FORMULA T = K·Fv·d
+OUT Tensile stress area|As|mm²
+OUT Preload force|Fv|kN
+OUT Tightening torque|Ta|N·m
+H In service
+OUT Bolt force|Fb|kN
+OUT Stress|sg|MPa
+OUT Factor to yield|sy/sg||4
+OUT Joint separation load|Fs|kN
+OK ?F<Fs|The joint does not separate.
+WARN ?F>=Fs|The joint separates: increase the preload or the diameter.
+PLOT Bolt force (kN)|max(Fv+C*x,x);x|0|1.4*Fs|external load (kN)|bolt;load
+MARK F|Fb|working
+MARK Fs|Fv+C*Fs|separation
+#END-MODULE

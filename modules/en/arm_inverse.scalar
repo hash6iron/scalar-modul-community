@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: 2R arm: inverse kinematics
+#CATEGORY: Robotics
+IMAGE img/arm.bmp
+TEXT Joint angles needed to bring the gripper to a point (x, y).
+H Data
+FIELD L1|Link L1|m|0.4|0.001|100
+FIELD L2|Link L2|m|0.3|0.001|100
+FIELD px|Target x|m|0.45|-1000|1000
+FIELD py|Target y|m|0.35|-1000|1000
+CHOICE co|Elbow|1|Up=-1|Down=1
+BUTTON CALC|CALCULATE
+RESULTS
+LET r|sqrt(px^2+py^2)
+CHECK r<=L1+L2|Point out of reach
+CHECK r>=abs(L1-L2)|Point too close to the base
+LET c2|(r^2-L1^2-L2^2)/(2*L1*L2)
+LET a2|co*acos(max(-1,min(1,c2)))
+LET ka|L1+L2*cos(a2)
+LET kb|L2*sin(a2)
+LET f1|2*atan(py/(r+px+0.000000000001))
+LET f2|2*atan(kb/(r+ka+0.000000000001))
+LET a1|f1-f2
+H Solution
+FORMULA cos θ2 = (r² - L1² - L2²)/(2·L1·L2)
+OUT θ1|a1*180/pi|°
+OUT θ2|a2*180/pi|°
+OUT Distance to the base|r|m
+OUT Elbow: x|L1*cos(a1)|m
+OUT Elbow: y|L1*sin(a1)|m
+OUT Reach used|100*r/(L1+L2)|%|4
+H Check
+OUT Recomputed x|L1*cos(a1)+L2*cos(a1+a2)|m
+OUT Recomputed y|L1*sin(a1)+L2*sin(a1+a2)|m
+FN e1|min(x,1)
+FN e2|max(x-1,0)
+FN ux|L1*cos(a1)*e1+L2*cos(a1+a2)*e2
+FN uy|L1*sin(a1)*e1+L2*sin(a1+a2)*e2
+PLOTXY Arm position y (m)|ux|uy|0|2|x (m)
+MARK px|py|gripper
+#END-MODULE

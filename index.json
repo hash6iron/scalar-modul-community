@@ -2,8 +2,8 @@
  "format": 1,
  "modules": [
   {
-   "path": "modules/en/antena_yagi.scalar",
-   "name": "antena_yagi.scalar",
+   "path": "modules/en/yagi_antenna.scalar",
+   "name": "yagi_antenna.scalar",
    "lang": "en",
    "title": "Dipole and Yagi-Uda",
    "category": "Antennas and RF",
@@ -11,6 +11,8 @@
    "version": "1",
    "size": 1520,
    "sha256": "e87ed119b1b969e12511bfee69baf8573138795453d15850e5fe03740695a475",
+   "replaces": "antena_yagi.scalar",
+   "replaces_sha256": "e87ed119b1b969e12511bfee69baf8573138795453d15850e5fe03740695a475",
    "images": [
     {
      "path": "modules/en/img/yagi.bmp",
@@ -21,27 +23,29 @@
    ]
   },
   {
-   "path": "modules/en/microtira.scalar",
-   "name": "microtira.scalar",
+   "path": "modules/en/microstrip.scalar",
+   "name": "microstrip.scalar",
    "lang": "en",
    "title": "Microstrip line",
    "category": "Antennas and RF",
    "author": "",
    "version": "1",
-   "size": 1495,
-   "sha256": "8f7022d11bc73ebd94844b5712d2994c0272303cbdd83c8735dee74bb34d830b",
+   "size": 1496,
+   "sha256": "4fd0c4cb03af3c5071d88b45db9608ce111a25ddc01ee04f39235c11860a1f1f",
+   "replaces": "microtira.scalar",
+   "replaces_sha256": "8f7022d11bc73ebd94844b5712d2994c0272303cbdd83c8735dee74bb34d830b",
    "images": [
     {
-     "path": "modules/en/img/microtira.bmp",
-     "name": "img/microtira.bmp",
+     "path": "modules/en/img/microstrip.bmp",
+     "name": "img/microstrip.bmp",
      "size": 16398,
      "sha256": "be230479f6a11fc81cfec71acd882d093ffbaef58ec5ffff1d203911f69735da"
     }
    ]
   },
   {
-   "path": "modules/en/carta_smith.scalar",
-   "name": "carta_smith.scalar",
+   "path": "modules/en/smith_chart.scalar",
+   "name": "smith_chart.scalar",
    "lang": "en",
    "title": "Smith chart and L network",
    "category": "Antennas and RF",
@@ -49,6 +53,8 @@
    "version": "1",
    "size": 1679,
    "sha256": "2ec669f859d20f023414a1cb32577595439c12b6534b022b247f4721611a6ad6",
+   "replaces": "carta_smith.scalar",
+   "replaces_sha256": "2ec669f859d20f023414a1cb32577595439c12b6534b022b247f4721611a6ad6",
    "images": [
     {
      "path": "modules/en/img/smith.bmp",
@@ -59,19 +65,21 @@
    ]
   },
   {
-   "path": "modules/en/linea_transmision.scalar",
-   "name": "linea_transmision.scalar",
+   "path": "modules/en/transmission_line.scalar",
+   "name": "transmission_line.scalar",
    "lang": "en",
    "title": "Transmission line and SWR",
    "category": "Antennas and RF",
    "author": "",
    "version": "1",
-   "size": 1612,
-   "sha256": "47c105c9bb29383d6647f994f43bd208d7357760ef1a6b6b9ed349769096aad6",
+   "size": 1611,
+   "sha256": "42572ce67d18c4ca7c58fb018d83a8a8698d100169792cf1f10961e633402cdb",
+   "replaces": "linea_transmision.scalar",
+   "replaces_sha256": "47c105c9bb29383d6647f994f43bd208d7357760ef1a6b6b9ed349769096aad6",
    "images": [
     {
-     "path": "modules/en/img/lineatx.bmp",
-     "name": "img/lineatx.bmp",
+     "path": "modules/en/img/txline.bmp",
+     "name": "img/txline.bmp",
      "size": 20838,
      "sha256": "114e04e786f69e3d7c571c03d2a1d5165517af52e4568ba9128ac90a8c4d50b1"
     }
@@ -87,6 +95,8 @@
    "version": "1",
    "size": 1645,
    "sha256": "dc45087e676bc948db5d8dee9068bdb01b54c477d8e36db89b26158a229671e4",
+   "replaces": "hohmann.scalar",
+   "replaces_sha256": "dc45087e676bc948db5d8dee9068bdb01b54c477d8e36db89b26158a229671e4",
    "images": [
     {
      "path": "modules/en/img/transfer.bmp",
@@ -104,58 +114,64 @@
    "category": "Astronomy",
    "author": "",
    "version": "1",
-   "size": 1705,
-   "sha256": "a653acdceb4a5285be343b606e0c31e096175756f02bc768d96a61b61ec8c8f5",
+   "size": 1706,
+   "sha256": "c51f998d01e652236f14234576e5345e9d8717d4ef0f1e0ee7da2f90797f1058",
+   "replaces": "kepler.scalar",
+   "replaces_sha256": "a653acdceb4a5285be343b606e0c31e096175756f02bc768d96a61b61ec8c8f5",
    "images": [
     {
-     "path": "modules/en/img/elipse.bmp",
-     "name": "img/elipse.bmp",
+     "path": "modules/en/img/ellipse.bmp",
+     "name": "img/ellipse.bmp",
      "size": 23798,
      "sha256": "4f6437e8f11fe65c998026688b56433a58d357356e9267535eb3626d5ca8cb90"
     }
    ]
   },
   {
-   "path": "modules/en/cohete.scalar",
-   "name": "cohete.scalar",
+   "path": "modules/en/rocket.scalar",
+   "name": "rocket.scalar",
    "lang": "en",
    "title": "Rocket (Tsiolkovsky)",
    "category": "Astronomy",
    "author": "",
    "version": "1",
    "size": 1733,
-   "sha256": "0918c36736b4ab4f1069c6e993013b853a84682f47b7cfc153b11c669d09ef4e",
+   "sha256": "a2cf4cca6768d73446d1cc0c2dae4c0130efccebea9a1e567dcaf26c226a97e7",
+   "replaces": "cohete.scalar",
+   "replaces_sha256": "0918c36736b4ab4f1069c6e993013b853a84682f47b7cfc153b11c669d09ef4e",
    "images": [
     {
-     "path": "modules/en/img/cohete.bmp",
-     "name": "img/cohete.bmp",
+     "path": "modules/en/img/rocket.bmp",
+     "name": "img/rocket.bmp",
      "size": 23798,
      "sha256": "e21d5111d6fb1b16b95cebab2544449f2665cb0ba4a8d4b6636770ca39860016"
     }
    ]
   },
   {
-   "path": "modules/en/imc_energia.scalar",
-   "name": "imc_energia.scalar",
+   "path": "modules/en/bmi_energy.scalar",
+   "name": "bmi_energy.scalar",
    "lang": "en",
    "title": "BMI and energy expenditure",
    "category": "Biomedicine",
    "author": "",
    "version": "1",
-   "size": 1419,
-   "sha256": "7a75f0e32efb4588b5077ec220b45216ccd1f5e736b016a24de05eaebb7353f8",
+   "size": 1418,
+   "sha256": "7650cc0a54b6935705afa0ab79b84d52e95ddc5e4f59a6102be9bca1ed5e825c",
+   "replaces": "imc_energia.scalar",
+   "replaces_sha256": "7a75f0e32efb4588b5077ec220b45216ccd1f5e736b016a24de05eaebb7353f8",
    "images": [
     {
-     "path": "modules/en/img/persona.bmp",
-     "name": "img/persona.bmp",
+     "path": "modules/en/img/person.bmp",
+     "name": "img/person.bmp",
      "size": 22318,
      "sha256": "e9f94f837d5f95ef1f8883d0227ea8a53dd2e4517ff7b5044cd04343a9a3f43a"
     }
    ]
   },
   {
-   "path": "modules/en/epidemia_sir.scalar",
-   "name": "epidemia_sir.scalar",
+   "path": "modules/en/sir_epidemic.scalar",
+   "name": "sir_epidemic.scalar",
    "lang": "en",
    "title": "Epidemic (SIR model)",
    "category": "Biomedicine",
@@ -163,6 +179,8 @@
    "version": "1",
    "size": 1325,
    "sha256": "403a9c2800e8d63e29345eebd33fa5311639834e624b312817077ce71c2f75d3",
+   "replaces": "epidemia_sir.scalar",
+   "replaces_sha256": "403a9c2800e8d63e29345eebd33fa5311639834e624b312817077ce71c2f75d3",
    "images": [
     {
      "path": "modules/en/img/sir.bmp",
@@ -173,84 +191,92 @@
    ]
   },
   {
-   "path": "modules/en/farmacocinetica.scalar",
-   "name": "farmacocinetica.scalar",
+   "path": "modules/en/pharmacokinetics.scalar",
+   "name": "pharmacokinetics.scalar",
    "lang": "en",
    "title": "Oral pharmacokinetics",
    "category": "Biomedicine",
    "author": "",
    "version": "1",
-   "size": 1741,
-   "sha256": "9b06cdd92eba75284f55509455f19f6afee7848c735d87f83ded2ac83af6b6b0",
+   "size": 1740,
+   "sha256": "e27240fc3243abfa7ed5be3177a42d2be9cc5c137c7a5f3e321136ee60a18a9f",
+   "replaces": "farmacocinetica.scalar",
+   "replaces_sha256": "9b06cdd92eba75284f55509455f19f6afee7848c735d87f83ded2ac83af6b6b0",
    "images": [
     {
-     "path": "modules/en/img/dosis.bmp",
-     "name": "img/dosis.bmp",
+     "path": "modules/en/img/dose.bmp",
+     "name": "img/dose.bmp",
      "size": 20838,
      "sha256": "bdb260e43938719506638ce63a00192b8012b13076fffdff390bea1db9caca1e"
     }
    ]
   },
   {
-   "path": "modules/en/dosis_radiacion.scalar",
-   "name": "dosis_radiacion.scalar",
+   "path": "modules/en/radiation_dose.scalar",
+   "name": "radiation_dose.scalar",
    "lang": "en",
    "title": "Radiation dose and shielding",
    "category": "Biomedicine",
    "author": "",
    "version": "1",
-   "size": 1338,
-   "sha256": "5a563abb16b5fc0642a4d5ed2053a75220ab12025f85573aff3bbd9eeab68a01",
+   "size": 1339,
+   "sha256": "576b3dd8173a58444e0121aefc31f1e804392797a3129aa89e29484989be168a",
+   "replaces": "dosis_radiacion.scalar",
+   "replaces_sha256": "5a563abb16b5fc0642a4d5ed2053a75220ab12025f85573aff3bbd9eeab68a01",
    "images": [
     {
-     "path": "modules/en/img/blindaje.bmp",
-     "name": "img/blindaje.bmp",
+     "path": "modules/en/img/shielding.bmp",
+     "name": "img/shielding.bmp",
      "size": 19358,
      "sha256": "3ed73587172942cc646c43d25cee0ebb192ae0d934540c542ed74877b829ce6a"
     }
    ]
   },
   {
-   "path": "modules/en/valoracion.scalar",
-   "name": "valoracion.scalar",
+   "path": "modules/en/titration.scalar",
+   "name": "titration.scalar",
    "lang": "en",
    "title": "Acid-base titration",
    "category": "Chemistry",
    "author": "",
    "version": "1",
-   "size": 1551,
-   "sha256": "346bf022865da6d9d92355660066ee5935cf3125c4e9898dbdb9e844abd10180",
+   "size": 1554,
+   "sha256": "2fe2f085a7fb60f8dbbb91aa78c2efab666b7ea4091f95a773be9dcb19093ce2",
+   "replaces": "valoracion.scalar",
+   "replaces_sha256": "346bf022865da6d9d92355660066ee5935cf3125c4e9898dbdb9e844abd10180",
    "images": [
     {
-     "path": "modules/en/img/valora.bmp",
-     "name": "img/valora.bmp",
+     "path": "modules/en/img/titration.bmp",
+     "name": "img/titration.bmp",
      "size": 26166,
      "sha256": "31e06bfd964fa09ae778e943783311214421399cf4638ae660882e212a05c558"
     }
    ]
   },
   {
-   "path": "modules/en/pila_nernst.scalar",
-   "name": "pila_nernst.scalar",
+   "path": "modules/en/nernst_cell.scalar",
+   "name": "nernst_cell.scalar",
    "lang": "en",
    "title": "Galvanic cell (Nernst)",
    "category": "Chemistry",
    "author": "",
    "version": "1",
    "size": 1213,
-   "sha256": "3fe1753d10cf409276899eb029b31aac143869aa4b80dd0f496ddc7d89a2dad2",
+   "sha256": "fe89cddd99978f9ba2792e75c7603839247ef4166f1bf5f0f41cddb0219a4196",
+   "replaces": "pila_nernst.scalar",
+   "replaces_sha256": "3fe1753d10cf409276899eb029b31aac143869aa4b80dd0f496ddc7d89a2dad2",
    "images": [
     {
-     "path": "modules/en/img/pila.bmp",
-     "name": "img/pila.bmp",
+     "path": "modules/en/img/cell.bmp",
+     "name": "img/cell.bmp",
      "size": 23798,
      "sha256": "67b327227bac73c28a7cdd39bb33ce6a45c0b348eb380a52f7c3764bfa6eb6ec"
     }
    ]
   },
   {
-   "path": "modules/en/gas_ideal.scalar",
-   "name": "gas_ideal.scalar",
+   "path": "modules/en/ideal_gas.scalar",
+   "name": "ideal_gas.scalar",
    "lang": "en",
    "title": "Ideal gas and processes",
    "category": "Chemistry",
@@ -258,6 +284,8 @@
    "version": "1",
    "size": 1153,
    "sha256": "c3f84c7294daf5f9b00e4907f1a5a0947f2fdd32bafb6d5eee0d6d2a334c09ce",
+   "replaces": "gas_ideal.scalar",
+   "replaces_sha256": "c3f84c7294daf5f9b00e4907f1a5a0947f2fdd32bafb6d5eee0d6d2a334c09ce",
    "images": [
     {
      "path": "modules/en/img/gas.bmp",
@@ -277,6 +305,8 @@
    "version": "1",
    "size": 1223,
    "sha256": "62e55e65e17cef80a90da2108c069921061a8de9988709243b7a8e8e9d1cd47d",
+   "replaces": "arrhenius.scalar",
+   "replaces_sha256": "62e55e65e17cef80a90da2108c069921061a8de9988709243b7a8e8e9d1cd47d",
    "images": [
     {
      "path": "modules/en/img/arrh.bmp",
@@ -287,27 +317,29 @@
    ]
   },
   {
-   "path": "modules/en/disolucion.scalar",
-   "name": "disolucion.scalar",
+   "path": "modules/en/solutions.scalar",
+   "name": "solutions.scalar",
    "lang": "en",
    "title": "Preparing solutions",
    "category": "Chemistry",
    "author": "",
    "version": "1",
-   "size": 1250,
-   "sha256": "9380f73dab4b54a84530e2dd0f1720b03d98e1f61c084aecebabe26602c2ddef",
+   "size": 1253,
+   "sha256": "537107716130388aa62e663511f5e4d9127d0b59c7db888d564626efbac39c95",
+   "replaces": "disolucion.scalar",
+   "replaces_sha256": "9380f73dab4b54a84530e2dd0f1720b03d98e1f61c084aecebabe26602c2ddef",
    "images": [
     {
-     "path": "modules/en/img/disol.bmp",
-     "name": "img/disol.bmp",
+     "path": "modules/en/img/solution.bmp",
+     "name": "img/solution.bmp",
      "size": 22318,
      "sha256": "c87974201cadcc8ddbac488f6c461045e6182769d4721b311416b91b8261449f"
     }
    ]
   },
   {
-   "path": "modules/en/modulacion_ber.scalar",
-   "name": "modulacion_ber.scalar",
+   "path": "modules/en/modulation_ber.scalar",
+   "name": "modulation_ber.scalar",
    "lang": "en",
    "title": "Modulation and bit error rate",
    "category": "Communications",
@@ -315,6 +347,8 @@
    "version": "1",
    "size": 1490,
    "sha256": "286d258b623fd73c0d6e185bb0e390888552f0b995c91af5d1eea59d5eed2d70",
+   "replaces": "modulacion_ber.scalar",
+   "replaces_sha256": "286d258b623fd73c0d6e185bb0e390888552f0b995c91af5d1eea59d5eed2d70",
    "images": [
     {
      "path": "modules/en/img/qam.bmp",
@@ -325,27 +359,29 @@
    ]
   },
   {
-   "path": "modules/en/fibra_optica.scalar",
-   "name": "fibra_optica.scalar",
+   "path": "modules/en/optical_fibre.scalar",
+   "name": "optical_fibre.scalar",
    "lang": "en",
    "title": "Optical fibre link",
    "category": "Communications",
    "author": "",
    "version": "1",
    "size": 1631,
-   "sha256": "37f435628916a804bebf722c29b9594840db65e998a6385ee644caadcec2bb54",
+   "sha256": "a21977c576d3431b90ef87bfdcfaed811896f33792387e29f6073746fae28584",
+   "replaces": "fibra_optica.scalar",
+   "replaces_sha256": "37f435628916a804bebf722c29b9594840db65e998a6385ee644caadcec2bb54",
    "images": [
     {
-     "path": "modules/en/img/fibra.bmp",
-     "name": "img/fibra.bmp",
+     "path": "modules/en/img/fibre.bmp",
+     "name": "img/fibre.bmp",
      "size": 19358,
      "sha256": "ed1ec6d0d5ae4f5a3fe65cc26e53f438c3ad19c82936346f007afbbcb981b6ab"
     }
    ]
   },
   {
-   "path": "modules/en/radioenlace.scalar",
-   "name": "radioenlace.scalar",
+   "path": "modules/en/radio_link.scalar",
+   "name": "radio_link.scalar",
    "lang": "en",
    "title": "Radio link (Friis and Fresnel)",
    "category": "Communications",
@@ -353,6 +389,8 @@
    "version": "1",
    "size": 1604,
    "sha256": "1b3fb127490a8f63d07e2626358f612a1c6cb970f3febd36e504176797faa592",
+   "replaces": "radioenlace.scalar",
+   "replaces_sha256": "1b3fb127490a8f63d07e2626358f612a1c6cb970f3febd36e504176797faa592",
    "images": [
     {
      "path": "modules/en/img/radio.bmp",
@@ -363,8 +401,8 @@
    ]
   },
   {
-   "path": "modules/en/filtro_activo.scalar",
-   "name": "filtro_activo.scalar",
+   "path": "modules/en/active_filter.scalar",
+   "name": "active_filter.scalar",
    "lang": "en",
    "title": "Sallen-Key active filter",
    "category": "Communications",
@@ -372,6 +410,8 @@
    "version": "1",
    "size": 1307,
    "sha256": "2e35c5ab8f2097da79fcd09e6129703be9a049f784819300c59d38c38c4d4ba3",
+   "replaces": "filtro_activo.scalar",
+   "replaces_sha256": "2e35c5ab8f2097da79fcd09e6129703be9a049f784819300c59d38c38c4d4ba3",
    "images": [
     {
      "path": "modules/en/img/sallen.bmp",
@@ -382,19 +422,21 @@
    ]
   },
   {
-   "path": "modules/en/capacidad_shannon.scalar",
-   "name": "capacidad_shannon.scalar",
+   "path": "modules/en/shannon_capacity.scalar",
+   "name": "shannon_capacity.scalar",
    "lang": "en",
    "title": "Shannon capacity",
    "category": "Communications",
    "author": "",
    "version": "1",
-   "size": 1152,
-   "sha256": "14f143e2c80aa79337750a6ec9ce782bacb709727028c1bce81434bf8f320ad7",
+   "size": 1154,
+   "sha256": "fe5ae6fb8cadcfc127717a6356fc8c5240c4bfb9cc78bbfe7afd636426c423d0",
+   "replaces": "capacidad_shannon.scalar",
+   "replaces_sha256": "14f143e2c80aa79337750a6ec9ce782bacb709727028c1bce81434bf8f320ad7",
    "images": [
     {
-     "path": "modules/en/img/canalsh.bmp",
-     "name": "img/canalsh.bmp",
+     "path": "modules/en/img/channelsh.bmp",
+     "name": "img/channelsh.bmp",
      "size": 16398,
      "sha256": "6fea7ac99dc903abf325c46ca398a6c7508e8c8a9cefc9120f5a7569196d54e1"
     }
@@ -410,6 +452,8 @@
    "version": "1",
    "size": 1474,
    "sha256": "f104a05c496db710ecbf1719c5b000b228659be2104bcd36709fab39531a1957",
+   "replaces": "bode_nyquist.scalar",
+   "replaces_sha256": "f104a05c496db710ecbf1719c5b000b228659be2104bcd36709fab39531a1957",
    "images": [
     {
      "path": "modules/en/img/bode.bmp",
@@ -420,46 +464,50 @@
    ]
   },
   {
-   "path": "modules/en/pendulo_invertido.scalar",
-   "name": "pendulo_invertido.scalar",
+   "path": "modules/en/inverted_pendulum.scalar",
+   "name": "inverted_pendulum.scalar",
    "lang": "en",
    "title": "Inverted pendulum",
    "category": "Control",
    "author": "",
    "version": "1",
-   "size": 1243,
-   "sha256": "aaf5cf23eff74ef2a56d3870ba2055ad3e7308e5c03a01a8b3d2f1ff1976e1d3",
+   "size": 1242,
+   "sha256": "1ebf551515b439f794db6a0459fdec2edceb6987cb4b34adf6049e80792e7c4f",
+   "replaces": "pendulo_invertido.scalar",
+   "replaces_sha256": "aaf5cf23eff74ef2a56d3870ba2055ad3e7308e5c03a01a8b3d2f1ff1976e1d3",
    "images": [
     {
-     "path": "modules/en/img/invertido.bmp",
-     "name": "img/invertido.bmp",
+     "path": "modules/en/img/inverted.bmp",
+     "name": "img/inverted.bmp",
      "size": 23798,
      "sha256": "af49294cb9ea564882615beec1783db70b154d89361d8e187603821ca072340c"
     }
    ]
   },
   {
-   "path": "modules/en/filtro_kalman.scalar",
-   "name": "filtro_kalman.scalar",
+   "path": "modules/en/kalman_filter.scalar",
+   "name": "kalman_filter.scalar",
    "lang": "en",
    "title": "Kalman filter",
    "category": "Control",
    "author": "",
    "version": "1",
    "size": 1383,
-   "sha256": "cac203ef62ac43a366d5fad10c15ecb1ba3df070d298dbbae4f98d1e2a90f462",
+   "sha256": "882cce83010bd279bcb6b2763ec8cec0a5834d4ba5d15d2f714dc12474766f3e",
+   "replaces": "filtro_kalman.scalar",
+   "replaces_sha256": "cac203ef62ac43a366d5fad10c15ecb1ba3df070d298dbbae4f98d1e2a90f462",
    "images": [
     {
-     "path": "modules/en/img/filtro.bmp",
-     "name": "img/filtro.bmp",
+     "path": "modules/en/img/filter.bmp",
+     "name": "img/filter.bmp",
      "size": 20838,
      "sha256": "a3b0f82f150e9f832f79efb3b482ff378cf96cb95c348a3399076c2cd4ae3647"
     }
    ]
   },
   {
-   "path": "modules/en/control_predictivo.scalar",
-   "name": "control_predictivo.scalar",
+   "path": "modules/en/predictive_control.scalar",
+   "name": "predictive_control.scalar",
    "lang": "en",
    "title": "Model predictive control (MPC)",
    "category": "Control",
@@ -467,6 +515,8 @@
    "version": "1",
    "size": 1921,
    "sha256": "54439d98a6947ce804cecefaa2d0394b429d668238e76e4b1df7c2e7358dad58",
+   "replaces": "control_predictivo.scalar",
+   "replaces_sha256": "54439d98a6947ce804cecefaa2d0394b429d668238e76e4b1df7c2e7358dad58",
    "images": [
     {
      "path": "modules/en/img/mpc.bmp",
@@ -477,122 +527,134 @@
    ]
   },
   {
-   "path": "modules/en/termostato.scalar",
-   "name": "termostato.scalar",
+   "path": "modules/en/thermostat.scalar",
+   "name": "thermostat.scalar",
    "lang": "en",
    "title": "On-off control (thermostat)",
    "category": "Control",
    "author": "",
    "version": "1",
    "size": 1350,
-   "sha256": "fc49bbf5da70fb4f2387c032e173ff3d8075bb301ba14f0443841a6f46dc309b",
+   "sha256": "728f0ff9164cb67b29c1f0c42b39ce1ee06f45c9cbb751817efd3e2318ed18f6",
+   "replaces": "termostato.scalar",
+   "replaces_sha256": "fc49bbf5da70fb4f2387c032e173ff3d8075bb301ba14f0443841a6f46dc309b",
    "images": [
     {
-     "path": "modules/en/img/termostato.bmp",
-     "name": "img/termostato.bmp",
+     "path": "modules/en/img/thermostat.bmp",
+     "name": "img/thermostat.bmp",
      "size": 22318,
      "sha256": "42caaf73f8c2de82d17c2d8e26cb38860492a930dfcaab7abca0739a7adef854"
     }
    ]
   },
   {
-   "path": "modules/en/sintonia_pid.scalar",
-   "name": "sintonia_pid.scalar",
+   "path": "modules/en/pid_tuning.scalar",
+   "name": "pid_tuning.scalar",
    "lang": "en",
    "title": "PID tuning",
    "category": "Control",
    "author": "",
    "version": "1",
    "size": 1748,
-   "sha256": "7fbb3abd581c635447ae0834cb0af8ccc2b60aea8800d7e9f9213d22f8a1c53d",
+   "sha256": "2ab5326dc52db66299cf27478179ebbb8f46603d0cbcbfe51d40588d00a82273",
+   "replaces": "sintonia_pid.scalar",
+   "replaces_sha256": "7fbb3abd581c635447ae0834cb0af8ccc2b60aea8800d7e9f9213d22f8a1c53d",
    "images": [
     {
-     "path": "modules/en/img/lazo.bmp",
-     "name": "img/lazo.bmp",
+     "path": "modules/en/img/loop.bmp",
+     "name": "img/loop.bmp",
      "size": 17582,
      "sha256": "080c21f24cafa4b49392ae90ce562e7b0f128bc3b740ce09054f5236737a4924"
     }
    ]
   },
   {
-   "path": "modules/en/lugar_raices.scalar",
-   "name": "lugar_raices.scalar",
+   "path": "modules/en/root_locus.scalar",
+   "name": "root_locus.scalar",
    "lang": "en",
    "title": "Root locus",
    "category": "Control",
    "author": "",
    "version": "1",
    "size": 1427,
-   "sha256": "2f82266622fd19923441820981fdd9863a051047f7f1aa90b07030af5a28fece",
+   "sha256": "3f231e42b1eaa55232a6c81be44c849d98b88c4f337c2bef84e928ec083660cd",
+   "replaces": "lugar_raices.scalar",
+   "replaces_sha256": "2f82266622fd19923441820981fdd9863a051047f7f1aa90b07030af5a28fece",
    "images": [
     {
-     "path": "modules/en/img/polos.bmp",
-     "name": "img/polos.bmp",
+     "path": "modules/en/img/poles.bmp",
+     "name": "img/poles.bmp",
      "size": 23798,
      "sha256": "2faee1a37455f26479ed8cec86140488ca5404f6af7bf165cf28ae9785689490"
     }
    ]
   },
   {
-   "path": "modules/en/espacio_estados.scalar",
-   "name": "espacio_estados.scalar",
+   "path": "modules/en/state_space.scalar",
+   "name": "state_space.scalar",
    "lang": "en",
    "title": "State space and observer",
    "category": "Control",
    "author": "",
    "version": "1",
    "size": 1357,
-   "sha256": "f0fd8fb577bcbfc466da6f26e736aac4bdaf435ae7facff5781aeb86bb834e6b",
+   "sha256": "94a5ce53641655b5fa8d9a259ddbfbd7b0207c08cde8a99acc53cdf1ebfae478",
+   "replaces": "espacio_estados.scalar",
+   "replaces_sha256": "f0fd8fb577bcbfc466da6f26e736aac4bdaf435ae7facff5781aeb86bb834e6b",
    "images": [
     {
-     "path": "modules/en/img/lazo.bmp",
-     "name": "img/lazo.bmp",
+     "path": "modules/en/img/loop.bmp",
+     "name": "img/loop.bmp",
      "size": 17582,
      "sha256": "080c21f24cafa4b49392ae90ce562e7b0f128bc3b740ce09054f5236737a4924"
     }
    ]
   },
   {
-   "path": "modules/en/respuesta_escalon.scalar",
-   "name": "respuesta_escalon.scalar",
+   "path": "modules/en/step_response.scalar",
+   "name": "step_response.scalar",
    "lang": "en",
    "title": "Step response",
    "category": "Control",
    "author": "",
    "version": "1",
-   "size": 1243,
-   "sha256": "f4351cf4981f8d8a9262d7fa32e2f39bfdcc92cb813b014c0531853910ad5441",
+   "size": 1240,
+   "sha256": "05ecdb741a1a3328eb83c0c0c352fc10b94a39cccf932d3f067f499893dea4a9",
+   "replaces": "respuesta_escalon.scalar",
+   "replaces_sha256": "f4351cf4981f8d8a9262d7fa32e2f39bfdcc92cb813b014c0531853910ad5441",
    "images": [
     {
-     "path": "modules/en/img/escalon.bmp",
-     "name": "img/escalon.bmp",
+     "path": "modules/en/img/step.bmp",
+     "name": "img/step.bmp",
      "size": 22318,
      "sha256": "db28ea173f280cc829f8f9a7c914a34c9dd28365d5d6ae09719c6ca1ae747ea8"
     }
    ]
   },
   {
-   "path": "modules/en/control_nivel.scalar",
-   "name": "control_nivel.scalar",
+   "path": "modules/en/level_control.scalar",
+   "name": "level_control.scalar",
    "lang": "en",
    "title": "Tank level control",
    "category": "Control",
    "author": "",
    "version": "1",
    "size": 1359,
-   "sha256": "5072f7d94f1cf44d4afc1a514effb77567ea4c80ba08ea0eae51d347244efc3f",
+   "sha256": "ecef96452565431c67a5b936c39b0c77b68625818eb83e1547a9a58267a34b25",
+   "replaces": "control_nivel.scalar",
+   "replaces_sha256": "5072f7d94f1cf44d4afc1a514effb77567ea4c80ba08ea0eae51d347244efc3f",
    "images": [
     {
-     "path": "modules/en/img/nivel.bmp",
-     "name": "img/nivel.bmp",
+     "path": "modules/en/img/level.bmp",
+     "name": "img/level.bmp",
      "size": 23798,
      "sha256": "2d3c419d9e76ad4c66973fe653cc9672c2634b59fe00b647add15b441fb74448"
     }
    ]
   },
   {
-   "path": "modules/en/amortizacion_activo.scalar",
-   "name": "amortizacion_activo.scalar",
+   "path": "modules/en/asset_depreciation.scalar",
+   "name": "asset_depreciation.scalar",
    "lang": "en",
    "title": "Asset depreciation",
    "category": "Economics and finance",
@@ -600,6 +662,8 @@
    "version": "1",
    "size": 1123,
    "sha256": "b12e96ff450ab9ab51e24fbce6688df6fa4cb1dfbea87bdeb524c890a04f390d",
+   "replaces": "amortizacion_activo.scalar",
+   "replaces_sha256": "b12e96ff450ab9ab51e24fbce6688df6fa4cb1dfbea87bdeb524c890a04f390d",
    "images": [
     {
      "path": "modules/en/img/deprec.bmp",
@@ -610,95 +674,105 @@
    ]
   },
   {
-   "path": "modules/en/bono.scalar",
-   "name": "bono.scalar",
+   "path": "modules/en/bond.scalar",
+   "name": "bond.scalar",
    "lang": "en",
    "title": "Bond: price and duration",
    "category": "Economics and finance",
    "author": "",
    "version": "1",
    "size": 1464,
-   "sha256": "f773d12ef1a9f5a98c1ee3446455c4ef52f8d8d3a79aa588797d4ad6dbc5346a",
+   "sha256": "eb1d0eebd778a86c29047d48b7a9894cb13397c6a9d06e136192b5f01129237b",
+   "replaces": "bono.scalar",
+   "replaces_sha256": "f773d12ef1a9f5a98c1ee3446455c4ef52f8d8d3a79aa588797d4ad6dbc5346a",
    "images": [
     {
-     "path": "modules/en/img/bono.bmp",
-     "name": "img/bono.bmp",
+     "path": "modules/en/img/bond.bmp",
+     "name": "img/bond.bmp",
      "size": 20838,
      "sha256": "c5f56f73ee5ee3808ad93a0b0fe99a01a94f65d391bda465165c88f92606e9ce"
     }
    ]
   },
   {
-   "path": "modules/en/punto_muerto.scalar",
-   "name": "punto_muerto.scalar",
+   "path": "modules/en/break_even.scalar",
+   "name": "break_even.scalar",
    "lang": "en",
    "title": "Break-even and margin",
    "category": "Economics and finance",
    "author": "",
    "version": "1",
-   "size": 1228,
-   "sha256": "d6d078f1876336d082354b54e276e60f124c6a13a08069d4d19332581386a114",
+   "size": 1227,
+   "sha256": "8e5195525025a1803c8c2caf8fad9a5c476556eb0cb5d9901f196781cb20b2d2",
+   "replaces": "punto_muerto.scalar",
+   "replaces_sha256": "d6d078f1876336d082354b54e276e60f124c6a13a08069d4d19332581386a114",
    "images": [
     {
-     "path": "modules/en/img/equilibrio.bmp",
-     "name": "img/equilibrio.bmp",
+     "path": "modules/en/img/breakeven.bmp",
+     "name": "img/breakeven.bmp",
      "size": 22318,
      "sha256": "176fbac78ad4f5a4bdd218551c58b5e3bd2e19354896bd09f549602c4393e72a"
     }
    ]
   },
   {
-   "path": "modules/en/lote_economico.scalar",
-   "name": "lote_economico.scalar",
+   "path": "modules/en/economic_order.scalar",
+   "name": "economic_order.scalar",
    "lang": "en",
    "title": "Economic order quantity",
    "category": "Economics and finance",
    "author": "",
    "version": "1",
-   "size": 1410,
-   "sha256": "d56c842c1ed33310342667f0ace5c81ca6706d7d2a2e22cc02f2def8ccea7a06",
+   "size": 1409,
+   "sha256": "ad943d58b2a51f6d983a493722300f07aaa5b668f87e09304ee42df2c74e3c98",
+   "replaces": "lote_economico.scalar",
+   "replaces_sha256": "d56c842c1ed33310342667f0ace5c81ca6706d7d2a2e22cc02f2def8ccea7a06",
    "images": [
     {
-     "path": "modules/en/img/lote.bmp",
-     "name": "img/lote.bmp",
+     "path": "modules/en/img/lot.bmp",
+     "name": "img/lot.bmp",
      "size": 20838,
      "sha256": "4aa732938831b892e58bd34e679c4a6fd6af1643a27ced6b91c29a153d4f307f"
     }
    ]
   },
   {
-   "path": "modules/en/prestamo.scalar",
-   "name": "prestamo.scalar",
+   "path": "modules/en/loan.scalar",
+   "name": "loan.scalar",
    "lang": "en",
    "title": "Loan and mortgage",
    "category": "Economics and finance",
    "author": "",
    "version": "1",
-   "size": 1524,
-   "sha256": "e0bc9a5f454c4743f9492380ea17a7e1d53dc53e43a400564a7198b27c41cd14",
+   "size": 1526,
+   "sha256": "3a7c87f462600d8c1d05535a66ce5fd8e544b6eae2d4ef293b91d3f78e9f0aac",
+   "replaces": "prestamo.scalar",
+   "replaces_sha256": "e0bc9a5f454c4743f9492380ea17a7e1d53dc53e43a400564a7198b27c41cd14",
    "images": [
     {
-     "path": "modules/en/img/cuotas.bmp",
-     "name": "img/cuotas.bmp",
+     "path": "modules/en/img/payments.bmp",
+     "name": "img/payments.bmp",
      "size": 20838,
      "sha256": "79ccd51070b6e412333d78d1245a2a798f71fbd9612ba185e1d74412f9db70f1"
     }
    ]
   },
   {
-   "path": "modules/en/van_tir.scalar",
-   "name": "van_tir.scalar",
+   "path": "modules/en/npv_irr.scalar",
+   "name": "npv_irr.scalar",
    "lang": "en",
    "title": "NPV, IRR and payback",
    "category": "Economics and finance",
    "author": "",
    "version": "1",
-   "size": 1819,
-   "sha256": "8c4ec1193bb9fb9fa4c53a185bc067934ff195928d758d5c9e8f7568f6d42af2",
+   "size": 1822,
+   "sha256": "ad3f2ffcb25c8433167347e854e18dc9356db4c0c0376ecc8cb977127f145ff8",
+   "replaces": "van_tir.scalar",
+   "replaces_sha256": "8c4ec1193bb9fb9fa4c53a185bc067934ff195928d758d5c9e8f7568f6d42af2",
    "images": [
     {
-     "path": "modules/en/img/flujos.bmp",
-     "name": "img/flujos.bmp",
+     "path": "modules/en/img/cashflows.bmp",
+     "name": "img/cashflows.bmp",
      "size": 20838,
      "sha256": "52f9567a21cbd42cbeb6f1738ae56bdac45c831231305d965227af9a5811d3dd"
     }
@@ -713,95 +787,105 @@
    "author": "",
    "version": "1",
    "size": 1828,
-   "sha256": "fd8407eaeab9451cc731cee30e3b9e29df8dd5e51d559571a8562261cb243a1c",
+   "sha256": "eb952a856ccbbaeed16273f0c61f9b47a7943b387e1b7e32178c64df55f0e1e4",
+   "replaces": "black_scholes.scalar",
+   "replaces_sha256": "fd8407eaeab9451cc731cee30e3b9e29df8dd5e51d559571a8562261cb243a1c",
    "images": [
     {
-     "path": "modules/en/img/opcion.bmp",
-     "name": "img/opcion.bmp",
+     "path": "modules/en/img/option.bmp",
+     "name": "img/option.bmp",
      "size": 22318,
      "sha256": "4dae70520a694a11e0f428a0b32541464847a693b9f32c871b7a298617b62bf0"
     }
    ]
   },
   {
-   "path": "modules/en/plan_ahorro.scalar",
-   "name": "plan_ahorro.scalar",
+   "path": "modules/en/savings_plan.scalar",
+   "name": "savings_plan.scalar",
    "lang": "en",
    "title": "Savings plan and inflation",
    "category": "Economics and finance",
    "author": "",
    "version": "1",
-   "size": 1592,
-   "sha256": "5534cb0687178ef802fcd6329254dbb9e115217a4c1288fc54c6eb171876b13a",
+   "size": 1587,
+   "sha256": "a99aef75adb366933c6dc7d15e542eedad42953c2eb6c0d806997f5f6b893e4d",
+   "replaces": "plan_ahorro.scalar",
+   "replaces_sha256": "5534cb0687178ef802fcd6329254dbb9e115217a4c1288fc54c6eb171876b13a",
    "images": [
     {
-     "path": "modules/en/img/crecimiento.bmp",
-     "name": "img/crecimiento.bmp",
+     "path": "modules/en/img/growth.bmp",
+     "name": "img/growth.bmp",
      "size": 20838,
      "sha256": "d008766212e9cf044c1bbaeda84a8c24521323e06af8c4a996009857dadcfedf"
     }
    ]
   },
   {
-   "path": "modules/en/oferta_demanda.scalar",
-   "name": "oferta_demanda.scalar",
+   "path": "modules/en/supply_demand.scalar",
+   "name": "supply_demand.scalar",
    "lang": "en",
    "title": "Supply and demand",
    "category": "Economics and finance",
    "author": "",
    "version": "1",
-   "size": 1120,
-   "sha256": "b278dd92ee4bcbbeda607ccadb0b45dc457138968f5d612edc5a94ba04905daa",
+   "size": 1119,
+   "sha256": "7891a331fbf3fcc3eae09cf3f7cd0175d9f299ad866ff6daf84ae9e71816432a",
+   "replaces": "oferta_demanda.scalar",
+   "replaces_sha256": "b278dd92ee4bcbbeda607ccadb0b45dc457138968f5d612edc5a94ba04905daa",
    "images": [
     {
-     "path": "modules/en/img/mercado.bmp",
-     "name": "img/mercado.bmp",
+     "path": "modules/en/img/market.bmp",
+     "name": "img/market.bmp",
      "size": 22318,
      "sha256": "0e6f20626e68d846335bf8adb061e3cfa685745c058fa05e37d906379756585e"
     }
    ]
   },
   {
-   "path": "modules/en/cartera.scalar",
-   "name": "cartera.scalar",
+   "path": "modules/en/portfolio.scalar",
+   "name": "portfolio.scalar",
    "lang": "en",
    "title": "Two-asset portfolio",
    "category": "Economics and finance",
    "author": "",
    "version": "1",
    "size": 1510,
-   "sha256": "680123e20ffed79a6112d0e23a83edc3ae8f69e1023e91a1f13296d90ae300f9",
+   "sha256": "7243ce667468f34d1e2a88908ae6d5b5ea9f37061d1f836b8121506aa7fefc68",
+   "replaces": "cartera.scalar",
+   "replaces_sha256": "680123e20ffed79a6112d0e23a83edc3ae8f69e1023e91a1f13296d90ae300f9",
    "images": [
     {
-     "path": "modules/en/img/frontera.bmp",
-     "name": "img/frontera.bmp",
+     "path": "modules/en/img/frontier.bmp",
+     "name": "img/frontier.bmp",
      "size": 22318,
      "sha256": "c3c70b4dc2962c41e3ff0497f0416531ee5682fd1bb3632e2e361d554a1d73b8"
     }
    ]
   },
   {
-   "path": "modules/en/linea_bt.scalar",
-   "name": "linea_bt.scalar",
+   "path": "modules/en/voltage_drop.scalar",
+   "name": "voltage_drop.scalar",
    "lang": "en",
    "title": "Line: voltage drop",
    "category": "Electricity",
    "author": "",
    "version": "1",
-   "size": 1319,
-   "sha256": "f9b03fcc79786db90e3647e66782db5dec8d3c47f66470b5e28b3bdddc3ecc14",
+   "size": 1318,
+   "sha256": "394a1e8188d480b844e7f45ded5404d28d285a817991260c9445a47dced0b2f8",
+   "replaces": "linea_bt.scalar",
+   "replaces_sha256": "f9b03fcc79786db90e3647e66782db5dec8d3c47f66470b5e28b3bdddc3ecc14",
    "images": [
     {
-     "path": "modules/en/img/linea.bmp",
-     "name": "img/linea.bmp",
+     "path": "modules/en/img/line.bmp",
+     "name": "img/line.bmp",
      "size": 19358,
      "sha256": "3d038f155c7ff1d5b65490d70d7b8ed80965fbaa4d8e393424aeb62472847e88"
     }
    ]
   },
   {
-   "path": "modules/en/resistencias.scalar",
-   "name": "resistencias.scalar",
+   "path": "modules/en/resistors.scalar",
+   "name": "resistors.scalar",
    "lang": "en",
    "title": "Resistors in parallel and series",
    "category": "Electricity",
@@ -809,6 +893,8 @@
    "version": "1",
    "size": 910,
    "sha256": "2067d9015db982dedf5dc56170b7d86d958a7c7d675e7502abfbe94ca0d2a2ec",
+   "replaces": "resistencias.scalar",
+   "replaces_sha256": "2067d9015db982dedf5dc56170b7d86d958a7c7d675e7502abfbe94ca0d2a2ec",
    "images": [
     {
      "path": "modules/en/img/ohmpar.bmp",
@@ -819,15 +905,17 @@
    ]
   },
   {
-   "path": "modules/en/rlc_serie.scalar",
-   "name": "rlc_serie.scalar",
+   "path": "modules/en/series_rlc.scalar",
+   "name": "series_rlc.scalar",
    "lang": "en",
    "title": "Series RLC circuit",
    "category": "Electricity",
    "author": "",
    "version": "1",
    "size": 1284,
-   "sha256": "33dc0d89cd62d94c9b0068f0176d504f092fab8d4d274fd205a5ed40dbbd0c76",
+   "sha256": "73ee50f3a1e4e81654f70b485f490c75ab33c61947899120cca2517530ed0dc1",
+   "replaces": "rlc_serie.scalar",
+   "replaces_sha256": "33dc0d89cd62d94c9b0068f0176d504f092fab8d4d274fd205a5ed40dbbd0c76",
    "images": [
     {
      "path": "modules/en/img/rlc.bmp",
@@ -836,35 +924,37 @@
      "sha256": "b38cede608de68148009db8faf82cae1b387a21f37ea958ed12413aa04600424"
     },
     {
-     "path": "modules/en/img/fasores.bmp",
-     "name": "img/fasores.bmp",
+     "path": "modules/en/img/phasors.bmp",
+     "name": "img/phasors.bmp",
      "size": 18766,
      "sha256": "e991b247d5d64dabeb1093fe8a84753997913e640f5acb2110f19bd765f84b34"
     }
    ]
   },
   {
-   "path": "modules/en/transformador.scalar",
-   "name": "transformador.scalar",
+   "path": "modules/en/transformer.scalar",
+   "name": "transformer.scalar",
    "lang": "en",
    "title": "Single-phase transformer",
    "category": "Electricity",
    "author": "",
    "version": "1",
-   "size": 1233,
-   "sha256": "c00a099b4b6a5060a31e5fd9523968acf40b547cba55e3766c02431808ec28db",
+   "size": 1239,
+   "sha256": "6558e6ba0c6c78e6d4158d7ad1b45ab247aabbd490a8306f4c394737e2cba8b6",
+   "replaces": "transformador.scalar",
+   "replaces_sha256": "c00a099b4b6a5060a31e5fd9523968acf40b547cba55e3766c02431808ec28db",
    "images": [
     {
-     "path": "modules/en/img/trafo.bmp",
-     "name": "img/trafo.bmp",
+     "path": "modules/en/img/transformer.bmp",
+     "name": "img/transformer.bmp",
      "size": 21726,
      "sha256": "f3d15fcf727bae1b35968e5852bb892293753e9155f8c632f4eea9c6e36206b1"
     }
    ]
   },
   {
-   "path": "modules/en/motor_asincrono.scalar",
-   "name": "motor_asincrono.scalar",
+   "path": "modules/en/induction_motor.scalar",
+   "name": "induction_motor.scalar",
    "lang": "en",
    "title": "Three-phase induction motor",
    "category": "Electricity",
@@ -872,6 +962,8 @@
    "version": "1",
    "size": 1168,
    "sha256": "83310d5cc6e3bf856f536273388124826a0309e8fe474b459c1ea2fc8fd69311",
+   "replaces": "motor_asincrono.scalar",
+   "replaces_sha256": "83310d5cc6e3bf856f536273388124826a0309e8fe474b459c1ea2fc8fd69311",
    "images": [
     {
      "path": "modules/en/img/motor.bmp",
@@ -882,19 +974,21 @@
    ]
   },
   {
-   "path": "modules/en/trifasica.scalar",
-   "name": "trifasica.scalar",
+   "path": "modules/en/three_phase.scalar",
+   "name": "three_phase.scalar",
    "lang": "en",
    "title": "Three-phase power and correction",
    "category": "Electricity",
    "author": "",
    "version": "1",
-   "size": 1036,
-   "sha256": "84c47976594465ece965da5057d28a6fc2d518956c62f84ea97f37589405151b",
+   "size": 1042,
+   "sha256": "24521ace2bf616065c49aaac3a9ce7d2431f852c8edbdceeceafb11a712c3907",
+   "replaces": "trifasica.scalar",
+   "replaces_sha256": "84c47976594465ece965da5057d28a6fc2d518956c62f84ea97f37589405151b",
    "images": [
     {
-     "path": "modules/en/img/trif.bmp",
-     "name": "img/trif.bmp",
+     "path": "modules/en/img/threephase.bmp",
+     "name": "img/threephase.bmp",
      "size": 22318,
      "sha256": "9d2d519f9117cd1163af2136aacb481f782ee1342ef44af0da750c619e239873"
     }
@@ -910,6 +1004,8 @@
    "version": "1",
    "size": 979,
    "sha256": "8232712cbe117823c5b847bdd4ab8e6576f5fcb51d20f9d23d3e97324d2f5346",
+   "replaces": "ne555_astable.scalar",
+   "replaces_sha256": "8232712cbe117823c5b847bdd4ab8e6576f5fcb51d20f9d23d3e97324d2f5346",
    "images": [
     {
      "path": "modules/en/img/ne555.bmp",
@@ -920,8 +1016,8 @@
    ]
   },
   {
-   "path": "modules/en/polarizacion_bjt.scalar",
-   "name": "polarizacion_bjt.scalar",
+   "path": "modules/en/bjt_bias.scalar",
+   "name": "bjt_bias.scalar",
    "lang": "en",
    "title": "BJT biasing",
    "category": "Electronics",
@@ -929,6 +1025,8 @@
    "version": "1",
    "size": 1142,
    "sha256": "d8713732e67c0b003b3870ec4731818eb733f07eb10b601f81526d840a4ad49e",
+   "replaces": "polarizacion_bjt.scalar",
+   "replaces_sha256": "d8713732e67c0b003b3870ec4731818eb733f07eb10b601f81526d840a4ad49e",
    "images": [
     {
      "path": "modules/en/img/bjt.bmp",
@@ -939,8 +1037,8 @@
    ]
   },
   {
-   "path": "modules/en/led_resistencia.scalar",
-   "name": "led_resistencia.scalar",
+   "path": "modules/en/led_resistor.scalar",
+   "name": "led_resistor.scalar",
    "lang": "en",
    "title": "LED with resistor",
    "category": "Electronics",
@@ -948,6 +1046,8 @@
    "version": "1",
    "size": 1007,
    "sha256": "8c78ddb8e9884ed243730d3414bef796d9070f54a8d0a0a0683da77db71223b3",
+   "replaces": "led_resistencia.scalar",
+   "replaces_sha256": "8c78ddb8e9884ed243730d3414bef796d9070f54a8d0a0a0683da77db71223b3",
    "images": [
     {
      "path": "modules/en/img/led.bmp",
@@ -958,8 +1058,8 @@
    ]
   },
   {
-   "path": "modules/en/amplificador_operacional.scalar",
-   "name": "amplificador_operacional.scalar",
+   "path": "modules/en/op_amp.scalar",
+   "name": "op_amp.scalar",
    "lang": "en",
    "title": "Operational amplifier",
    "category": "Electronics",
@@ -967,6 +1067,8 @@
    "version": "1",
    "size": 1216,
    "sha256": "f1f6e1ac95d43d09dcb525f0684409953b9c6d35d6a3cc1274cca9785e9744b6",
+   "replaces": "amplificador_operacional.scalar",
+   "replaces_sha256": "f1f6e1ac95d43d09dcb525f0684409953b9c6d35d6a3cc1274cca9785e9744b6",
    "images": [
     {
      "path": "modules/en/img/opamp.bmp",
@@ -977,27 +1079,29 @@
    ]
   },
   {
-   "path": "modules/en/filtro_rc.scalar",
-   "name": "filtro_rc.scalar",
+   "path": "modules/en/rc_filter.scalar",
+   "name": "rc_filter.scalar",
    "lang": "en",
    "title": "RC filter (Bode and step)",
    "category": "Electronics",
    "author": "",
    "version": "1",
    "size": 1014,
-   "sha256": "3873de538e138f9450c88c7bef5e6282e3f9810db07a373b6cc75121742e4385",
+   "sha256": "d592a831e3ee2b6616a6547daf60a96206e9cc5add66d654a77398719ed60b27",
+   "replaces": "filtro_rc.scalar",
+   "replaces_sha256": "3873de538e138f9450c88c7bef5e6282e3f9810db07a373b6cc75121742e4385",
    "images": [
     {
-     "path": "modules/en/img/filtrorc.bmp",
-     "name": "img/filtrorc.bmp",
+     "path": "modules/en/img/rcfilter.bmp",
+     "name": "img/rcfilter.bmp",
      "size": 18766,
      "sha256": "ed7b399cfb0ab3d4bbe3451ffd21fccd5914664aee0f920373dbae41efad8ccb"
     }
    ]
   },
   {
-   "path": "modules/en/convertidor_buck.scalar",
-   "name": "convertidor_buck.scalar",
+   "path": "modules/en/buck_converter.scalar",
+   "name": "buck_converter.scalar",
    "lang": "en",
    "title": "Step-down (buck) converter",
    "category": "Electronics",
@@ -1005,6 +1109,8 @@
    "version": "1",
    "size": 1090,
    "sha256": "455b420a9a03446de67e78e5f0c31c173b4266bd707d0fa9e076d09b02884341",
+   "replaces": "convertidor_buck.scalar",
+   "replaces_sha256": "455b420a9a03446de67e78e5f0c31c173b4266bd707d0fa9e076d09b02884341",
    "images": [
     {
      "path": "modules/en/img/buck.bmp",
@@ -1015,8 +1121,8 @@
    ]
   },
   {
-   "path": "modules/en/fotovoltaica.scalar",
-   "name": "fotovoltaica.scalar",
+   "path": "modules/en/photovoltaic.scalar",
+   "name": "photovoltaic.scalar",
    "lang": "en",
    "title": "Photovoltaic installation",
    "category": "Energy",
@@ -1024,6 +1130,8 @@
    "version": "1",
    "size": 1293,
    "sha256": "18d63516a7b4621b6fe74687221d5e70082a7854df69076764320290f184e957",
+   "replaces": "fotovoltaica.scalar",
+   "replaces_sha256": "18d63516a7b4621b6fe74687221d5e70082a7854df69076764320290f184e957",
    "images": [
     {
      "path": "modules/en/img/solar.bmp",
@@ -1034,171 +1142,189 @@
    ]
   },
   {
-   "path": "modules/en/aerogenerador.scalar",
-   "name": "aerogenerador.scalar",
+   "path": "modules/en/wind_turbine.scalar",
+   "name": "wind_turbine.scalar",
    "lang": "en",
    "title": "Wind turbine",
    "category": "Energy",
    "author": "",
    "version": "1",
-   "size": 1390,
-   "sha256": "086cdb8c4167639d223be8af10d70f1a340934aa784c9061f5f327a7eb154c7c",
+   "size": 1392,
+   "sha256": "47ba901d216d4b3b28955b81190615614c72893250e2f20b1220a5fae2127ace",
+   "replaces": "aerogenerador.scalar",
+   "replaces_sha256": "086cdb8c4167639d223be8af10d70f1a340934aa784c9061f5f327a7eb154c7c",
    "images": [
     {
-     "path": "modules/en/img/eolica.bmp",
-     "name": "img/eolica.bmp",
+     "path": "modules/en/img/windturb.bmp",
+     "name": "img/windturb.bmp",
      "size": 24686,
      "sha256": "19dde2f85a4509c23d2907c963c6a5108152764cf56158aac010d14a59d84288"
     }
    ]
   },
   {
-   "path": "modules/en/dispersion_gauss.scalar",
-   "name": "dispersion_gauss.scalar",
+   "path": "modules/en/gaussian_plume.scalar",
+   "name": "gaussian_plume.scalar",
    "lang": "en",
    "title": "Atmospheric dispersion",
    "category": "Environment",
    "author": "",
    "version": "1",
-   "size": 1861,
-   "sha256": "ff4835b9d35fa3c9e8d79b4f035925c9aa8ac855c7771754e5e7e2c7096c9f9b",
+   "size": 1859,
+   "sha256": "71f4a153a799db90b47ddf20046b6737e0e80a788ebf10e3aca19496d7d6e4a0",
+   "replaces": "dispersion_gauss.scalar",
+   "replaces_sha256": "ff4835b9d35fa3c9e8d79b4f035925c9aa8ac855c7771754e5e7e2c7096c9f9b",
    "images": [
     {
-     "path": "modules/en/img/penacho.bmp",
-     "name": "img/penacho.bmp",
+     "path": "modules/en/img/plume.bmp",
+     "name": "img/plume.bmp",
      "size": 22318,
      "sha256": "79b66e0775f2361d09c23c3fe52666ac09f2410064baeca8394581ff5910789d"
     }
    ]
   },
   {
-   "path": "modules/en/huella_carbono.scalar",
-   "name": "huella_carbono.scalar",
+   "path": "modules/en/carbon_footprint.scalar",
+   "name": "carbon_footprint.scalar",
    "lang": "en",
    "title": "Personal carbon footprint",
    "category": "Environment",
    "author": "",
    "version": "1",
-   "size": 1489,
-   "sha256": "bcb8bb1eace9fb3e3886037c8b5229d5c2e38f5482fb3fbef1c3676d397612f1",
+   "size": 1492,
+   "sha256": "f47c258927db50a8b48a780c76c37f036e2d3feca38ada92622bc174f1221bc7",
+   "replaces": "huella_carbono.scalar",
+   "replaces_sha256": "bcb8bb1eace9fb3e3886037c8b5229d5c2e38f5482fb3fbef1c3676d397612f1",
    "images": [
     {
-     "path": "modules/en/img/huella.bmp",
-     "name": "img/huella.bmp",
+     "path": "modules/en/img/footprint.bmp",
+     "name": "img/footprint.bmp",
      "size": 19358,
      "sha256": "4954056ebabbbe911bb00b3b1ee5819f7b3fcd5682c6087b5886d3c5dd31f258"
     }
    ]
   },
   {
-   "path": "modules/en/autoconsumo.scalar",
-   "name": "autoconsumo.scalar",
+   "path": "modules/en/solar_self_consumption.scalar",
+   "name": "solar_self_consumption.scalar",
    "lang": "en",
    "title": "Solar self-consumption with battery",
    "category": "Environment",
    "author": "",
    "version": "1",
-   "size": 1664,
-   "sha256": "c6911c69b235605b8867f75eb2106b3a17c7309d3b658349d888161a71d2adea",
+   "size": 1661,
+   "sha256": "f88d22aba6a4714f6123f111a974723a7684b59a02e26c102e049dd0f069cd7f",
+   "replaces": "autoconsumo.scalar",
+   "replaces_sha256": "c6911c69b235605b8867f75eb2106b3a17c7309d3b658349d888161a71d2adea",
    "images": [
     {
-     "path": "modules/en/img/autoconsumo.bmp",
-     "name": "img/autoconsumo.bmp",
+     "path": "modules/en/img/selfcons.bmp",
+     "name": "img/selfcons.bmp",
      "size": 22318,
      "sha256": "972bf9143f39b38787ebafe16eb6811a799724c5409d88f062ab56ccba361f97"
     }
    ]
   },
   {
-   "path": "modules/en/vaciado_deposito.scalar",
-   "name": "vaciado_deposito.scalar",
+   "path": "modules/en/tank_draining.scalar",
+   "name": "tank_draining.scalar",
    "lang": "en",
    "title": "Draining a tank",
    "category": "Hydraulics",
    "author": "",
    "version": "1",
-   "size": 1173,
-   "sha256": "bc9c2b7cfd0384723582d368caa7c5f4f5bd89847f35c078a660f2146cf87aa0",
+   "size": 1172,
+   "sha256": "0325d4e133c7d66b21e4aef0e671a37a1ee650c4b965ed8e3080961ab957263c",
+   "replaces": "vaciado_deposito.scalar",
+   "replaces_sha256": "bc9c2b7cfd0384723582d368caa7c5f4f5bd89847f35c078a660f2146cf87aa0",
    "images": [
     {
-     "path": "modules/en/img/orificio.bmp",
-     "name": "img/orificio.bmp",
+     "path": "modules/en/img/orifice.bmp",
+     "name": "img/orifice.bmp",
      "size": 23798,
      "sha256": "bf60f2ee314e9da95da4fa10765cddb99f0e096a78f733724c41ca5fee072fc0"
     }
    ]
   },
   {
-   "path": "modules/en/prensa_hidraulica.scalar",
-   "name": "prensa_hidraulica.scalar",
+   "path": "modules/en/hydraulic_press.scalar",
+   "name": "hydraulic_press.scalar",
    "lang": "en",
    "title": "Hydraulic press and cylinder",
    "category": "Hydraulics",
    "author": "",
    "version": "1",
-   "size": 1051,
-   "sha256": "2b3969c114fc560ad37634c99517490def8c331203745cab51dec4a715d4440f",
+   "size": 1050,
+   "sha256": "29de4a7d2b691374449da25a0314d11ec15de7fe11dfda9dce60ef709b03ccd8",
+   "replaces": "prensa_hidraulica.scalar",
+   "replaces_sha256": "2b3969c114fc560ad37634c99517490def8c331203745cab51dec4a715d4440f",
    "images": [
     {
-     "path": "modules/en/img/prensa.bmp",
-     "name": "img/prensa.bmp",
+     "path": "modules/en/img/press.bmp",
+     "name": "img/press.bmp",
      "size": 23206,
      "sha256": "59659476f5635a85f38e6bb7a0de19808d27a5d7da82ee05009cba616d81ba6b"
     }
    ]
   },
   {
-   "path": "modules/en/canal_manning.scalar",
-   "name": "canal_manning.scalar",
+   "path": "modules/en/manning_channel.scalar",
+   "name": "manning_channel.scalar",
    "lang": "en",
    "title": "Open channel (Manning)",
    "category": "Hydraulics",
    "author": "",
    "version": "1",
-   "size": 1269,
-   "sha256": "3806d455a0847c741d995913ae0978240f809079bb36467125a77ad7982aa3c7",
+   "size": 1271,
+   "sha256": "9a17fcbbe7d8183b5e17c2be08a9914b6a9852c57314f689eb7e9a5631068e5e",
+   "replaces": "canal_manning.scalar",
+   "replaces_sha256": "3806d455a0847c741d995913ae0978240f809079bb36467125a77ad7982aa3c7",
    "images": [
     {
-     "path": "modules/en/img/canal.bmp",
-     "name": "img/canal.bmp",
+     "path": "modules/en/img/channel.bmp",
+     "name": "img/channel.bmp",
      "size": 19358,
      "sha256": "4decb04e18c5802d2373682e72c32e80c3b77fdc2c2e94c6516b2557bf0fea0e"
     }
    ]
   },
   {
-   "path": "modules/en/tuberia.scalar",
-   "name": "tuberia.scalar",
+   "path": "modules/en/pipe_loss.scalar",
+   "name": "pipe_loss.scalar",
    "lang": "en",
    "title": "Pipe head loss",
    "category": "Hydraulics",
    "author": "",
    "version": "1",
-   "size": 1284,
-   "sha256": "8e53df3a0b69933dc31a70ad5f7596dd4e0c5552b88bab28c7d9a3a34f9109f1",
+   "size": 1281,
+   "sha256": "54cd450ce4bec27853e27139825989fe9e3b7b436e573426e4c6b434aa30dba5",
+   "replaces": "tuberia.scalar",
+   "replaces_sha256": "8e53df3a0b69933dc31a70ad5f7596dd4e0c5552b88bab28c7d9a3a34f9109f1",
    "images": [
     {
-     "path": "modules/en/img/tuberia.bmp",
-     "name": "img/tuberia.bmp",
+     "path": "modules/en/img/pipe.bmp",
+     "name": "img/pipe.bmp",
      "size": 17878,
      "sha256": "a986691b8b46ae6820c2f4cac414cbb878b0a17bf822f3d0d46fdba37114c43f"
     }
    ]
   },
   {
-   "path": "modules/en/bomba.scalar",
-   "name": "bomba.scalar",
+   "path": "modules/en/pump.scalar",
+   "name": "pump.scalar",
    "lang": "en",
    "title": "Pump: operating point and NPSH",
    "category": "Hydraulics",
    "author": "",
    "version": "1",
-   "size": 1320,
-   "sha256": "76603b7050e3621731a65cb555f087a0bc9b64875d168e96dd357b79279a26a5",
+   "size": 1319,
+   "sha256": "15e075337c77dcec20809ac744fc2d247486b16060fd2b02f10a99e0a57fe1f7",
+   "replaces": "bomba.scalar",
+   "replaces_sha256": "76603b7050e3621731a65cb555f087a0bc9b64875d168e96dd357b79279a26a5",
    "images": [
     {
-     "path": "modules/en/img/bomba.bmp",
-     "name": "img/bomba.bmp",
+     "path": "modules/en/img/pump.bmp",
+     "name": "img/pump.bmp",
      "size": 24686,
      "sha256": "659ba141a48a6b033fd811444090df14669ce2ef9f2b6993417c8ab389574673"
     }
@@ -1214,6 +1340,8 @@
    "version": "1",
    "size": 1050,
    "sha256": "2911ead911d9181b18887aa69211a9a3d1fdb3661cdee1e5c7a0c79073f9a2b4",
+   "replaces": "venturi.scalar",
+   "replaces_sha256": "2911ead911d9181b18887aa69211a9a3d1fdb3661cdee1e5c7a0c79073f9a2b4",
    "images": [
     {
      "path": "modules/en/img/venturi.bmp",
@@ -1224,122 +1352,134 @@
    ]
   },
   {
-   "path": "modules/en/curva_carretera.scalar",
-   "name": "curva_carretera.scalar",
+   "path": "modules/en/road_curve.scalar",
+   "name": "road_curve.scalar",
    "lang": "en",
    "title": "Circular road curve",
    "category": "Infrastructure",
    "author": "",
    "version": "1",
    "size": 1443,
-   "sha256": "0fb7dcaa1ce1ad3ce91556f79cefee24c15d63f50cb81b05fbd3cf8cca3a743b",
+   "sha256": "b20439a411f7e8f03bfd8645508f9c826168cc5568ad4fe802c4023275c71af4",
+   "replaces": "curva_carretera.scalar",
+   "replaces_sha256": "0fb7dcaa1ce1ad3ce91556f79cefee24c15d63f50cb81b05fbd3cf8cca3a743b",
    "images": [
     {
-     "path": "modules/en/img/curva.bmp",
-     "name": "img/curva.bmp",
+     "path": "modules/en/img/curve.bmp",
+     "name": "img/curve.bmp",
      "size": 23798,
      "sha256": "c4b1444cf514d8cd0b9a118d442896af87043ab8ea62ec52f8e8aba51689b2a3"
     }
    ]
   },
   {
-   "path": "modules/en/caudal_racional.scalar",
-   "name": "caudal_racional.scalar",
+   "path": "modules/en/rational_flow.scalar",
+   "name": "rational_flow.scalar",
    "lang": "en",
    "title": "Flood peak flow (rational)",
    "category": "Infrastructure",
    "author": "",
    "version": "1",
-   "size": 1206,
-   "sha256": "f58d61bec8d6db94cf09cf289242867f4ed4f76ad5813e3468e7b2ac3e3c5e6f",
+   "size": 1205,
+   "sha256": "07f097f4f777261ef871b1705a504d6213937cc04830e7eb46c78cf80601b665",
+   "replaces": "caudal_racional.scalar",
+   "replaces_sha256": "f58d61bec8d6db94cf09cf289242867f4ed4f76ad5813e3468e7b2ac3e3c5e6f",
    "images": [
     {
-     "path": "modules/en/img/cuenca.bmp",
-     "name": "img/cuenca.bmp",
+     "path": "modules/en/img/basin.bmp",
+     "name": "img/basin.bmp",
      "size": 22318,
      "sha256": "77bde8289a87303ea3237469619b4925262e19258a513e419758d289583b35f7"
     }
    ]
   },
   {
-   "path": "modules/en/zapata.scalar",
-   "name": "zapata.scalar",
+   "path": "modules/en/footing.scalar",
+   "name": "footing.scalar",
    "lang": "en",
    "title": "Isolated footing",
    "category": "Infrastructure",
    "author": "",
    "version": "1",
-   "size": 1549,
-   "sha256": "09fa54542e6298cf1e19a2b957a9e8e18998ebc32ab2aba78ce02eaf78361679",
+   "size": 1550,
+   "sha256": "8d96b64a45f4c861cf741f5cd8feaf25c8732c50495a4aee3b8e13f433afa235",
+   "replaces": "zapata.scalar",
+   "replaces_sha256": "09fa54542e6298cf1e19a2b957a9e8e18998ebc32ab2aba78ce02eaf78361679",
    "images": [
     {
-     "path": "modules/en/img/zapata.bmp",
-     "name": "img/zapata.bmp",
+     "path": "modules/en/img/footing.bmp",
+     "name": "img/footing.bmp",
      "size": 23206,
      "sha256": "56dd6ae060219d2579baa0ac3624af394c1ce88333d9a3b6df08b0016acc8572"
     }
    ]
   },
   {
-   "path": "modules/en/viga_hormigon.scalar",
-   "name": "viga_hormigon.scalar",
+   "path": "modules/en/concrete_beam.scalar",
+   "name": "concrete_beam.scalar",
    "lang": "en",
    "title": "Reinforced concrete beam",
    "category": "Infrastructure",
    "author": "",
    "version": "1",
    "size": 1623,
-   "sha256": "6d7e71ab836f49bb1fe4a311ad1307f5566b10cbed2271a3af12e3a67dc8cc66",
+   "sha256": "35f9bc4052e9558ab991be312f757f6531c19e28dd29f88f6402053be63f573f",
+   "replaces": "viga_hormigon.scalar",
+   "replaces_sha256": "6d7e71ab836f49bb1fe4a311ad1307f5566b10cbed2271a3af12e3a67dc8cc66",
    "images": [
     {
-     "path": "modules/en/img/hormigon.bmp",
-     "name": "img/hormigon.bmp",
+     "path": "modules/en/img/concrete.bmp",
+     "name": "img/concrete.bmp",
      "size": 23798,
      "sha256": "2e594b109d588ed3310ab5c1649e8784d1bc4cbebbc1dc0c0cc0ee0e6fd14b03"
     }
    ]
   },
   {
-   "path": "modules/en/muro_contencion.scalar",
-   "name": "muro_contencion.scalar",
+   "path": "modules/en/retaining_wall.scalar",
+   "name": "retaining_wall.scalar",
    "lang": "en",
    "title": "Retaining wall",
    "category": "Infrastructure",
    "author": "",
    "version": "1",
    "size": 1552,
-   "sha256": "1cd1b721219c8c56bacd9ca474c4a5615005dba54e907aa94eafed8af6e6a62f",
+   "sha256": "ecaf523abf28e7d6666004b8a01813bd933f47996a51cc7d12a1888647bde55d",
+   "replaces": "muro_contencion.scalar",
+   "replaces_sha256": "1cd1b721219c8c56bacd9ca474c4a5615005dba54e907aa94eafed8af6e6a62f",
    "images": [
     {
-     "path": "modules/en/img/muro.bmp",
-     "name": "img/muro.bmp",
+     "path": "modules/en/img/wall.bmp",
+     "name": "img/wall.bmp",
      "size": 25278,
      "sha256": "0ab1fe7e988b7db446b777d6a11583e8e55910c64428bab244719dec9f3c44e3"
     }
    ]
   },
   {
-   "path": "modules/en/pandeo.scalar",
-   "name": "pandeo.scalar",
+   "path": "modules/en/buckling.scalar",
+   "name": "buckling.scalar",
    "lang": "en",
    "title": "Column buckling",
    "category": "Materials",
    "author": "",
    "version": "1",
-   "size": 1355,
-   "sha256": "09a31aebe17dc2a1245f2db4b1ff4c1f511fefd9fe59d87f4d30e15220730423",
+   "size": 1354,
+   "sha256": "8dba0702723c05e19e3b81e03b8066a39462999e10599b2208181c4e2dfdf00f",
+   "replaces": "pandeo.scalar",
+   "replaces_sha256": "09a31aebe17dc2a1245f2db4b1ff4c1f511fefd9fe59d87f4d30e15220730423",
    "images": [
     {
-     "path": "modules/en/img/columna.bmp",
-     "name": "img/columna.bmp",
+     "path": "modules/en/img/column.bmp",
+     "name": "img/column.bmp",
      "size": 24390,
      "sha256": "2bf16e0999bccf9ca3c5b013fbc8f252b6d1641d3cde3bf9208979c798b4183b"
     }
    ]
   },
   {
-   "path": "modules/en/circulo_mohr.scalar",
-   "name": "circulo_mohr.scalar",
+   "path": "modules/en/mohr_circle.scalar",
+   "name": "mohr_circle.scalar",
    "lang": "en",
    "title": "Mohr's circle",
    "category": "Materials",
@@ -1347,6 +1487,8 @@
    "version": "1",
    "size": 1222,
    "sha256": "7676e5c4247510e99a71d8b8e7980b438957b812501223d062f1e3833a289310",
+   "replaces": "circulo_mohr.scalar",
+   "replaces_sha256": "7676e5c4247510e99a71d8b8e7980b438957b812501223d062f1e3833a289310",
    "images": [
     {
      "path": "modules/en/img/mohr.bmp",
@@ -1357,128 +1499,140 @@
    ]
   },
   {
-   "path": "modules/en/ensayo_traccion.scalar",
-   "name": "ensayo_traccion.scalar",
+   "path": "modules/en/tensile_test.scalar",
+   "name": "tensile_test.scalar",
    "lang": "en",
    "title": "Tensile test",
    "category": "Materials",
    "author": "",
    "version": "1",
-   "size": 1402,
-   "sha256": "5b46d67ec81087c63cc11cb8e5c22ece8268a9e279f2931a0710bf82a220c9e5",
+   "size": 1403,
+   "sha256": "27762185069eadc177f8f6a43d2e24fcffcb2c1e529160fba60f3815d2587198",
+   "replaces": "ensayo_traccion.scalar",
+   "replaces_sha256": "5b46d67ec81087c63cc11cb8e5c22ece8268a9e279f2931a0710bf82a220c9e5",
    "images": [
     {
-     "path": "modules/en/img/probeta.bmp",
-     "name": "img/probeta.bmp",
+     "path": "modules/en/img/specimen.bmp",
+     "name": "img/specimen.bmp",
      "size": 22318,
      "sha256": "adc4984a7598816cb294cc12161f2087ee9facb3340f1c9bf9906ed52af5fb9e"
     }
    ]
   },
   {
-   "path": "modules/en/dilatacion.scalar",
-   "name": "dilatacion.scalar",
+   "path": "modules/en/thermal_expansion.scalar",
+   "name": "thermal_expansion.scalar",
    "lang": "en",
    "title": "Thermal expansion",
    "category": "Materials",
    "author": "",
    "version": "1",
-   "size": 1152,
-   "sha256": "355c0be26b3b543ea097a580d6d12ea4b477997cfb07f5e295a1a8bd0527248e",
+   "size": 1155,
+   "sha256": "63e31d490cf941de4b253042d3def0a153997a96a78f61e54fc50fbb8aa50a26",
+   "replaces": "dilatacion.scalar",
+   "replaces_sha256": "355c0be26b3b543ea097a580d6d12ea4b477997cfb07f5e295a1a8bd0527248e",
    "images": [
     {
-     "path": "modules/en/img/dilata.bmp",
-     "name": "img/dilata.bmp",
+     "path": "modules/en/img/expansion.bmp",
+     "name": "img/expansion.bmp",
      "size": 17878,
      "sha256": "7ee005f389e288c151e66c3b557aa07706b6254533e4ce50aa43c6ce0d366a58"
     }
    ]
   },
   {
-   "path": "modules/en/viga_puntual.scalar",
-   "name": "viga_puntual.scalar",
+   "path": "modules/en/beam_point_load.scalar",
+   "name": "beam_point_load.scalar",
    "lang": "en",
    "title": "Beam with point load",
    "category": "Mechanics",
    "author": "",
    "version": "1",
-   "size": 1384,
-   "sha256": "2d573e0c289bb2d942c63631e9e490e54921b7165aed87b4e2aa73590617659c",
+   "size": 1385,
+   "sha256": "427f4313b6fdf1b8ac64b19de73b46ccc7f2fbcbc71ba9a33afca59332e9cba2",
+   "replaces": "viga_puntual.scalar",
+   "replaces_sha256": "2d573e0c289bb2d942c63631e9e490e54921b7165aed87b4e2aa73590617659c",
    "images": [
     {
-     "path": "modules/en/img/viga.bmp",
-     "name": "img/viga.bmp",
+     "path": "modules/en/img/beam2.bmp",
+     "name": "img/beam2.bmp",
      "size": 22318,
      "sha256": "10093b6865b718ee1945e20879ff23217746505491c8d9da359a01ee41ced8dd"
     },
     {
-     "path": "modules/en/img/seccion.bmp",
-     "name": "img/seccion.bmp",
+     "path": "modules/en/img/section.bmp",
+     "name": "img/section.bmp",
      "size": 19062,
      "sha256": "4cf0cdca3d5e43477b03ff95c202d9020d6c9ad7fe78e0f3c3983591686eb09f"
     }
    ]
   },
   {
-   "path": "modules/en/correa.scalar",
-   "name": "correa.scalar",
+   "path": "modules/en/belt_drive.scalar",
+   "name": "belt_drive.scalar",
    "lang": "en",
    "title": "Belt drive",
    "category": "Mechanics",
    "author": "",
    "version": "1",
-   "size": 1269,
-   "sha256": "53b8b1538cdf203f9dbfd08a7657aed3613ba0840de235a2cbd5ba76461da068",
+   "size": 1267,
+   "sha256": "26e2b4d83af4f03eadc94e97419a1b5e6caf2f14396767deea20f5553bb7b445",
+   "replaces": "correa.scalar",
+   "replaces_sha256": "53b8b1538cdf203f9dbfd08a7657aed3613ba0840de235a2cbd5ba76461da068",
    "images": [
     {
-     "path": "modules/en/img/correa.bmp",
-     "name": "img/correa.bmp",
+     "path": "modules/en/img/belt.bmp",
+     "name": "img/belt.bmp",
      "size": 22318,
      "sha256": "22ce4c69f3925a1f8230026935fd033a3b9beba5dfee375a65a800002ddcc121"
     }
    ]
   },
   {
-   "path": "modules/en/union_atornillada.scalar",
-   "name": "union_atornillada.scalar",
+   "path": "modules/en/bolted_joint.scalar",
+   "name": "bolted_joint.scalar",
    "lang": "en",
    "title": "Bolted joint",
    "category": "Mechanics",
    "author": "",
    "version": "1",
-   "size": 1147,
-   "sha256": "4993fa41299a9156c4bc193ef3abeced74a8e0f73b0c601da38ace6f96eb2e9e",
+   "size": 1143,
+   "sha256": "721a2199896a7ab9d59793e01f8d353f1f4972603edbf22684c43983447ee660",
+   "replaces": "union_atornillada.scalar",
+   "replaces_sha256": "4993fa41299a9156c4bc193ef3abeced74a8e0f73b0c601da38ace6f96eb2e9e",
    "images": [
     {
-     "path": "modules/en/img/tornillo.bmp",
-     "name": "img/tornillo.bmp",
+     "path": "modules/en/img/bolt.bmp",
+     "name": "img/bolt.bmp",
      "size": 23798,
      "sha256": "8fcb549ab84043964fd4272b225eef1267c0a3810652b6298031e698835f45d7"
     }
    ]
   },
   {
-   "path": "modules/en/resorte_helicoidal.scalar",
-   "name": "resorte_helicoidal.scalar",
+   "path": "modules/en/helical_spring.scalar",
+   "name": "helical_spring.scalar",
    "lang": "en",
    "title": "Helical compression spring",
    "category": "Mechanics",
    "author": "",
    "version": "1",
-   "size": 1231,
-   "sha256": "140d5a6aac9cdb2c234b9b95056233d4ac7ca509f57a551141ccf3e19d7ebbcc",
+   "size": 1228,
+   "sha256": "18663ef5d89ce5b185ee9bf79a473cbe878afd5a50aef76eff4d2dec972a7243",
+   "replaces": "resorte_helicoidal.scalar",
+   "replaces_sha256": "140d5a6aac9cdb2c234b9b95056233d4ac7ca509f57a551141ccf3e19d7ebbcc",
    "images": [
     {
-     "path": "modules/en/img/helicoidal.bmp",
-     "name": "img/helicoidal.bmp",
+     "path": "modules/en/img/helical.bmp",
+     "name": "img/helical.bmp",
      "size": 22318,
      "sha256": "ad1876182f7abb81413f9c1d63e2203a4e090b1a21eecf0ac545aa1ddc3714ec"
     }
    ]
   },
   {
-   "path": "modules/en/arbol_torsion.scalar",
-   "name": "arbol_torsion.scalar",
+   "path": "modules/en/shaft_torsion.scalar",
+   "name": "shaft_torsion.scalar",
    "lang": "en",
    "title": "Shaft in torsion",
    "category": "Mechanics",
@@ -1486,6 +1640,8 @@
    "version": "1",
    "size": 1275,
    "sha256": "4c911888685e306b7ffe38886069784f8e9c531a5414369b303a635f9899abe7",
+   "replaces": "arbol_torsion.scalar",
+   "replaces_sha256": "4c911888685e306b7ffe38886069784f8e9c531a5414369b303a635f9899abe7",
    "images": [
     {
      "path": "modules/en/img/torsion.bmp",
@@ -1496,65 +1652,71 @@
    ]
   },
   {
-   "path": "modules/en/engranajes.scalar",
-   "name": "engranajes.scalar",
+   "path": "modules/en/spur_gears.scalar",
+   "name": "spur_gears.scalar",
    "lang": "en",
    "title": "Spur gears",
    "category": "Mechanics",
    "author": "",
    "version": "1",
-   "size": 1395,
-   "sha256": "33f98eedf5818582be5ff2b197eea9d642a2f47776876308f9cd465f8d03c7dc",
+   "size": 1392,
+   "sha256": "4b5b71429775eeaf9a7cbb91049f618daddcb14b18f88afdfc3367034c4ef441",
+   "replaces": "engranajes.scalar",
+   "replaces_sha256": "33f98eedf5818582be5ff2b197eea9d642a2f47776876308f9cd465f8d03c7dc",
    "images": [
     {
-     "path": "modules/en/img/engrane.bmp",
-     "name": "img/engrane.bmp",
+     "path": "modules/en/img/gear.bmp",
+     "name": "img/gear.bmp",
      "size": 24686,
      "sha256": "046bb0e1b3bbb41ee4d45e8f456c6aba2aa0df9db23e95bc5e92468b20391788"
     }
    ]
   },
   {
-   "path": "modules/en/ortodromica.scalar",
-   "name": "ortodromica.scalar",
+   "path": "modules/en/great_circle.scalar",
+   "name": "great_circle.scalar",
    "lang": "en",
    "title": "Great circle and rhumb line",
    "category": "Navigation and aviation",
    "author": "",
    "version": "1",
    "size": 1925,
-   "sha256": "47c5bce086aed891d77bd699d90b809166541c55b672a09d3aa82bc591250e1e",
+   "sha256": "cb0cf9df717071caa74f2816ef54636f67dd12fb7fe9ba44970e99fd45413929",
+   "replaces": "ortodromica.scalar",
+   "replaces_sha256": "47c5bce086aed891d77bd699d90b809166541c55b672a09d3aa82bc591250e1e",
    "images": [
     {
-     "path": "modules/en/img/globo.bmp",
-     "name": "img/globo.bmp",
+     "path": "modules/en/img/globe.bmp",
+     "name": "img/globe.bmp",
      "size": 23798,
      "sha256": "ebc22964c8146cfd790915bfafcaaa27548d815b3c267fb2302f6f4fcf543760"
     }
    ]
   },
   {
-   "path": "modules/en/ala_avion.scalar",
-   "name": "ala_avion.scalar",
+   "path": "modules/en/aircraft_lift.scalar",
+   "name": "aircraft_lift.scalar",
    "lang": "en",
    "title": "Lift and aircraft performance",
    "category": "Navigation and aviation",
    "author": "",
    "version": "1",
-   "size": 1437,
-   "sha256": "b0c47ad4aff2d4537b8ea92849b13ad72fb1d75717fb15edafbd7ef3124b71ee",
+   "size": 1438,
+   "sha256": "53faaac8780b4307082d7f39709643ae02ec1f34c8849de591f170b5cf440793",
+   "replaces": "ala_avion.scalar",
+   "replaces_sha256": "b0c47ad4aff2d4537b8ea92849b13ad72fb1d75717fb15edafbd7ef3124b71ee",
    "images": [
     {
-     "path": "modules/en/img/ala.bmp",
-     "name": "img/ala.bmp",
+     "path": "modules/en/img/wing.bmp",
+     "name": "img/wing.bmp",
      "size": 20838,
      "sha256": "81652424396759a89758ec7ad1695f543596e41f81bb029985b5497dbb8fb511"
     }
    ]
   },
   {
-   "path": "modules/en/atmosfera.scalar",
-   "name": "atmosfera.scalar",
+   "path": "modules/en/standard_atmosphere.scalar",
+   "name": "standard_atmosphere.scalar",
    "lang": "en",
    "title": "Standard atmosphere (ISA)",
    "category": "Navigation and aviation",
@@ -1562,6 +1724,8 @@
    "version": "1",
    "size": 1461,
    "sha256": "fc76fb965ae87fe2a6d8d8b9d958d9560108a76d3d6e5d0900effba2af176583",
+   "replaces": "atmosfera.scalar",
+   "replaces_sha256": "fc76fb965ae87fe2a6d8d8b9d958d9560108a76d3d6e5d0900effba2af176583",
    "images": [
     {
      "path": "modules/en/img/atmos.bmp",
@@ -1572,38 +1736,42 @@
    ]
   },
   {
-   "path": "modules/en/triangulo_viento.scalar",
-   "name": "triangulo_viento.scalar",
+   "path": "modules/en/wind_triangle.scalar",
+   "name": "wind_triangle.scalar",
    "lang": "en",
    "title": "Wind triangle",
    "category": "Navigation and aviation",
    "author": "",
    "version": "1",
-   "size": 1297,
-   "sha256": "0f8b5e2a0067e3db7d8d7bb7115a93b75ee4ca61535b1bf7002a5daf2d4178d1",
+   "size": 1295,
+   "sha256": "40fc19ab80519d2848465989afb8850eb77320e7fe76cc6c0e07f9ec218c7c2c",
+   "replaces": "triangulo_viento.scalar",
+   "replaces_sha256": "0f8b5e2a0067e3db7d8d7bb7115a93b75ee4ca61535b1bf7002a5daf2d4178d1",
    "images": [
     {
-     "path": "modules/en/img/viento.bmp",
-     "name": "img/viento.bmp",
+     "path": "modules/en/img/wind.bmp",
+     "name": "img/wind.bmp",
      "size": 22318,
      "sha256": "cc736b5349002be268d377900bc1cf012315993ca69e03f2cd13bb58b857db26"
     }
    ]
   },
   {
-   "path": "modules/en/subred_ipv4.scalar",
-   "name": "subred_ipv4.scalar",
+   "path": "modules/en/ipv4_subnet.scalar",
+   "name": "ipv4_subnet.scalar",
    "lang": "en",
    "title": "IPv4 subnets",
    "category": "Networks",
    "author": "",
    "version": "1",
    "size": 1925,
-   "sha256": "06ebf43f4e41d8ed70af3074dd15273c7414865b3875f9c7da5b31e8c92c2b1f",
+   "sha256": "0e89e490ce4278ed374617539e62554debe5dfc70467574db99437eb38539f57",
+   "replaces": "subred_ipv4.scalar",
+   "replaces_sha256": "06ebf43f4e41d8ed70af3074dd15273c7414865b3875f9c7da5b31e8c92c2b1f",
    "images": [
     {
-     "path": "modules/en/img/subred.bmp",
-     "name": "img/subred.bmp",
+     "path": "modules/en/img/subnet.bmp",
+     "name": "img/subnet.bmp",
      "size": 19358,
      "sha256": "bbf09646345b7f689108330db7be7b608b7f43bd12541e5d3ad2c09d68cae0c1"
     }
@@ -1618,30 +1786,34 @@
    "author": "",
    "version": "1",
    "size": 1121,
-   "sha256": "2ce40ea44c7a946253fd7301a9da15f8a66bf43a2591d44744c7afee5149f737",
+   "sha256": "0ce621602108661ba16b137bb0ad36f83506486364dcc8c4a7e0466b989e9917",
+   "replaces": "ipv6_plan.scalar",
+   "replaces_sha256": "2ce40ea44c7a946253fd7301a9da15f8a66bf43a2591d44744c7afee5149f737",
    "images": [
     {
-     "path": "modules/en/img/subred.bmp",
-     "name": "img/subred.bmp",
+     "path": "modules/en/img/subnet.bmp",
+     "name": "img/subnet.bmp",
      "size": 19358,
      "sha256": "bbf09646345b7f689108330db7be7b608b7f43bd12541e5d3ad2c09d68cae0c1"
     }
    ]
   },
   {
-   "path": "modules/en/latencia_tcp.scalar",
-   "name": "latencia_tcp.scalar",
+   "path": "modules/en/tcp_latency.scalar",
+   "name": "tcp_latency.scalar",
    "lang": "en",
    "title": "Network latency and throughput",
    "category": "Networks",
    "author": "",
    "version": "1",
-   "size": 1392,
-   "sha256": "2817a4282964bab8b3be43e9f2a3f0c412cc1a75decc763836091b0b1c32873c",
+   "size": 1391,
+   "sha256": "e051faedb3f8ebdbd35406e85a012382b0037f198bee4df6938b731451521240",
+   "replaces": "latencia_tcp.scalar",
+   "replaces_sha256": "2817a4282964bab8b3be43e9f2a3f0c412cc1a75decc763836091b0b1c32873c",
    "images": [
     {
-     "path": "modules/en/img/latencia.bmp",
-     "name": "img/latencia.bmp",
+     "path": "modules/en/img/latency.bmp",
+     "name": "img/latency.bmp",
      "size": 22318,
      "sha256": "64ecb5fafabbcdadcbafcafb7ffaeee80cc9197c4ce17a50abe24e50cfcfecd5"
     }
@@ -1655,12 +1827,14 @@
    "category": "Networks",
    "author": "",
    "version": "1",
-   "size": 1245,
-   "sha256": "5624255d9604ecb4e833d9fa4c2a2303e3340461f095390bf92d69d09f694a79",
+   "size": 1246,
+   "sha256": "8522945391ba8b429b6f8ea7982dd4027a105e6fa785784338946c9586a4b8c7",
+   "replaces": "erlang.scalar",
+   "replaces_sha256": "5624255d9604ecb4e833d9fa4c2a2303e3340461f095390bf92d69d09f694a79",
    "images": [
     {
-     "path": "modules/en/img/colas.bmp",
-     "name": "img/colas.bmp",
+     "path": "modules/en/img/queues.bmp",
+     "name": "img/queues.bmp",
      "size": 17878,
      "sha256": "63dc28e93f5165bca5286541b2553391a49c9aaf0f939e9c11113d33f062f233"
     }
@@ -1676,6 +1850,8 @@
    "version": "1",
    "size": 1227,
    "sha256": "ce9839a3184361606ae3b269ba4c987c1aa87fbfafb4bbf7e6757cd6d9dca9da",
+   "replaces": "doppler.scalar",
+   "replaces_sha256": "ce9839a3184361606ae3b269ba4c987c1aa87fbfafb4bbf7e6757cd6d9dca9da",
    "images": [
     {
      "path": "modules/en/img/doppler.bmp",
@@ -1686,141 +1862,155 @@
    ]
   },
   {
-   "path": "modules/en/haz_laser.scalar",
-   "name": "haz_laser.scalar",
+   "path": "modules/en/laser_beam.scalar",
+   "name": "laser_beam.scalar",
    "lang": "en",
    "title": "Gaussian laser beam",
    "category": "Optics and acoustics",
    "author": "",
    "version": "1",
-   "size": 1222,
-   "sha256": "d41e35971f895be386cc1a6f5d11916b34530825e5470579e4fd676c881b2fd7",
+   "size": 1223,
+   "sha256": "68b32a8e662ab45e3150787b73db0e44fe1f0ca019ccf5a80d15d159b7cf504a",
+   "replaces": "haz_laser.scalar",
+   "replaces_sha256": "d41e35971f895be386cc1a6f5d11916b34530825e5470579e4fd676c881b2fd7",
    "images": [
     {
-     "path": "modules/en/img/haz.bmp",
-     "name": "img/haz.bmp",
+     "path": "modules/en/img/beam.bmp",
+     "name": "img/beam.bmp",
      "size": 17878,
      "sha256": "f05b9795dc409e2bff32609898decfa52aaf5bb5e9ad4be1f49dbdeac8e68e7a"
     }
    ]
   },
   {
-   "path": "modules/en/reverberacion.scalar",
-   "name": "reverberacion.scalar",
+   "path": "modules/en/reverberation.scalar",
+   "name": "reverberation.scalar",
    "lang": "en",
    "title": "Room reverberation",
    "category": "Optics and acoustics",
    "author": "",
    "version": "1",
    "size": 1317,
-   "sha256": "d981f7e8213952813dbfd3da93a306ce4e55c3844753e9370ab3ba60e2905e22",
+   "sha256": "c777d6f4b6577a785c7629d3ea9c23d41f409cdb56bc414cb340497a5341c7dd",
+   "replaces": "reverberacion.scalar",
+   "replaces_sha256": "d981f7e8213952813dbfd3da93a306ce4e55c3844753e9370ab3ba60e2905e22",
    "images": [
     {
-     "path": "modules/en/img/sala.bmp",
-     "name": "img/sala.bmp",
+     "path": "modules/en/img/room.bmp",
+     "name": "img/room.bmp",
      "size": 22318,
      "sha256": "8e81a6ef953cb28128bebb2fb6760fe5760875600abd390ae1ec522ed7dc3648"
     }
    ]
   },
   {
-   "path": "modules/en/difraccion.scalar",
-   "name": "difraccion.scalar",
+   "path": "modules/en/diffraction.scalar",
+   "name": "diffraction.scalar",
    "lang": "en",
    "title": "Slits and diffraction grating",
    "category": "Optics and acoustics",
    "author": "",
    "version": "1",
-   "size": 1149,
-   "sha256": "65adf128ecf000e81dcc84ce9e64e512e52b8eeb6d3dd89c5e3e65b5de5d6331",
+   "size": 1146,
+   "sha256": "11f7c8565ff99a2c73136be13c683d8ab48242dcf0bdaa125fc002b9f16ac58c",
+   "replaces": "difraccion.scalar",
+   "replaces_sha256": "65adf128ecf000e81dcc84ce9e64e512e52b8eeb6d3dd89c5e3e65b5de5d6331",
    "images": [
     {
-     "path": "modules/en/img/rendija.bmp",
-     "name": "img/rendija.bmp",
+     "path": "modules/en/img/slit.bmp",
+     "name": "img/slit.bmp",
      "size": 22318,
      "sha256": "a6d48b1a04305d3bee15aad50171f528ed135e56018034a08954192557b232fe"
     }
    ]
   },
   {
-   "path": "modules/en/nivel_sonoro.scalar",
-   "name": "nivel_sonoro.scalar",
+   "path": "modules/en/sound_level.scalar",
+   "name": "sound_level.scalar",
    "lang": "en",
    "title": "Sound level and exposure",
    "category": "Optics and acoustics",
    "author": "",
    "version": "1",
-   "size": 1307,
-   "sha256": "f9bab065a048aebaec5ba7ddb2afe7968a28abd2fc474da9e94810e80b75c3e6",
+   "size": 1306,
+   "sha256": "7f5bee95b03cea1806bf4ac6724f047989942a06899d03dc20bfe6fc3e777482",
+   "replaces": "nivel_sonoro.scalar",
+   "replaces_sha256": "f9bab065a048aebaec5ba7ddb2afe7968a28abd2fc474da9e94810e80b75c3e6",
    "images": [
     {
-     "path": "modules/en/img/sonido.bmp",
-     "name": "img/sonido.bmp",
+     "path": "modules/en/img/sound.bmp",
+     "name": "img/sound.bmp",
      "size": 19358,
      "sha256": "5ea08c732249b1572ddaeff09f86bb98558dd430890d2b62ac552f907c989ba0"
     }
    ]
   },
   {
-   "path": "modules/en/plano_inclinado.scalar",
-   "name": "plano_inclinado.scalar",
+   "path": "modules/en/inclined_plane.scalar",
+   "name": "inclined_plane.scalar",
    "lang": "en",
    "title": "Inclined plane with friction",
    "category": "Physics",
    "author": "",
    "version": "1",
-   "size": 1288,
-   "sha256": "af8dfdf90348c8eca074b8bdcb37dbe3e57270afb41f5f26a0693ddff15f43aa",
+   "size": 1290,
+   "sha256": "f5ca0f577216e6f6446db501084b2ae5292bea7d236570598b6b091ccb4980d1",
+   "replaces": "plano_inclinado.scalar",
+   "replaces_sha256": "af8dfdf90348c8eca074b8bdcb37dbe3e57270afb41f5f26a0693ddff15f43aa",
    "images": [
     {
-     "path": "modules/en/img/plano.bmp",
-     "name": "img/plano.bmp",
+     "path": "modules/en/img/incline.bmp",
+     "name": "img/incline.bmp",
      "size": 22318,
      "sha256": "a05634ce946d358cbcc0bbb05fd73b8c59d2a5457f359e9e9504002988c3f3fe"
     }
    ]
   },
   {
-   "path": "modules/en/oscilador.scalar",
-   "name": "oscilador.scalar",
+   "path": "modules/en/oscillator.scalar",
+   "name": "oscillator.scalar",
    "lang": "en",
    "title": "Mass-spring oscillator",
    "category": "Physics",
    "author": "",
    "version": "1",
    "size": 1287,
-   "sha256": "7c3ce571e57cbc9dde16c42c9ce252fde286e99a2ddb35dcf5b726bc6781945d",
+   "sha256": "e95b4f45b238112683e3966917d8c810c7f1f5ee848e4be64b3a8083d021aba7",
+   "replaces": "oscilador.scalar",
+   "replaces_sha256": "7c3ce571e57cbc9dde16c42c9ce252fde286e99a2ddb35dcf5b726bc6781945d",
    "images": [
     {
-     "path": "modules/en/img/muelle.bmp",
-     "name": "img/muelle.bmp",
+     "path": "modules/en/img/spring.bmp",
+     "name": "img/spring.bmp",
      "size": 19358,
      "sha256": "0f33cdc2848e710c70c1a8146223d208a01f066bf1a26327872917cefe961ff7"
     }
    ]
   },
   {
-   "path": "modules/en/tiro_parabolico.scalar",
-   "name": "tiro_parabolico.scalar",
+   "path": "modules/en/projectile.scalar",
+   "name": "projectile.scalar",
    "lang": "en",
    "title": "Projectile motion",
    "category": "Physics",
    "author": "",
    "version": "1",
-   "size": 1114,
-   "sha256": "70b7935b54c236f2eb6c75bdb5f340a6688085ce16f8652f2f91a0ab418b65f0",
+   "size": 1120,
+   "sha256": "0a50d280222562b34a9ba7adcbae908a5ac3761f8cb1ffb49fa0bf88bbe45431",
+   "replaces": "tiro_parabolico.scalar",
+   "replaces_sha256": "70b7935b54c236f2eb6c75bdb5f340a6688085ce16f8652f2f91a0ab418b65f0",
    "images": [
     {
-     "path": "modules/en/img/tiro.bmp",
-     "name": "img/tiro.bmp",
+     "path": "modules/en/img/projectile.bmp",
+     "name": "img/projectile.bmp",
      "size": 23502,
      "sha256": "4f4c5e713c6b44d284eca33f20033d30b6e2cdcca1b9afa5ea2b114661c48b9f"
     }
    ]
   },
   {
-   "path": "modules/en/refraccion.scalar",
-   "name": "refraccion.scalar",
+   "path": "modules/en/refraction.scalar",
+   "name": "refraction.scalar",
    "lang": "en",
    "title": "Refraction of light",
    "category": "Physics",
@@ -1828,6 +2018,8 @@
    "version": "1",
    "size": 1096,
    "sha256": "ede4b656f7e16d098292b2d62828361dc65d46d52e1b1a342fa12b9f4debad15",
+   "replaces": "refraccion.scalar",
+   "replaces_sha256": "ede4b656f7e16d098292b2d62828361dc65d46d52e1b1a342fa12b9f4debad15",
    "images": [
     {
      "path": "modules/en/img/snell.bmp",
@@ -1838,179 +2030,197 @@
    ]
   },
   {
-   "path": "modules/en/pendulo.scalar",
-   "name": "pendulo.scalar",
+   "path": "modules/en/pendulum.scalar",
+   "name": "pendulum.scalar",
    "lang": "en",
    "title": "Simple pendulum",
    "category": "Physics",
    "author": "",
    "version": "1",
-   "size": 911,
-   "sha256": "d3809d22da74bbb305aa9a228c6255b94fb50358c9088d09816ed7b2dace8d4e",
+   "size": 912,
+   "sha256": "6ef4becb4be302e11827504653a3deca7f29f002dde514309722cb2d0eea8c97",
+   "replaces": "pendulo.scalar",
+   "replaces_sha256": "d3809d22da74bbb305aa9a228c6255b94fb50358c9088d09816ed7b2dace8d4e",
    "images": [
     {
-     "path": "modules/en/img/pendulo.bmp",
-     "name": "img/pendulo.bmp",
+     "path": "modules/en/img/pendulum.bmp",
+     "name": "img/pendulum.bmp",
      "size": 22318,
      "sha256": "3ac410b8ae96ff193edf2c5938f1477b8a63086120f86cc883ad9734d9e44c3f"
     }
    ]
   },
   {
-   "path": "modules/en/lente_delgada.scalar",
-   "name": "lente_delgada.scalar",
+   "path": "modules/en/thin_lens.scalar",
+   "name": "thin_lens.scalar",
    "lang": "en",
    "title": "Thin lens",
    "category": "Physics",
    "author": "",
    "version": "1",
-   "size": 870,
-   "sha256": "5a2dd668e56a5e5bdc67b2c73907e5822c305d9bbe80963bda7ceded9cb9f8cf",
+   "size": 869,
+   "sha256": "06432f1fd60c4975f7179d1027b57e1268c36069f3293ab3f05ded9ea04ca214",
+   "replaces": "lente_delgada.scalar",
+   "replaces_sha256": "5a2dd668e56a5e5bdc67b2c73907e5822c305d9bbe80963bda7ceded9cb9f8cf",
    "images": [
     {
-     "path": "modules/en/img/lente.bmp",
-     "name": "img/lente.bmp",
+     "path": "modules/en/img/lens.bmp",
+     "name": "img/lens.bmp",
      "size": 22318,
      "sha256": "b984dbdbac263040374c0de1792881e872a9d5e4922b391f3f46bfd7545808ca"
     }
    ]
   },
   {
-   "path": "modules/en/compresor_deposito.scalar",
-   "name": "compresor_deposito.scalar",
+   "path": "modules/en/air_compressor.scalar",
+   "name": "air_compressor.scalar",
    "lang": "en",
    "title": "Compressor and air receiver",
    "category": "Pneumatics",
    "author": "",
    "version": "1",
-   "size": 1344,
-   "sha256": "3858bd841dfb9f414edc83593985360196d00fa0f4c6d8f8aab3e33853b19e7e",
+   "size": 1345,
+   "sha256": "6da7b819e226fbe3f48bff4fe6d681d76fd9fc4518f582bf77f73aa4b74e8f48",
+   "replaces": "compresor_deposito.scalar",
+   "replaces_sha256": "3858bd841dfb9f414edc83593985360196d00fa0f4c6d8f8aab3e33853b19e7e",
    "images": [
     {
-     "path": "modules/en/img/compresor.bmp",
-     "name": "img/compresor.bmp",
+     "path": "modules/en/img/compressor.bmp",
+     "name": "img/compressor.bmp",
      "size": 20838,
      "sha256": "b2082ec03e574472dbeb137e1fa37d6f2f0a5ce02cb33cd149d8b78e74553f0c"
     }
    ]
   },
   {
-   "path": "modules/en/cilindro_neumatico.scalar",
-   "name": "cilindro_neumatico.scalar",
+   "path": "modules/en/pneumatic_cylinder.scalar",
+   "name": "pneumatic_cylinder.scalar",
    "lang": "en",
    "title": "Pneumatic cylinder",
    "category": "Pneumatics",
    "author": "",
    "version": "1",
    "size": 1474,
-   "sha256": "73abf5e064fa8dee456839e80c0b95487e7d90609ea9b9bbb566f6542319ba5a",
+   "sha256": "79e1ebbe28fe9274d8e483a6a14f87742704302376e11f96670085a45fecec1a",
+   "replaces": "cilindro_neumatico.scalar",
+   "replaces_sha256": "73abf5e064fa8dee456839e80c0b95487e7d90609ea9b9bbb566f6542319ba5a",
    "images": [
     {
-     "path": "modules/en/img/cilindro.bmp",
-     "name": "img/cilindro.bmp",
+     "path": "modules/en/img/cylinder.bmp",
+     "name": "img/cylinder.bmp",
      "size": 22318,
      "sha256": "52250ab070afbf37e90f8f1836b3860cbde42ecc46ce00e8207144124da697d6"
     }
    ]
   },
   {
-   "path": "modules/en/caudal_valvula.scalar",
-   "name": "caudal_valvula.scalar",
+   "path": "modules/en/valve_flow.scalar",
+   "name": "valve_flow.scalar",
    "lang": "en",
    "title": "Pneumatic valve flow",
    "category": "Pneumatics",
    "author": "",
    "version": "1",
-   "size": 1219,
-   "sha256": "b703be682807139bed680ad8e5a6c260dec2f46e07cbc7e8fbfe72efa1eb549e",
+   "size": 1217,
+   "sha256": "9117ba9f2bce244fcd31394a3c32cedc97bc52d0146049efd0e31ebfb7147f11",
+   "replaces": "caudal_valvula.scalar",
+   "replaces_sha256": "b703be682807139bed680ad8e5a6c260dec2f46e07cbc7e8fbfe72efa1eb549e",
    "images": [
     {
-     "path": "modules/en/img/valvula.bmp",
-     "name": "img/valvula.bmp",
+     "path": "modules/en/img/valve.bmp",
+     "name": "img/valve.bmp",
      "size": 17878,
      "sha256": "344a987cc9e12b64a8b5b9a0e7011a5c0338596224073e1c2e3dd2dd54349d35"
     }
    ]
   },
   {
-   "path": "modules/en/ventosa.scalar",
-   "name": "ventosa.scalar",
+   "path": "modules/en/suction_cup.scalar",
+   "name": "suction_cup.scalar",
    "lang": "en",
    "title": "Vacuum suction cups",
    "category": "Pneumatics",
    "author": "",
    "version": "1",
    "size": 1122,
-   "sha256": "c99d2bc1d0502d78a9f2817bc3bd45e22ed40254928785dd90c6573405efcb82",
+   "sha256": "e8f2b2edad1f052ded60156d0e395e9ef63ce49c0eb694cc8775fd8b4c2a6f07",
+   "replaces": "ventosa.scalar",
+   "replaces_sha256": "c99d2bc1d0502d78a9f2817bc3bd45e22ed40254928785dd90c6573405efcb82",
    "images": [
     {
-     "path": "modules/en/img/ventosa.bmp",
-     "name": "img/ventosa.bmp",
+     "path": "modules/en/img/suction.bmp",
+     "name": "img/suction.bmp",
      "size": 20838,
      "sha256": "ee2513bde657b0e6d9600669731cad8c129f48e475af0a863d6d1bdcdc9c4f2c"
     }
    ]
   },
   {
-   "path": "modules/en/brazo_directa.scalar",
-   "name": "brazo_directa.scalar",
+   "path": "modules/en/arm_forward.scalar",
+   "name": "arm_forward.scalar",
    "lang": "en",
    "title": "2R arm: forward kinematics",
    "category": "Robotics",
    "author": "",
    "version": "1",
-   "size": 1341,
-   "sha256": "76b4493424dd82284b58ff3c23e48cdc10a267295780fbcc37b2b6213099aa71",
+   "size": 1339,
+   "sha256": "de9ba3a859b0626e89596459ee6e1512bc38bdee4aaed04e12d56816e9d69902",
+   "replaces": "brazo_directa.scalar",
+   "replaces_sha256": "76b4493424dd82284b58ff3c23e48cdc10a267295780fbcc37b2b6213099aa71",
    "images": [
     {
-     "path": "modules/en/img/brazo.bmp",
-     "name": "img/brazo.bmp",
+     "path": "modules/en/img/arm.bmp",
+     "name": "img/arm.bmp",
      "size": 24686,
      "sha256": "1f2049f119aa391d8bb346f0ac6f4ddabdad5ba665f5041b7ae22920f0eb47a4"
     }
    ]
   },
   {
-   "path": "modules/en/brazo_inversa.scalar",
-   "name": "brazo_inversa.scalar",
+   "path": "modules/en/arm_inverse.scalar",
+   "name": "arm_inverse.scalar",
    "lang": "en",
    "title": "2R arm: inverse kinematics",
    "category": "Robotics",
    "author": "",
    "version": "1",
-   "size": 1160,
-   "sha256": "72794ed06a6118d1330747122271b52137bf7c19f702868346e226379a29df32",
+   "size": 1158,
+   "sha256": "a52d74b4d674bd73809b25b42fb4259e7693ae204b9eacdee4f477af8985e7b4",
+   "replaces": "brazo_inversa.scalar",
+   "replaces_sha256": "72794ed06a6118d1330747122271b52137bf7c19f702868346e226379a29df32",
    "images": [
     {
-     "path": "modules/en/img/brazo.bmp",
-     "name": "img/brazo.bmp",
+     "path": "modules/en/img/arm.bmp",
+     "name": "img/arm.bmp",
      "size": 24686,
      "sha256": "1f2049f119aa391d8bb346f0ac6f4ddabdad5ba665f5041b7ae22920f0eb47a4"
     }
    ]
   },
   {
-   "path": "modules/en/robot_diferencial.scalar",
-   "name": "robot_diferencial.scalar",
+   "path": "modules/en/differential_robot.scalar",
+   "name": "differential_robot.scalar",
    "lang": "en",
    "title": "Differential-drive robot",
    "category": "Robotics",
    "author": "",
    "version": "1",
-   "size": 1221,
-   "sha256": "1dd34719b316cf9dfe5e8250d0d950a75a6ae3299ff3c58135c107b5b221e9d7",
+   "size": 1219,
+   "sha256": "791390a10289b39eb1cc7167b8ea7c1a6e2e35c8086ad15e69c80f07c67f519b",
+   "replaces": "robot_diferencial.scalar",
+   "replaces_sha256": "1dd34719b316cf9dfe5e8250d0d950a75a6ae3299ff3c58135c107b5b221e9d7",
    "images": [
     {
-     "path": "modules/en/img/diferencial.bmp",
-     "name": "img/diferencial.bmp",
+     "path": "modules/en/img/diffdrive.bmp",
+     "name": "img/diffdrive.bmp",
      "size": 23798,
      "sha256": "7b76248ed03e84d131a2af527f8f4cf6736f9a23a7692573245b464c8fa1a6b8"
     }
    ]
   },
   {
-   "path": "modules/en/seleccion_servo.scalar",
-   "name": "seleccion_servo.scalar",
+   "path": "modules/en/servo_selection.scalar",
+   "name": "servo_selection.scalar",
    "lang": "en",
    "title": "Motor and gearbox selection",
    "category": "Robotics",
@@ -2018,6 +2228,8 @@
    "version": "1",
    "size": 1211,
    "sha256": "cad0c5161e9cfb1dbbf5dc0bb39909e3e3941da8a483bf282100bea8c3cf127c",
+   "replaces": "seleccion_servo.scalar",
+   "replaces_sha256": "cad0c5161e9cfb1dbbf5dc0bb39909e3e3941da8a483bf282100bea8c3cf127c",
    "images": [
     {
      "path": "modules/en/img/servo.bmp",
@@ -2028,46 +2240,50 @@
    ]
   },
   {
-   "path": "modules/en/control_pid.scalar",
-   "name": "control_pid.scalar",
+   "path": "modules/en/pid_control.scalar",
+   "name": "pid_control.scalar",
    "lang": "en",
    "title": "PID position control",
    "category": "Robotics",
    "author": "",
    "version": "1",
    "size": 1204,
-   "sha256": "bf2acf6b448883f0b165d46509e632b0049a07122d22bc7f45c6dbdb4365850e",
+   "sha256": "8938cb0ce00021fdc1fa258cb79c7925ddef5784056f37e5eae530cd21e61e60",
+   "replaces": "control_pid.scalar",
+   "replaces_sha256": "bf2acf6b448883f0b165d46509e632b0049a07122d22bc7f45c6dbdb4365850e",
    "images": [
     {
-     "path": "modules/en/img/lazo.bmp",
-     "name": "img/lazo.bmp",
+     "path": "modules/en/img/loop.bmp",
+     "name": "img/loop.bmp",
      "size": 17582,
      "sha256": "080c21f24cafa4b49392ae90ce562e7b0f128bc3b740ce09054f5236737a4924"
     }
    ]
   },
   {
-   "path": "modules/en/filtro_fir.scalar",
-   "name": "filtro_fir.scalar",
+   "path": "modules/en/fir_filter.scalar",
+   "name": "fir_filter.scalar",
    "lang": "en",
    "title": "11-tap FIR filter",
    "category": "Signals",
    "author": "",
    "version": "1",
-   "size": 1607,
-   "sha256": "4e560463debc043830feef0db06771807ee124ad2715c0db7bf11bb4d4c936d6",
+   "size": 1605,
+   "sha256": "35af3d4ead84c20ef93896391236bdcf162a7f94ed12c4cf5769c38c9a1080dc",
+   "replaces": "filtro_fir.scalar",
+   "replaces_sha256": "4e560463debc043830feef0db06771807ee124ad2715c0db7bf11bb4d4c936d6",
    "images": [
     {
-     "path": "modules/en/img/retardos.bmp",
-     "name": "img/retardos.bmp",
+     "path": "modules/en/img/delays.bmp",
+     "name": "img/delays.bmp",
      "size": 19358,
      "sha256": "a5e2751f6da70a4daecdeccbc7b348605389fd9817e12cefebc66ce2cd8b65b7"
     }
    ]
   },
   {
-   "path": "modules/en/filtro_iir.scalar",
-   "name": "filtro_iir.scalar",
+   "path": "modules/en/iir_filter.scalar",
+   "name": "iir_filter.scalar",
    "lang": "en",
    "title": "Biquad IIR filter",
    "category": "Signals",
@@ -2075,6 +2291,8 @@
    "version": "1",
    "size": 1453,
    "sha256": "58329b3765742ffed149c20455f78ce81337028fb6fd3de18faa971d814ff7ae",
+   "replaces": "filtro_iir.scalar",
+   "replaces_sha256": "58329b3765742ffed149c20455f78ce81337028fb6fd3de18faa971d814ff7ae",
    "images": [
     {
      "path": "modules/en/img/biquad.bmp",
@@ -2085,57 +2303,63 @@
    ]
   },
   {
-   "path": "modules/en/muestreo.scalar",
-   "name": "muestreo.scalar",
+   "path": "modules/en/sampling.scalar",
+   "name": "sampling.scalar",
    "lang": "en",
    "title": "Sampling, aliasing and quantization",
    "category": "Signals",
    "author": "",
    "version": "1",
    "size": 1484,
-   "sha256": "6c0c8efe20f20ca4e882ae8788e65f5de9b24d0b4e1e01cd9977ec449b945f68",
+   "sha256": "08b3d07fe589d39a5465f8193d25dbb7469cfc3da3c4c039dd186824ae6f7313",
+   "replaces": "muestreo.scalar",
+   "replaces_sha256": "6c0c8efe20f20ca4e882ae8788e65f5de9b24d0b4e1e01cd9977ec449b945f68",
    "images": [
     {
-     "path": "modules/en/img/muestreo.bmp",
-     "name": "img/muestreo.bmp",
+     "path": "modules/en/img/sampling.bmp",
+     "name": "img/sampling.bmp",
      "size": 19358,
      "sha256": "d3a0af335271418ac783286deb5fe1ceafff2f76ff058cfb4b380efbb877009e"
     }
    ]
   },
   {
-   "path": "modules/en/fft_espectro.scalar",
-   "name": "fft_espectro.scalar",
+   "path": "modules/en/fft_spectrum.scalar",
+   "name": "fft_spectrum.scalar",
    "lang": "en",
    "title": "Spectrum (FFT) and windows",
    "category": "Signals",
    "author": "",
    "version": "1",
    "size": 1675,
-   "sha256": "fc2527038d1009c415a6b4c49f9bed879afda92ceba92ed03c316cbfbfef1e87",
+   "sha256": "f1bd9ba4569db53ec823e788a797ca2248d652f9fe74dffc4331c5e493a99b3d",
+   "replaces": "fft_espectro.scalar",
+   "replaces_sha256": "fc2527038d1009c415a6b4c49f9bed879afda92ceba92ed03c316cbfbfef1e87",
    "images": [
     {
-     "path": "modules/en/img/espectro.bmp",
-     "name": "img/espectro.bmp",
+     "path": "modules/en/img/spectrum.bmp",
+     "name": "img/spectrum.bmp",
      "size": 20838,
      "sha256": "7b2265f531a07d7d516ccd63206239d5b1f916d3a69cb363d01d09f13091fbcf"
     }
    ]
   },
   {
-   "path": "modules/en/intervalo_confianza.scalar",
-   "name": "intervalo_confianza.scalar",
+   "path": "modules/en/confidence_interval.scalar",
+   "name": "confidence_interval.scalar",
    "lang": "en",
    "title": "Confidence intervals",
    "category": "Statistics and quality",
    "author": "",
    "version": "1",
-   "size": 1663,
-   "sha256": "5c72fcc01e55918dcf4db9bb8f14a718048c2b1a009d857ea75073d3b0eb9a2c",
+   "size": 1660,
+   "sha256": "b326902596f79c0f24749369348fc812d6846cf95a21f7d67adb37febb1e06b1",
+   "replaces": "intervalo_confianza.scalar",
+   "replaces_sha256": "5c72fcc01e55918dcf4db9bb8f14a718048c2b1a009d857ea75073d3b0eb9a2c",
    "images": [
     {
-     "path": "modules/en/img/campana.bmp",
-     "name": "img/campana.bmp",
+     "path": "modules/en/img/bell.bmp",
+     "name": "img/bell.bmp",
      "size": 20838,
      "sha256": "e69acc5064123546fde4d0ca3883366fcf4cb23edf7d32ec65ed4a85989eea0a"
     }
@@ -2149,50 +2373,56 @@
    "category": "Statistics and quality",
    "author": "",
    "version": "1",
-   "size": 1232,
-   "sha256": "0ca24f2298f20953f2dbc0e86fd849f725656465795270165159398e522e7b6b",
+   "size": 1229,
+   "sha256": "dc7cabe4208fdb8bcacea126586dee9fb8923ec1b625502a138bef29dc255108",
+   "replaces": "normal.scalar",
+   "replaces_sha256": "0ca24f2298f20953f2dbc0e86fd849f725656465795270165159398e522e7b6b",
    "images": [
     {
-     "path": "modules/en/img/campana.bmp",
-     "name": "img/campana.bmp",
+     "path": "modules/en/img/bell.bmp",
+     "name": "img/bell.bmp",
      "size": 20838,
      "sha256": "e69acc5064123546fde4d0ca3883366fcf4cb23edf7d32ec65ed4a85989eea0a"
     }
    ]
   },
   {
-   "path": "modules/en/control_procesos.scalar",
-   "name": "control_procesos.scalar",
+   "path": "modules/en/process_control.scalar",
+   "name": "process_control.scalar",
    "lang": "en",
    "title": "Process control (Cp and charts)",
    "category": "Statistics and quality",
    "author": "",
    "version": "1",
    "size": 1739,
-   "sha256": "2c44a1a7f926e492292e60322a78d20bc61cf8dff2658810363d15b397d863ad",
+   "sha256": "5ef2810723e35969e2fbd710a5299b62685f505a7f5fda45a2d019957c81fb9c",
+   "replaces": "control_procesos.scalar",
+   "replaces_sha256": "2c44a1a7f926e492292e60322a78d20bc61cf8dff2658810363d15b397d863ad",
    "images": [
     {
-     "path": "modules/en/img/carta.bmp",
-     "name": "img/carta.bmp",
+     "path": "modules/en/img/chart.bmp",
+     "name": "img/chart.bmp",
      "size": 20838,
      "sha256": "76ddb5a353832a7db0ad4dd4727e5007785b12b1b5cebee251424ac933f7b251"
     }
    ]
   },
   {
-   "path": "modules/en/contraste_medias.scalar",
-   "name": "contraste_medias.scalar",
+   "path": "modules/en/two_sample_test.scalar",
+   "name": "two_sample_test.scalar",
    "lang": "en",
    "title": "Two-sample mean test",
    "category": "Statistics and quality",
    "author": "",
    "version": "1",
-   "size": 1869,
-   "sha256": "8ac1a82238d10abe86f2db9f48ed0bf0015ddd28e2646aef26d4df9de1c1586c",
+   "size": 1868,
+   "sha256": "d7df60c20732ac13c72a6c62c32be26ab58b9d7d54b8330c10d20924eb37076f",
+   "replaces": "contraste_medias.scalar",
+   "replaces_sha256": "8ac1a82238d10abe86f2db9f48ed0bf0015ddd28e2646aef26d4df9de1c1586c",
    "images": [
     {
-     "path": "modules/en/img/dosmedias.bmp",
-     "name": "img/dosmedias.bmp",
+     "path": "modules/en/img/twomeans.bmp",
+     "name": "img/twomeans.bmp",
      "size": 20838,
      "sha256": "119f592678872db8ac1a0b297a59145556ed35231eb20a1d35c8264a227ed3c2"
     }
@@ -2206,50 +2436,56 @@
    "category": "Statistics and quality",
    "author": "",
    "version": "1",
-   "size": 1776,
-   "sha256": "087e50f7649e9cce98cd564165b21bc521504ca4ee2d827b5eb2c2e0832f739a",
+   "size": 1777,
+   "sha256": "0ba2f9347444aa40a8c252bc60a0e42982551189f318a716cd57637af54ee9ef",
+   "replaces": "weibull.scalar",
+   "replaces_sha256": "087e50f7649e9cce98cd564165b21bc521504ca4ee2d827b5eb2c2e0832f739a",
    "images": [
     {
-     "path": "modules/en/img/banera.bmp",
-     "name": "img/banera.bmp",
+     "path": "modules/en/img/bathtub.bmp",
+     "name": "img/bathtub.bmp",
      "size": 20838,
      "sha256": "12b7aa6675b2f6826917503b1b8da8c9211c79d6cc8723323cfcd14ce80eba73"
     }
    ]
   },
   {
-   "path": "modules/en/area_coordenadas.scalar",
-   "name": "area_coordenadas.scalar",
+   "path": "modules/en/area_coordinates.scalar",
+   "name": "area_coordinates.scalar",
    "lang": "en",
    "title": "Area from coordinates",
    "category": "Surveying and geodesy",
    "author": "",
    "version": "1",
-   "size": 1629,
-   "sha256": "e2cb2f4ac233e0a35ea9c420121c534d046116c83e44ff0f306d133da3f63af8",
+   "size": 1626,
+   "sha256": "a3331ea3dbd6e66cbb3d190e6087fe06ee3848aa317c40d2a6ed92696bbf6463",
+   "replaces": "area_coordenadas.scalar",
+   "replaces_sha256": "e2cb2f4ac233e0a35ea9c420121c534d046116c83e44ff0f306d133da3f63af8",
    "images": [
     {
-     "path": "modules/en/img/parcela.bmp",
-     "name": "img/parcela.bmp",
+     "path": "modules/en/img/plot.bmp",
+     "name": "img/plot.bmp",
      "size": 23798,
      "sha256": "f09a457f56f7b86f0eb66b73af7c75e7a5142f34252e250a161e38a065e7fe2a"
     }
    ]
   },
   {
-   "path": "modules/en/nivelacion.scalar",
-   "name": "nivelacion.scalar",
+   "path": "modules/en/levelling.scalar",
+   "name": "levelling.scalar",
    "lang": "en",
    "title": "Differential levelling",
    "category": "Surveying and geodesy",
    "author": "",
    "version": "1",
-   "size": 1450,
-   "sha256": "0554ce6a2be1b85e62864d536267ce021d8148d64a9803d9ae437176c73d61ed",
+   "size": 1453,
+   "sha256": "bad8b5e0dff6f825b18d74dbd448e6a96599f6b464fd31db9495266d489c50d2",
+   "replaces": "nivelacion.scalar",
+   "replaces_sha256": "0554ce6a2be1b85e62864d536267ce021d8148d64a9803d9ae437176c73d61ed",
    "images": [
     {
-     "path": "modules/en/img/nivela.bmp",
-     "name": "img/nivela.bmp",
+     "path": "modules/en/img/levelling.bmp",
+     "name": "img/levelling.bmp",
      "size": 21726,
      "sha256": "5771d16cd9e60300a33851e9df004ed9ef7d84d3715ee39bb0f88340aab08490"
     }
@@ -2264,19 +2500,21 @@
    "author": "",
    "version": "1",
    "size": 1831,
-   "sha256": "1dbfb5d95b71b672ecbf82d490ba479283c5a8f39064647bfc906d591c96fb6c",
+   "sha256": "c1fdd40dce38e7159e7234171388f6e864ec5f3905fc0bb83ffe0403fd4378ea",
+   "replaces": "utm.scalar",
+   "replaces_sha256": "1dbfb5d95b71b672ecbf82d490ba479283c5a8f39064647bfc906d591c96fb6c",
    "images": [
     {
-     "path": "modules/en/img/huso.bmp",
-     "name": "img/huso.bmp",
+     "path": "modules/en/img/zone.bmp",
+     "name": "img/zone.bmp",
      "size": 23798,
      "sha256": "02b24bbf86cb1e9241e5c5aaede0f00c8d8db51d6aac9729bb2dbbc328913b81"
     }
    ]
   },
   {
-   "path": "modules/en/ciclo_carnot.scalar",
-   "name": "ciclo_carnot.scalar",
+   "path": "modules/en/carnot_cycle.scalar",
+   "name": "carnot_cycle.scalar",
    "lang": "en",
    "title": "Carnot cycle",
    "category": "Thermal engineering",
@@ -2284,6 +2522,8 @@
    "version": "1",
    "size": 1299,
    "sha256": "aca73849e860c32853993da8ce59472269b02798507c8cf03bbc5d04d36402b9",
+   "replaces": "ciclo_carnot.scalar",
+   "replaces_sha256": "aca73849e860c32853993da8ce59472269b02798507c8cf03bbc5d04d36402b9",
    "images": [
     {
      "path": "modules/en/img/carnot.bmp",
@@ -2294,38 +2534,42 @@
    ]
   },
   {
-   "path": "modules/en/intercambiador.scalar",
-   "name": "intercambiador.scalar",
+   "path": "modules/en/heat_exchanger.scalar",
+   "name": "heat_exchanger.scalar",
    "lang": "en",
    "title": "Heat exchanger",
    "category": "Thermal engineering",
    "author": "",
    "version": "1",
-   "size": 1361,
-   "sha256": "c463691e6ababb398d02bc876c350231eb9942507a6731ca5d97701fb742bb67",
+   "size": 1356,
+   "sha256": "1fa9777a2c10474338761166fd30fe7b8d95f49333f81efe46ebf080f6eab07b",
+   "replaces": "intercambiador.scalar",
+   "replaces_sha256": "c463691e6ababb398d02bc876c350231eb9942507a6731ca5d97701fb742bb67",
    "images": [
     {
-     "path": "modules/en/img/intercambiador.bmp",
-     "name": "img/intercambiador.bmp",
+     "path": "modules/en/img/exchanger.bmp",
+     "name": "img/exchanger.bmp",
      "size": 22318,
      "sha256": "3973564a56a469554672802d0d2fbbd8577924c0604013140b6dc5003f4793a6"
     }
    ]
   },
   {
-   "path": "modules/en/pared_calor.scalar",
-   "name": "pared_calor.scalar",
+   "path": "modules/en/wall_heat.scalar",
+   "name": "wall_heat.scalar",
    "lang": "en",
    "title": "Multilayer wall (heat)",
    "category": "Thermal engineering",
    "author": "",
    "version": "1",
    "size": 1503,
-   "sha256": "458fc399dd93f868f07292793f2962ede42abe7139cd2d4930da8b3b72a708a6",
+   "sha256": "1603886c3248d631da1d7755556bca25e04644377e13d8df4a55afe75724e2f0",
+   "replaces": "pared_calor.scalar",
+   "replaces_sha256": "458fc399dd93f868f07292793f2962ede42abe7139cd2d4930da8b3b72a708a6",
    "images": [
     {
-     "path": "modules/en/img/pared.bmp",
-     "name": "img/pared.bmp",
+     "path": "modules/en/img/wall2.bmp",
+     "name": "img/wall2.bmp",
      "size": 21726,
      "sha256": "53f0c2db7bfc5f1e77332d86152de34217ebc8efd32da52a67e985b3134f2185"
     }

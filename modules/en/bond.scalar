@@ -1,0 +1,49 @@
+#SCALAR-MODULE: 2
+#MODULE: Bond: price and duration
+#CATEGORY: Economics and finance
+IMAGE img/bond.bmp
+TEXT Theoretical price, yield from the market price, duration and convexity of a coupon bond.
+H Data
+FIELD N|Face value|€|1000|0.01|1G
+FIELD c|Annual coupon|%|4|0|100
+FIELD m|Coupons per year||2|1|12
+FIELD n|Years to maturity||8|0.25|100
+FIELD y|Required yield|%|3.5|0.01|100
+FIELD Pm|Market price|€|980|0.01|1G
+FIELD dy|Rate change|points|1|-20|20
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET T|round(n*m)
+LET k|N*c/100/m
+LET i|y/100/m
+LET v|1/(1+i)
+LET af|(1-v^T)/i
+LET P|k*af+N*v^T
+LET ia|((1+i)*af-T*v^T)/i
+LET D|(k*ia+T*N*v^T)/P/m
+LET Dm|D/(1+i)
+LET j|BISECT(k*(1-(1+x)^(-T))/x+N*(1+x)^(-T)-Pm,0.0000001,1)
+LET hp|0.0001/m
+LET vu|1/(1+i+hp)
+LET vl|1/(1+i-hp)
+LET Pu|k*(1-vu^T)/(i+hp)+N*vu^T
+LET Pl|k*(1-vl^T)/(i-hp)+N*vl^T
+LET Cx|(Pu+Pl-2*P)/(P*0.0001^2)
+H Valuation
+OUT Theoretical price|P|€|7
+OUT Coupon per period|k|€
+OUT Yield at market price|100*((1+j)^m-1)|%|5
+OUT Current yield|100*k*m/Pm|%|4
+BOX ?Pm<P|Trades below the theoretical price.
+BOX ?Pm>P|Trades above the theoretical price.
+H Sensitivity
+OUT Macaulay duration|D|years|5
+OUT Modified duration|Dm||5
+OUT Convexity|Cx||5
+OUT Change if rates move {dy} pts|100*(-Dm*dy/100+Cx/2*(dy/100)^2)|%|4
+FN w|x/100/m
+PLOT Price (€) vs yield|k*(1-(1+w)^(-T))/w+N*(1+w)^(-T)|0.1|3*max(y,1)|yield (%)
+MARK y|P|
+TEXT Indicative, educational calculation: not financial advice.
+#END-MODULE

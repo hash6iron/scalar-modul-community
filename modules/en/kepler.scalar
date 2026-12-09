@@ -1,7 +1,7 @@
 #SCALAR-MODULE: 2
 #MODULE: Keplerian orbit
 #CATEGORY: Astronomy
-IMAGE img/elipse.bmp
+IMAGE img/ellipse.bmp
 TEXT Elliptical orbit from its minimum and maximum distances to the centre: period, speeds and position over time.
 H Data
 CHOICE mu|Central body (GM)|1|Earth=398600.4418|Sun=132712440018|Moon=4902.8|Mars=42828.37|Jupiter=126686534

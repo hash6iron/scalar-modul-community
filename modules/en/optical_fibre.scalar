@@ -1,0 +1,51 @@
+#SCALAR-MODULE: 2
+#MODULE: Optical fibre link
+#CATEGORY: Communications
+IMAGE img/fibre.bmp
+TEXT Aperture, modes, power budget and dispersion limit of a fibre link.
+H Data
+FIELD n1|Core index||1.468|1|4
+FIELD n2|Cladding index||1.4628|1|4
+FIELD a|Core radius|µm|4.1|0.1|1000
+FIELD la|Wavelength|nm|1550|200|5000
+FIELD L|Length|km|60|0.001|20000
+FIELD at|Attenuation|dB/km|0.2|0|1000
+FIELD ne|Splices||12|0|10000
+FIELD le|Loss per splice|dB|0.05|0|10
+FIELD Pt|Launched power|dBm|0|-60|60
+FIELD S|Sensitivity|dBm|-28|-80|30
+FIELD D|Dispersion|ps/nm·km|17|-1000|1000
+FIELD dl|Source linewidth|nm|0.1|0.00001|500
+FIELD B|Bit rate|Gbit/s|2.5|0.000001|10000
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK n1>n2|The core must have the higher index
+LET NA|sqrt(n1^2-n2^2)
+LET V|2*pi*a*1000/la*NA
+LET Lt|L*at+ne*le+1
+LET M|Pt-Lt-S
+LET dt|abs(D)*dl*L
+LET BL|250/max(dt,0.000001)
+H Fibre
+OUT Numerical aperture|NA||4
+OUT Acceptance angle|asin(min(NA,1))*180/pi|°
+OUT V parameter|V||4
+BOX ?V<2.405|Single-mode.
+BOX ?V>=2.405|Multimode: about {V^2/2:3} modes.
+OUT Cut-off wavelength|2*pi*a*1000*NA/2.405|nm
+H Power (1 dB in connectors)
+OUT Total loss|Lt|dB
+OUT Received power|Pt-Lt|dBm
+OUT Margin|M|dB|4
+OUT Attenuation-limited reach|(Pt-S-3-1-ne*le)/max(at,0.000001)|km
+H Dispersion
+OUT Pulse broadening|dt|ps
+OUT Maximum bit rate|BL|Gbit/s
+OUT Propagation delay|L*n1/0.299792458|µs
+OK ?min(M/3,BL/B)>=1|The link works with a 3 dB margin.
+WARN ?M<3|Insufficient power margin.
+WARN ?BL<B|Dispersion limits the bit rate.
+PLOT Power (dBm) along the link|Pt-0.5-x*(at+ne*le/L);S|0|1.3*L|km|signal;sensit.
+MARK L|Pt-Lt+0.5|
+#END-MODULE

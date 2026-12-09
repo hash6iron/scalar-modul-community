@@ -1,7 +1,7 @@
 #SCALAR-MODULE: 2
 #MODULE: Normal distribution
 #CATEGORY: Statistics and quality
-IMAGE img/campana.bmp
+IMAGE img/bell.bmp
 TEXT Probabilities between two values and percentiles of a normal variable.
 H Data
 FIELD m|Mean μ||100|-1G|1G

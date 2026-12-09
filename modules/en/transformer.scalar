@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Single-phase transformer
+#CATEGORY: Electricity
+IMAGE img/transformer.bmp
+TEXT Ratios, efficiency and voltage regulation of a transformer from its test data.
+H Data
+FIELD Sn|Rated power|kVA|10|0.001|1M
+FIELD Ua|Primary voltage|V|2300|1|1M
+FIELD Ub|Secondary voltage|V|230|1|1M
+FIELD Na|Primary turns||1000|1|1M
+FIELD P0|No-load losses|W|60|0|1M
+FIELD Pc|Short-circuit losses|W|180|0|1M
+FIELD uc|Short-circuit voltage|%|4|0.1|30
+FIELD be|Load factor||0.8|0.01|1.5
+FIELD fp|Power factor||0.85|0.05|1
+BUTTON CALC|CALCULATE
+RESULTS
+LET rt|Ua/Ub
+LET I1|Sn*1000/Ua
+LET I2|Sn*1000/Ub
+LET ur|Pc/(Sn*10)
+CHECK uc>=ur|ucc is inconsistent with the losses
+LET ux|sqrt(uc^2-ur^2)
+LET du|be*(ur*fp+ux*sin(acos(fp)))
+LET Pu|be*Sn*1000*fp
+LET et|100*Pu/(Pu+P0+be^2*Pc)
+LET bo|sqrt(P0/max(Pc,0.000001))
+H Ratios
+OUT Turns ratio|rt||5
+OUT Secondary turns|Na/rt||5
+OUT Rated primary current|I1|A
+OUT Rated secondary current|I2|A
+OUT Short-circuit current|I2*100/uc|A
+H With the given load
+OUT Efficiency|et|%
+OUT Voltage regulation|du|%|4
+OUT Secondary voltage|Ub*(1-du/100)|V
+OUT Load for maximum efficiency|100*bo|%|4
+PLOT Efficiency (%)|100*x*Sn*1000*fp/(x*Sn*1000*fp+P0+x^2*Pc)|0.05|1.2|load factor
+MARK be|et|load
+#END-MODULE

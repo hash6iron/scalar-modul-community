@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Inverted pendulum
+#CATEGORY: Control
+IMAGE img/inverted.bmp
+TEXT Stabilizing an inverted pendulum with torque at the pivot and PD control. Nonlinear simulation with torque saturation.
+H Data
+FIELD m|Mass|kg|1|0.001|1000
+FIELD l|Length|m|0.5|0.01|100
+FIELD c|Friction|N·m·s|0.05|0|1000
+FIELD wn|Desired frequency|rad/s|8|0.1|1000
+FIELD ze|Damping||0.8|0.1|3
+FIELD tm|Maximum torque|N·m|4|0.0001|100000
+FIELD t0|Initial angle|°|20|-179|179
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET g|9.80665
+LET J|m*l^2
+LET Kp|J*wn^2+m*g*l
+LET Kd|2*ze*wn*J-c
+LET tx|tm/(m*g*l)
+H Gains
+FORMULA τ = -Kp·θ - Kd·dθ/dt
+OUT Moment of inertia|J|kg·m²
+OUT Unstable pole|sqrt(g/l)|rad/s
+OUT Kp|Kp|N·m/rad
+OUT Kd|Kd|N·m·s/rad
+OUT Torque to hold {t0}°|m*g*l*sin(abs(t0)*pi/180)|N·m
+OUT Maximum holdable angle|asin(min(tx,1))*180/pi|°
+LET dt|0.02/wn
+LET q|t0*pi/180
+LET w|0
+LET pp|0
+STEP ta|max(-tm,min(tm,-Kp*q-Kd*w))
+STEP w|w+dt*(m*g*l*sin(q)+ta-c*w)/J
+STEP q|max(-pi,min(pi,q+dt*w))
+STEP pp|max(pp,abs(ta))
+SIM Angle (°)|q*180/pi;0|dt|600|t (s)
+OUT Peak torque used|pp|N·m
+OK ?abs(q)<0.05|It stabilizes upright.
+WARN ?abs(q)>=0.05|Does not stabilize: increase the torque or start closer to vertical.
+#END-MODULE

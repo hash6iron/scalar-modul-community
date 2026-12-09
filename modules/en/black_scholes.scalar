@@ -1,7 +1,7 @@
 #SCALAR-MODULE: 2
 #MODULE: Options: Black-Scholes
 #CATEGORY: Economics and finance
-IMAGE img/opcion.bmp
+IMAGE img/option.bmp
 TEXT Value and Greeks of a European option with continuous dividend, and implied volatility from the price.
 H Data
 FIELD S|Underlying price|€|100|0.0001|1G

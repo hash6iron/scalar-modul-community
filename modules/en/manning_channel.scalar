@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Open channel (Manning)
+#CATEGORY: Hydraulics
+IMAGE img/channel.bmp
+TEXT Normal and critical depth of a trapezoidal channel (z = 0 rectangular; b = 0 triangular).
+H Data
+FIELD Q|Flow|m³/s|3|0.00001|100000
+FIELD b|Bottom width b|m|1.5|0|1000
+FIELD z|Side slope z (horiz./vert.)||1|0|10
+FIELD i|Bed slope|m/m|0.001|0.000001|1
+CHOICE n|Lining|1|Concrete=0.014|Brick=0.016|Earth=0.025|Gravel=0.03|PVC=0.01
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK b+z>0|Width and side slope cannot both be zero
+LET s|2*sqrt(1+z^2)
+LET k|(Q*n/sqrt(i))^0.6
+LET y|BISECT((b*x+z*x*x)/(b+s*x)^0.4-k,0.000001,100)
+LET A|b*y+z*y^2
+LET P|b+s*y
+LET T|b+2*z*y
+LET v|Q/A
+LET Fr|v/sqrt(9.80665*A/T)
+LET q|Q^2/9.80665
+LET yc|BISECT((b*x+z*x^2)^3-q*(b+2*z*x),0.000001,100)
+H Normal depth
+FORMULA Q = A·R^(2/3)·√i / n
+OUT Normal depth y|y|m
+OUT Wetted area|A|m²
+OUT Hydraulic radius|A/P|m
+OUT Top width T|T|m
+OUT Velocity|v|m/s
+H Flow regime
+OUT Froude number|Fr||4
+OUT Critical depth|yc|m
+OK ?Fr<0.9|Tranquil flow (subcritical).
+WARN ?Fr>1.1|Rapid flow (supercritical).
+WARN ?abs(Fr-1)<=0.1|Near critical: unstable surface.
+OUT Specific energy|y+v^2/19.6133|m
+FN Ax|b*x+z*x*x
+PLOT Flow (m³/s) vs depth|Ax*(Ax/(b+s*x))^(2/3)*sqrt(i)/n|0.001|2*y|y (m)
+MARK y|Q|normal
+#END-MODULE

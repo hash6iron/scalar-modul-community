@@ -1,0 +1,53 @@
+#SCALAR-MODULE: 2
+#MODULE: Confidence intervals
+#CATEGORY: Statistics and quality
+IMAGE img/bell.bmp
+TEXT Intervals for a mean (Student's t, for n of at least 4) and for a proportion (Wilson), and required sample size.
+H Data
+FIELD m|Sample mean||50.2|-1G|1G
+FIELD s|Sample std. deviation||3.1|0.000001|1G
+FIELD n|Sample size||16|4|1G
+FIELD cf|Confidence|%|95|50|99.99
+FIELD Em|Desired maximum error||1|0.000001|1G
+FIELD xx|Successes (proportion)||42|0|1G
+FIELD N|Trials (proportion)||120|1|1G
+FIELD Ep|Proportion error|%|5|0.001|50
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK xx<=N|Successes cannot exceed trials
+LET pp|(1-cf/100)/2
+LET t0|sqrt(-2*ln(pp))
+LET nu|2.515517+0.802853*t0+0.010328*t0^2
+LET de|1+1.432788*t0+0.189269*t0^2+0.001308*t0^3
+LET z0|t0-nu/de
+LET q0|0.5-0.3989422804*INTEG(exp(-x^2/2),0,z0)
+LET z|z0+(q0-pp)/(0.3989422804*exp(-z0^2/2))
+LET v|n-1
+LET g1|(z^3+z)/4
+LET g2|(5*z^5+16*z^3+3*z)/96
+LET g3|(3*z^7+19*z^5+17*z^3-15*z)/384
+LET g4|(79*z^9+776*z^7+1482*z^5-1920*z^3-945*z)/92160
+LET t|z+g1/v+g2/v^2+g3/v^3+g4/v^4
+LET h|t*s/sqrt(n)
+LET p|xx/N
+LET d|1+z^2/N
+LET c|(p+z^2/(2*N))/d
+LET w|z*sqrt(p*(1-p)/N+z^2/(4*N^2))/d
+H Mean
+OUT z quantile|z||5
+OUT t quantile|t||5
+OUT Standard error|s/sqrt(n)||5
+OUT Lower limit|m-h||6
+OUT Upper limit|m+h||6
+BOX Mean = {m} ± {h:4} at {cf} %.
+OUT Sample for error {Em}|ceil((z*s/Em)^2)||6
+H Proportion
+OUT Proportion|100*p|%|5
+OUT Lower limit|100*(c-w)|%|5
+OUT Upper limit|100*(c+w)|%|5
+OUT Sample for error {Ep} %|ceil(z^2*p*(1-p)/(Ep/100)^2)||6
+OUT Worst-case sample|ceil(z^2/4/(Ep/100)^2)||6
+PLOT Interval half-width vs n|z*s/sqrt(x);Em|4|4*n|n|error;target
+MARK n|h|current
+#END-MODULE

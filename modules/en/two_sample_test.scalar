@@ -1,0 +1,61 @@
+#SCALAR-MODULE: 2
+#MODULE: Two-sample mean test
+#CATEGORY: Statistics and quality
+IMAGE img/twomeans.bmp
+TEXT Welch t-test for two independent samples: statistic, p-value and interval for the difference.
+H Sample 1
+FIELD ma|Mean||24.1|-1G|1G
+FIELD sa|Std. deviation||2.3|0.000001|1G
+FIELD na|Size||20|3|1G
+H Sample 2
+FIELD mb|Mean||22.4|-1G|1G
+FIELD sb|Std. deviation||2.8|0.000001|1G
+FIELD nb|Size||18|3|1G
+H Test
+FIELD cf|Confidence|%|95|50|99.99
+CHOICE co|Alternative hypothesis|1|Different=1|Mean 1 greater=2|Mean 1 smaller=3
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET ea|sa^2/na
+LET eb|sb^2/nb
+LET se|sqrt(ea+eb)
+LET tt|(ma-mb)/se
+LET v|(ea+eb)^2/(ea^2/(na-1)+eb^2/(nb-1))
+LET w|(v+1)/2
+LET cn|sqrt(v/2)*(1-1/(4*v)+1/(32*v^2)+5/(128*v^3))
+LET k|cn/sqrt(v*pi)
+LET ta|min(abs(tt),30)
+LET F|0.5+k*INTEG((1+x^2/v)^(-w),0,ta)
+LET p2|max(2*(1-F),0)
+LET up|u(tt)*(1-F)+(1-u(tt))*F
+LET s1|u(1.5-co)
+LET s2|u(co-1.5)*u(2.5-co)
+LET s3|u(co-2.5)
+LET p|s1*p2+s2*up+s3*(1-up)
+LET pp|(1-cf/100)/2
+LET t0|sqrt(-2*ln(pp))
+LET nu|2.515517+0.802853*t0+0.010328*t0^2
+LET de|1+1.432788*t0+0.189269*t0^2+0.001308*t0^3
+LET z0|t0-nu/de
+LET q0|0.5-0.3989422804*INTEG(exp(-x^2/2),0,z0)
+LET z|z0+(q0-pp)/(0.3989422804*exp(-z0^2/2))
+LET g1|(z^3+z)/4
+LET g2|(5*z^5+16*z^3+3*z)/96
+LET g3|(3*z^7+19*z^5+17*z^3-15*z)/384
+LET g4|(79*z^9+776*z^7+1482*z^5-1920*z^3-945*z)/92160
+LET tc|z+g1/v+g2/v^2+g3/v^3+g4/v^4
+H Result
+OUT Difference of means|ma-mb||5
+OUT Standard error|se||5
+OUT t statistic|tt||5
+OUT Degrees of freedom|v||5
+OUT p-value|p||4
+OK ?p<1-cf/100|Significant: equality is rejected at {cf} %.
+BOX ?p>=1-cf/100|Not significant at {cf} %.
+OUT Interval: lower|ma-mb-tc*se||5
+OUT Interval: upper|ma-mb+tc*se||5
+OUT Effect size (Cohen's d)|(ma-mb)/sqrt((sa^2+sb^2)/2)||4
+PLOT t distribution|k*(1+x^2/v)^(-w)|-5|5|t
+MARK max(-5,min(5,tt))|k*(1+min(tt^2,25)/v)^(-w)|t
+#END-MODULE

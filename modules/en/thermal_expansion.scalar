@@ -1,0 +1,34 @@
+#SCALAR-MODULE: 2
+#MODULE: Thermal expansion
+#CATEGORY: Materials
+IMAGE img/expansion.bmp
+TEXT Elongation of a bar due to temperature, and stress if a stop prevents it from expanding.
+H Data
+CHOICE al|Material|1|Steel=12|Stainless=17|Aluminium=23|Copper=17.01|Concrete=10|PVC=70|Glass=9
+FIELD Em|Modulus E|GPa|210|0.01|1000
+FIELD L|Length L0|m|10|0.0001|100000
+FIELD ta|Initial temperature|°C|15|-273|3000
+FIELD tb|Final temperature|°C|60|-273|3000
+FIELD ho|Gap g|mm|2|0|10000
+FIELD A|Cross-section|mm²|500|0.001|10M
+FIELD fy|Yield strength|MPa|235|0.1|10000
+BUTTON CALC|CALCULATE
+RESULTS
+LET dT|tb-ta
+LET dL|al*0.001*L*dT
+LET dr|max(dL-ho,0)
+LET s|Em*dr/L
+H Results
+FORMULA ΔL = α·L0·ΔT
+OUT Temperature change|dT|°C
+OUT Free expansion|dL|mm
+OUT Free final length|L+dL/1000|m|8
+OUT Restrained expansion|dr|mm
+OUT Compressive stress|s|MPa
+OUT Force on the stop|s*A/1000|kN
+OK ?dr<=0|It does not reach the stop.
+WARN ?s>fy|Exceeds the yield strength ({100*s/fy:3} %).
+BOX ?dr>0|Contact begins at {ta+ho/(al*0.001*L):4} °C.
+PLOT Stress (MPa) vs temperature|Em*max(al*0.001*L*(x-ta)-ho,0)/L|min(ta,tb)-1|max(ta,tb)+30|T (°C)
+MARK tb|s|
+#END-MODULE

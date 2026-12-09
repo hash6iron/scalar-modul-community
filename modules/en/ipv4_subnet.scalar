@@ -1,0 +1,61 @@
+#SCALAR-MODULE: 2
+#MODULE: IPv4 subnets
+#CATEGORY: Networks
+IMAGE img/subnet.bmp
+TEXT Network, broadcast, host range and subnetting from an address and its prefix.
+H Data
+FIELD a|Octet 1||192|0|255
+FIELD b|Octet 2||168|0|255
+FIELD c|Octet 3||20|0|255
+FIELD d|Octet 4||77|0|255
+FIELD p|Prefix||22|1|32
+FIELD ns|Split into subnets||4|1|65536
+FIELD nh|Hosts I need||100|1|1G
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET ip|((a*256+b)*256+c)*256+d
+LET ta|2^(32-p)
+LET re|floor(ip/ta)*ta
+LET br|re+ta-1
+LET mk|2^32-ta
+LET r1|floor(re/2^24)
+LET r2|floor(re/65536)-r1*256
+LET r3|floor(re/256)-r1*65536-r2*256
+LET r4|re-floor(re/256)*256
+LET b1|floor(br/2^24)
+LET b2|floor(br/65536)-b1*256
+LET b3|floor(br/256)-b1*65536-b2*256
+LET b4|br-floor(br/256)*256
+LET m1|floor(mk/2^24)
+LET m2|floor(mk/65536)-m1*256
+LET m3|floor(mk/256)-m1*65536-m2*256
+LET m4|mk-floor(mk/256)*256
+LET ho|max(ta-2,u(p-31)*(33-p))
+LET nb|ceil(log(ns)/log(2)-0.000000001)
+LET hb|ceil(log(nh+2)/log(2)-0.000000001)
+H Network {r1}.{r2}.{r3}.{r4}/{p}
+FORMULA Mask {m1}.{m2}.{m3}.{m4}
+TEXT Network: {r1}.{r2}.{r3}.{r4}
+TEXT Broadcast: {b1}.{b2}.{b3}.{b4}
+TEXT First host: {r1}.{r2}.{r3}.{r4+u(30.5-p)}
+TEXT Last host: {b1}.{b2}.{b3}.{b4-u(30.5-p)}
+OUT Addresses|ta||10
+OUT Usable hosts|ho||10
+OUT Address position|ip-re||10
+BOX ?a=10|Private address (10.0.0.0/8).
+BOX ?a=127|Loopback address.
+BOX ?a*256+b=49320|Private address (192.168.0.0/16).
+BOX ?u(a*256+b-44048)*u(44063.5-a*256-b)>0.5|Private address (172.16.0.0/12).
+BOX ?u(a-224)*u(239.5-a)>0.5|Multicast address.
+H Split into {ns} subnets
+OUT New prefix|p+nb||4
+WARN ?p+nb>30|The subnets are too small.
+OUT Resulting subnets|2^nb||8
+OUT Hosts in each|max(2^(32-p-nb)-2,0)||8
+OUT Step between subnets|2^(32-p-nb)|addr.|8
+H For {nh} hosts
+OUT Minimum prefix|32-hb||4
+OUT Available hosts|2^hb-2||10
+TABLE Prefixes|prefix|max(p-3,1)|max(p-3,1)+7|8|hosts=max(2^(32-x)-2,1);/24 nets=2^(24-x)
+#END-MODULE

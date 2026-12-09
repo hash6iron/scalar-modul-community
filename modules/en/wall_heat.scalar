@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Multilayer wall (heat)
+#CATEGORY: Thermal engineering
+IMAGE img/wall2.bmp
+TEXT Thermal transmittance, heat flux, temperatures and condensation risk of a three-layer wall.
+H Data
+FIELD e1|Thickness 1|cm|12|0|1000
+FIELD k1|Conductivity 1|W/m·K|0.8|0.001|1000
+FIELD e2|Thickness 2 (insulation)|cm|6|0|1000
+FIELD k2|Conductivity 2|W/m·K|0.035|0.001|1000
+FIELD e3|Thickness 3|cm|10|0|1000
+FIELD k3|Conductivity 3|W/m·K|1.7|0.001|1000
+FIELD Ti|Indoor temperature|°C|21|-100|2000
+FIELD Te|Outdoor temperature|°C|2|-100|2000
+FIELD A|Area|m²|20|0.0001|1M
+FIELD hr|Indoor relative humidity|%|55|1|100
+BUTTON CALC|CALCULATE
+RESULTS
+LET R1|e1/100/k1
+LET R2|e2/100/k2
+LET R3|e3/100/k3
+LET Rt|0.13+R1+R2+R3+0.04
+LET q|(Ti-Te)/Rt
+LET ti|Ti-q*0.13
+LET tj|ti-q*R1
+LET tk|tj-q*R2
+LET to|tk-q*R3
+LET ga|ln(hr/100)+17.625*Ti/(243.04+Ti)
+LET tr|243.04*ga/(17.625-ga)
+H Results
+FORMULA U = 1/(Rsi + Σ e/λ + Rse)
+OUT Total resistance|Rt|m²·K/W
+OUT Transmittance U|1/Rt|W/m²·K
+OUT Heat flux|q|W/m²
+OUT Heat loss|q*A|W
+OUT Energy in 24 h|q*A*0.024|kWh
+BARS Resistances (m²·K/W)|Inside=0.13;Layer 1=R1;Layer 2=R2;Layer 3=R3;Outside=0.04
+H Temperatures
+OUT Inner surface|ti|°C
+OUT Between layers 1 and 2|tj|°C
+OUT Between layers 2 and 3|tk|°C
+OUT Outer surface|to|°C
+OUT Indoor dew point|tr|°C
+OK ?ti>tr|No surface condensation.
+WARN ?ti<=tr|Condensation on the inner surface.
+PLOT U (W/m²·K) vs insulation|1/(Rt-R2+x/100/k2)|0|20|thickness 2 (cm)
+MARK e2|1/Rt|current
+#END-MODULE

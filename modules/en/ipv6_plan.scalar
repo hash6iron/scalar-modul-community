@@ -1,7 +1,7 @@
 #SCALAR-MODULE: 2
 #MODULE: IPv6 addressing plan
 #CATEGORY: Networks
-IMAGE img/subred.bmp
+IMAGE img/subnet.bmp
 TEXT Splitting an IPv6 prefix: number of subnets, hierarchy levels and addresses.
 H Data
 FIELD p|Assigned prefix||48|1|127

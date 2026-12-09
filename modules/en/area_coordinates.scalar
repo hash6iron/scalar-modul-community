@@ -1,0 +1,54 @@
+#SCALAR-MODULE: 2
+#MODULE: Area from coordinates
+#CATEGORY: Surveying and geodesy
+IMAGE img/plot.bmp
+TEXT Area, perimeter and centroid of a five-vertex plot (repeat the last one to get four).
+H Vertices
+FIELD xa|X1|m|0|-10M|10M
+FIELD ya|Y1|m|0|-10M|10M
+FIELD xb|X2|m|60|-10M|10M
+FIELD yb|Y2|m|-8|-10M|10M
+FIELD xc|X3|m|115|-10M|10M
+FIELD yc|Y3|m|15|-10M|10M
+FIELD xd|X4|m|100|-10M|10M
+FIELD yd|Y4|m|55|-10M|10M
+FIELD xe|X5|m|30|-10M|10M
+FIELD ye|Y5|m|60|-10M|10M
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET pa|xa*yb-xb*ya
+LET pb|xb*yc-xc*yb
+LET pc|xc*yd-xd*yc
+LET pd|xd*ye-xe*yd
+LET pe|xe*ya-xa*ye
+LET A|(pa+pb+pc+pd+pe)/2
+CHECK abs(A)>0.000001|The vertices do not enclose an area
+LET la|sqrt((xb-xa)^2+(yb-ya)^2)
+LET lb|sqrt((xc-xb)^2+(yc-yb)^2)
+LET lc|sqrt((xd-xc)^2+(yd-yc)^2)
+LET ld|sqrt((xe-xd)^2+(ye-yd)^2)
+LET le|sqrt((xa-xe)^2+(ya-ye)^2)
+LET gx|(xa+xb)*pa+(xb+xc)*pb+(xc+xd)*pc+(xd+xe)*pd+(xe+xa)*pe
+LET gy|(ya+yb)*pa+(yb+yc)*pb+(yc+yd)*pc+(yd+ye)*pd+(ye+ya)*pe
+H Results
+FORMULA S = ½·Σ (Xi·Yi+1 - Xi+1·Yi)
+OUT Area|abs(A)|m²|8
+OUT Area|abs(A)/10000|ha|7
+OUT Perimeter|la+lb+lc+ld+le|m|7
+OUT Centroid X|gx/(6*A)|m|8
+OUT Centroid Y|gy/(6*A)|m|8
+BOX ?A>0|Vertices in counter-clockwise order.
+BOX ?A<0|Vertices in clockwise order.
+BARS Sides (m)|1-2=la;2-3=lb;3-4=lc;4-5=ld;5-1=le
+FN ta|min(x,1)
+FN tb|min(max(x-1,0),1)
+FN tc|min(max(x-2,0),1)
+FN td|min(max(x-3,0),1)
+FN te|max(x-4,0)
+FN X2|xa+(xb-xa)*ta+(xc-xb)*tb+(xd-xc)*tc+(xe-xd)*td+(xa-xe)*te
+FN Y2|ya+(yb-ya)*ta+(yc-yb)*tb+(yd-yc)*tc+(ye-yd)*td+(ya-ye)*te
+PLOTXY Plot: Y (m)|X2|Y2|0|5|X (m)
+MARK xa|ya|1
+MARK gx/(6*A)|gy/(6*A)|centroid
+#END-MODULE

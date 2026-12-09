@@ -14,6 +14,8 @@ sys.path.insert(0, STUDIO)
 import modul_studio as M  # noqa: E402
 
 LANGS = ('es', 'en')
+_RENAMED = os.path.join(ROOT, 'tools', 'renamed_en.json')
+RENAMED = json.load(open(_RENAMED, encoding='utf-8')) if os.path.exists(_RENAMED) else {}
 
 
 def head(src, key):
@@ -46,10 +48,16 @@ def main():
                     f = os.path.join(folder, img)
                     images.append({'path': os.path.relpath(f, ROOT).replace(os.sep, '/'), 'name': img,
                                    'size': os.path.getsize(f), 'sha256': hashlib.sha256(open(f, 'rb').read()).hexdigest()})
-                entries.append({'path': rel, 'name': name, 'lang': lang, 'title': head(src, 'MODULE'),
-                                'category': head(src, 'CATEGORY'), 'author': head(src, 'AUTHOR'),
-                                'version': head(src, 'VERSION') or '1', 'size': len(raw),
-                                'sha256': hashlib.sha256(raw).hexdigest(), 'images': images})
+                entry = {'path': rel, 'name': name, 'lang': lang, 'title': head(src, 'MODULE'),
+                         'category': head(src, 'CATEGORY'), 'author': head(src, 'AUTHOR'),
+                         'version': head(src, 'VERSION') or '1', 'size': len(raw),
+                         'sha256': hashlib.sha256(raw).hexdigest()}
+                old = RENAMED.get(name) if lang == 'en' else None
+                if old:  # the calculator removes an untouched copy with the old name
+                    entry['replaces'] = old['old']
+                    entry['replaces_sha256'] = old['sha256']
+                entry['images'] = images
+                entries.append(entry)
     print('%d sheets OK, %d with problems' % (len(entries), failed))
     if not only_check and not failed:
         entries.sort(key=lambda e: (e['lang'], e['category'], e['title']))

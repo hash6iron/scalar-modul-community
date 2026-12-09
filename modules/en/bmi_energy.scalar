@@ -1,0 +1,44 @@
+#SCALAR-MODULE: 2
+#MODULE: BMI and energy expenditure
+#CATEGORY: Biomedicine
+IMAGE img/person.bmp
+TEXT Body mass index, basal metabolic rate (Mifflin-St Jeor), daily expenditure and weight trend. Indicative, for adults.
+H Data
+FIELD p|Weight|kg|78|20|400
+FIELD h|Height|cm|175|80|260
+FIELD ed|Age|years|40|18|110
+CHOICE sx|Sex|1|Male=5|Female=-161
+CHOICE ac|Activity|2|Sedentary=1.2|Light=1.375|Moderate=1.55|High=1.725|Very high=1.9
+FIELD ci|Waist|cm|90|40|250
+FIELD kc|Daily intake|kcal|2000|500|10000
+FIELD po|Target weight|kg|72|20|400
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET I|p/(h/100)^2
+LET B|10*p+6.25*h-5*ed+sx
+LET G|B*ac
+LET c|kc-G
+H Composition
+OUT BMI|I|kg/m²|4
+BOX ?I<18.5|Underweight.
+OK ?u(I-18.5)*u(24.9999-I)>0.5|Normal weight.
+WARN ?u(I-25)*u(29.9999-I)>0.5|Overweight.
+WARN ?I>=30|Obesity.
+OUT Normal weight: from|18.5*(h/100)^2|kg|4
+OUT Normal weight: to|25*(h/100)^2|kg|4
+OUT Waist/height|ci/h||4
+WARN ?ci/h>=0.5|Waist greater than half the height.
+H Energy
+OUT Basal metabolic rate|B|kcal/day|5
+OUT Daily expenditure|G|kcal/day|5
+OUT Balance|c|kcal/day|5
+OUT Weight change per week|c*7/7700|kg|3
+LET w|p
+LET d|0
+STEP w|max(w+(kc-(B+10*(w-p))*ac)/7700,20)
+STEP d|d+u(abs(w-po)-0.05)*u(365.5-d)*u((w-po)*(p-po))
+SIM Predicted weight over one year (kg)|w;po|1|365|days|weight;target
+OUT Weight in one year|w|kg|4
+BOX ?d<364|The target would be reached in about {d:3} days.
+#END-MODULE

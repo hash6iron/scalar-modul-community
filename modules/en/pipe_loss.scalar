@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Pipe head loss
+#CATEGORY: Hydraulics
+IMAGE img/pipe.bmp
+TEXT Darcy-Weisbach. Solves the Colebrook equation in turbulent flow and uses 64/Re in laminar flow.
+H Data
+FIELD Q|Flow|m³/h|20|0.000001|1M
+FIELD D|Inner diameter|mm|80|0.5|20000
+FIELD L|Length|m|100|0.001|1M
+FIELD ks|Roughness|mm|0.05|0|50
+FIELD K|Sum of minor loss coeff.||5|0|10000
+CHOICE nu|Fluid|2|Water 10 °C=1.307|Water 20 °C=1.004|Water 60 °C=0.474|Oil VG46=46
+CHOICE rh|Density|1|Water=998|Oil=870
+BUTTON CALC|CALCULATE
+RESULTS
+LET d|D/1000
+LET v|Q/3600/(pi*d^2/4)
+LET Re|v*d/(nu*0.000001)
+LET r|ks/D/3.7
+LET tu|u(Re-2300)
+LET y|BISECT(x+2*ln(r+2.51*x/max(Re,2300))/ln(10),1,20)
+LET f|tu/y^2+(1-tu)*64/Re
+LET h1|f*L/d*v^2/19.6133
+LET h2|K*v^2/19.6133
+LET h|h1+h2
+H Results
+FORMULA h = (f·L/D + ΣK)·v²/2g
+OUT Velocity|v|m/s
+OUT Reynolds number|Re||5
+BOX ?Re<2300|Laminar flow.
+BOX ?Re>=4000|Turbulent flow.
+WARN ?tu*u(4000-Re)>0.5|Transition zone: indicative result.
+OUT Friction factor f|f||4
+OUT Major loss|h1|m
+OUT Fittings loss|h2|m
+OUT Total loss|h|m
+OUT Pressure drop|rh*9.80665*h/1000|kPa
+OUT Power lost|rh*9.80665*h*Q/3600|W
+WARN ?v>3|High velocity for an installation (over 3 m/s).
+PLOT Loss (m) vs flow (constant f)|h*(x/Q)^2|0|2*Q|Q (m³/h)
+MARK Q|h|current
+#END-MODULE

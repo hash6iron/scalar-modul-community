@@ -1,0 +1,38 @@
+#SCALAR-MODULE: 2
+#MODULE: Pneumatic valve flow
+#CATEGORY: Pneumatics
+IMAGE img/valve.bmp
+TEXT Flow according to ISO 6358 (conductance C and critical ratio b) and cylinder filling time.
+H Data
+FIELD C|Conductance C|l/s·bar|4|0.0001|10000
+FIELD b|Critical ratio b||0.3|0.05|0.6
+FIELD p1|Inlet pressure|bar|6|0.1|50
+FIELD p2|Outlet pressure|bar|5|0|50
+FIELD tc|Air temperature|°C|20|-40|150
+FIELD V|Volume to fill|l|0.5|0.0001|10000
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK p2<=p1|The outlet must have lower pressure
+LET P1|p1+1.01325
+LET P2|p2+1.01325
+LET r|P2/P1
+LET kt|sqrt(293.15/(tc+273.15))
+LET qm|C*P1*kt
+LET fr|max(r-b,0)/(1-b)
+LET q|qm*sqrt(max(1-fr^2,0))
+H Results
+FORMULA q = C·p1·√(1 - ((r - b)/(1 - b))²)
+OUT Pressure ratio r|r||4
+BOX ?r<=b|Choked (sonic) flow: the flow does not depend on p2.
+BOX ?r>b|Subsonic flow.
+OUT Normal flow|q*60|Nl/min
+OUT Maximum flow (sonic)|qm*60|Nl/min
+LET f6|(0.85741-b)/(1-b)
+OUT Flow at 6 bar and Δp 1 bar|60*C*7.01325*sqrt(1-f6^2)|Nl/min
+OUT Filling to 60 % (sonic)|V*0.6*p1/1.01325/qm|s
+OUT Effective diameter|sqrt(C*5.02*4/pi)|mm
+FN rr|(x+1.01325)/P1
+FN ff|max(rr-b,0)/(1-b)
+PLOT Flow (Nl/min) vs p2|60*qm*sqrt(max(1-ff^2,0))|0|p1|p2 (bar)
+MARK p2|q*60|
+#END-MODULE

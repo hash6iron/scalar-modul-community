@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Circular road curve
+#CATEGORY: Infrastructure
+IMAGE img/curve.bmp
+TEXT Setting-out elements of a circular curve, minimum radius for a speed and stopping distance.
+H Data
+FIELD R|Radius R|m|250|1|100000
+FIELD de|Deflection angle Δ|°|45|0.1|179
+FIELD V|Speed|km/h|80|5|300
+FIELD pe|Superelevation|%|6|-10|20
+FIELD ft|Side friction||0.12|0.01|0.6
+FIELD fl|Longitudinal friction||0.35|0.05|1
+FIELD tr|Reaction time|s|2|0.5|5
+FIELD i|Upgrade (+) or downgrade (-)|%|0|-20|20
+FIELD ds|Stake interval|m|20|0.5|1000
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK fl+i/100>0.01|The downgrade exceeds the friction
+LET al|de*pi/180
+LET T|R*tan(al/2)
+LET L|R*al
+LET Rm|V^2/(127*(ft+pe/100))
+LET Dp|V*tr/3.6+V^2/(254*(fl+i/100))
+H Setting out
+OUT Tangent T|T|m
+OUT Curve length|L|m
+OUT Long chord|2*R*sin(al/2)|m
+OUT External distance|R*(1/cos(al/2)-1)|m
+OUT Middle ordinate|R*(1-cos(al/2))|m
+OUT Deflection per stake|ds/(2*R)*180/pi|°
+H Speed
+FORMULA Rmin = V²/(127·(ft + e))
+OUT Minimum radius|Rm|m
+OUT Maximum speed|sqrt(127*R*(ft+pe/100))|km/h
+OUT Stopping distance|Dp|m
+OUT Required lateral clearance|R*(1-cos(min(Dp,L)/(2*R)))|m
+OK ?R>=Rm|The radius is sufficient for {V} km/h.
+WARN ?R<Rm|Radius insufficient for {V} km/h.
+PLOT Minimum radius (m) vs speed|x^2/(127*(ft+pe/100))|20|1.5*V|V (km/h)
+MARK V|Rm|
+TABLE Setting out by deflection angles|arc (m)|0|L|9|deflection (°)=x/(2*R)*180/pi;chord (m)=2*R*sin(x/(2*R))
+#END-MODULE

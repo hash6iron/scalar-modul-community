@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: Differential-drive robot
+#CATEGORY: Robotics
+IMAGE img/diffdrive.bmp
+TEXT Path of a robot with two drive wheels at constant speed, and odometry from encoder pulses.
+H Data
+FIELD wi|Left wheel|rpm|60|-10000|10000
+FIELD wd|Right wheel|rpm|75|-10000|10000
+FIELD rr|Wheel radius|mm|33|0.1|10000
+FIELD b|Wheel track|mm|160|1|10000
+FIELD t|Time|s|5|0.001|10000
+FIELD th|Initial heading|°|0|-360|360
+FIELD pr|Pulses per revolution||360|1|1M
+BUTTON CALC|CALCULATE
+RESULTS
+LET k|2*pi/60*rr/1000
+LET vi|wi*k
+LET vd|wd*k
+LET v|(vi+vd)/2
+LET w|(vd-vi)*1000/b
+LET w2|w+0.000000001*u(0.000000001-abs(w))
+LET h|th*pi/180
+LET R|v/w2
+H Motion
+FORMULA v = (vr + vl)/2   ω = (vr - vl)/b
+OUT Forward speed|v|m/s
+OUT Turn rate|w*180/pi|°/s
+OUT Turning radius|min(abs(R),1000000)|m
+H Position after {t} s
+OUT x|R*(sin(h+w2*t)-sin(h))|m
+OUT y|R*(cos(h)-cos(h+w2*t))|m
+OUT Heading|th+w*t*180/pi|°
+OUT Distance travelled|abs(v)*t|m
+H Odometry
+OUT Left pulses|wi/60*t*pr||6
+OUT Right pulses|wd/60*t*pr||6
+OUT Resolution|2*pi*rr/pr|mm/pulse
+FN X2|R*(sin(h+w2*x)-sin(h))
+FN Y2|R*(cos(h)-cos(h+w2*x))
+PLOTXY Path y (m)|X2|Y2|0|t|x (m)
+MARK 0|0|start
+MARK R*(sin(h+w2*t)-sin(h))|R*(cos(h)-cos(h+w2*t))|end
+#END-MODULE
