@@ -1,0 +1,53 @@
+#SCALAR-MODULE: 2
+#MODULE: Carta de Smith y red en L
+#CATEGORY: Antenas y RF
+IMAGE img/smith.bmp
+TEXT Impedancia normalizada, admitancia, reflexión y red en L para adaptar una carga R + jX a una línea.
+H Datos
+FIELD Z0|Impedancia Z0|Ω|50|0.1|10000
+FIELD R|Resistencia|Ω|20|0.001|1M
+FIELD X|Reactancia|Ω|-30|-1M|1M
+FIELD f|Frecuencia|MHz|100|0.001|1M
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET m2|R^2+X^2
+LET de|(R+Z0)^2+X^2
+LET gr|(m2-Z0^2)/de
+LET gi|2*X*Z0/de
+LET g|sqrt(gr^2+gi^2)
+LET w|2*pi*f*1000000
+LET ser|u(Z0-R)
+LET Xs|sqrt(max(R*(Z0-R),0))-X
+LET Bp|sqrt(max(Z0-R,0)/R)/Z0
+LET Rp|m2/R
+LET alt|u(Rp-Z0)
+LET G|R/m2
+LET Bl|-X/m2
+LET Bs|sqrt(max(G/Z0-G^2,0))-Bl
+LET Bt|Bl+Bs
+LET Xq|Bt/(G^2+Bt^2)
+H Posición en la carta
+OUT Resistencia normalizada r|R/Z0||5
+OUT Reactancia normalizada x|X/Z0||5
+OUT Conductancia normalizada|Z0*G||5
+OUT Susceptancia normalizada|Z0*Bl||5
+OUT Re Γ|gr||4
+OUT Im Γ|gi||4
+OUT ROE|(1+g)/(1-min(g,0.999999))||4
+H Red en L (primera solución)
+BOX ?ser>0.5|R menor que Z0: reactancia en serie con la carga y luego paralelo con la línea.
+OUT Reactancia serie|ser*Xs|Ω
+BOX ?ser*u(Xs)>0.5|Serie: bobina de {max(Xs,0)/w*1000000000:4} nH.
+BOX ?ser*u(-Xs)>0.5|Serie: condensador de {1000000000000/(w*max(-Xs,0.000001)):4} pF.
+BOX ?ser>0.5|Paralelo en el lado de la línea: condensador de {Bp/w*1000000000000:4} pF.
+H Red en L (paralelo en la carga)
+BOX ?alt>0.5|Rp mayor que Z0: paralelo con la carga y luego serie.
+OUT Susceptancia paralelo|alt*Bs*1000|mS
+OUT Reactancia serie|alt*Xq|Ω
+WARN ?max(ser,alt)<0.5|La carga no admite una red en L directa con estas topologías.
+FN q|x*pi/180
+PLOTXY Plano Γ|cos(q)|sin(q)|0|360|Re Γ
+MARK gr|gi|carga
+MARK 0|0|adaptado
+#END-MODULE

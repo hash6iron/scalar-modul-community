@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Shaft in torsion
+#CATEGORY: Mechanics
+IMAGE img/torsion.bmp
+TEXT Stress and twist of a solid or hollow shaft, and minimum diameter.
+H Data
+FIELD P|Power|kW|10|0.0001|1M
+FIELD n|Speed|rpm|600|0.01|1M
+FIELD d|Outer diameter|mm|35|0.1|5000
+FIELD di|Inner diameter|mm|0|0|5000
+FIELD L|Length|m|1|0.001|1000
+CHOICE G|Material|1|Steel=80|Aluminium=26|Brass=37|Titanium=44
+FIELD ta|Allowable stress|MPa|40|0.1|2000
+FIELD gm|Allowable twist|°/m|1|0.001|100
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK di<d|The inner diameter must be smaller than the outer one
+LET T|P*1000*60/(2*pi*n)
+LET Ip|pi*(d^4-di^4)/32
+LET t|T*1000*(d/2)/Ip
+LET fm|T*1000000/(G*1000*Ip)*180/pi
+LET dr|(16*T*1000/(pi*ta))^(1/3)
+LET dg|(32*T*1000000*180/(pi^2*G*1000*gm))^0.25
+H Results
+FORMULA τ = T·r/Ip     φ = T·L/(G·Ip)
+OUT Transmitted torque|T|N·m
+OUT Maximum stress|t|MPa
+OUT Twist per metre|fm|°/m
+OUT Total twist|fm*L|°
+OUT Stiffness|T/(max(fm*L,0.000000001)*pi/180)|N·m/rad
+H Minimum solid diameter
+OUT By strength|dr|mm
+OUT By stiffness|dg|mm
+OK ?max(t/ta,fm/gm)<=1|Meets strength and stiffness.
+WARN ?max(t/ta,fm/gm)>1|Fails: use at least {max(dr,dg):4} mm solid.
+PLOT Stress (MPa) vs diameter|16*T*1000/(pi*x^3);ta|0.6*dr|2*max(dr,dg)|d (mm)|solid;allowable
+#END-MODULE

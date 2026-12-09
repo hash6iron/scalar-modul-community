@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Nivelación geométrica
+#CATEGORY: Topografía y geodesia
+IMAGE img/nivela.bmp
+TEXT Itinerario de nivelación de cuatro estaciones: cotas, error de cierre, tolerancia y compensación.
+H Datos
+FIELD ci|Cota inicial|m|100|-1000|10000
+FIELD cf|Cota final conocida|m|103.215|-1000|10000
+FIELD ea|Espalda 1|m|1.852|-10|10
+FIELD fa|Frente 1|m|0.974|-10|10
+FIELD eb|Espalda 2|m|1.641|-10|10
+FIELD fb|Frente 2|m|0.815|-10|10
+FIELD ec|Espalda 3|m|1.733|-10|10
+FIELD fc|Frente 3|m|1.106|-10|10
+FIELD ed|Espalda 4|m|1.928|-10|10
+FIELD fd|Frente 4|m|1.040|-10|10
+FIELD D|Longitud total|km|0.4|0.001|1000
+FIELD k|Tolerancia (mm·√km)|mm|12|0.1|500
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET da|ea-fa
+LET db|eb-fb
+LET dc|ec-fc
+LET dd|ed-fd
+LET dt|da+db+dc+dd
+LET er|ci+dt-cf
+LET to|k*sqrt(D)
+LET cr|-er/4
+H Desniveles
+BARS Desnivel (m)|Tramo 1=da;Tramo 2=db;Tramo 3=dc;Tramo 4=dd
+OUT Desnivel medido|dt|m|6
+OUT Error de cierre|er*1000|mm|4
+OUT Tolerancia|to|mm|4
+OK ?abs(er)*1000<=to|Cierre dentro de tolerancia.
+WARN ?abs(er)*1000>to|Fuera de tolerancia: repite la nivelación.
+H Cotas compensadas
+OUT Corrección por tramo|cr*1000|mm|4
+OUT Punto 1|ci+da+cr|m|7
+OUT Punto 2|ci+da+db+2*cr|m|7
+OUT Punto 3|ci+da+db+dc+3*cr|m|7
+OUT Punto 4|ci+dt+4*cr|m|7
+FN ta|min(x,1)
+FN tb|min(max(x-1,0),1)
+FN tc|min(max(x-2,0),1)
+FN td|max(x-3,0)
+PLOT Perfil (m)|ci+(da+cr)*ta+(db+cr)*tb+(dc+cr)*tc+(dd+cr)*td|0|4|estación
+#END-MODULE

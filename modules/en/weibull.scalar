@@ -1,0 +1,59 @@
+#SCALAR-MODULE: 2
+#MODULE: Weibull reliability
+#CATEGORY: Statistics and quality
+IMAGE img/banera.bmp
+TEXT Reliability, failure rate, mean life, preventive replacement and series or parallel systems.
+H Data
+FIELD be|Shape β||2|0.2|20
+FIELD et|Scale η|h|5000|0.000001|1T
+FIELD t|Time|h|1000|0.000001|1T
+FIELD R0|Target reliability|%|90|0.01|99.9999
+FIELD n|Identical components||3|1|10000
+FIELD mt|Repair time|h|24|0|1M
+FIELD Cp|Preventive cost|€|100|0.0001|1G
+FIELD Cf|Failure cost|€|800|0.0001|1G
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET R|exp(-(t/et)^be)
+LET h|be/et*(t/et)^(be-1)
+LET s|1/be
+LET z|s+6
+LET lg|(z-0.5)*ln(z)-z+0.91893853+1/(12*z)-1/(360*z^3)
+LET G|exp(lg)/((1+s)*(2+s)*(3+s)*(4+s)*(5+s))
+LET MT|et*G
+LET q|2*s
+LET zz|q+6
+LET l2|(zz-0.5)*ln(zz)-zz+0.91893853+1/(12*zz)-1/(360*zz^3)
+LET G2|exp(l2)/((1+q)*(2+q)*(3+q)*(4+q)*(5+q))
+H At {t} h
+FORMULA R(t) = e^(-(t/η)^β)
+OUT Reliability|100*R|%|5
+OUT Failure rate|h*1000000|per Mh
+OUT Series of {n}|100*R^n|%|5
+OUT Parallel of {n}|100*(1-(1-R)^n)|%|6
+H Life
+OUT Mean life (MTTF)|MT|h
+OUT Std. deviation|et*sqrt(max(G2-G^2,0))|h
+OUT Median|et*ln(2)^s|h
+OUT Life at {R0} % reliability|et*(-ln(R0/100))^s|h
+OUT Availability|100*MT/(MT+mt)|%|6
+BOX ?be<0.95|Infant mortality: the rate decreases.
+BOX ?abs(be-1)<=0.05|Random failures: constant rate.
+BOX ?be>1.05|Wear-out: preventive replacement pays off.
+LET dt|et*2.5/200
+LET T|dt
+LET I|0
+LET mn|1000000000000
+LET to|0
+STEP I|I+dt*exp(-((T-dt/2)/et)^be)
+STEP F|1-exp(-(T/et)^be)
+STEP c|(Cp*(1-F)+Cf*F)/I
+STEP to|u(mn-c)*T+(1-u(mn-c))*to
+STEP mn|min(mn,c)
+STEP T|T+dt
+SIM Reliability (%)|100*(1-F)|dt|200|t (h)
+OUT Optimal replacement|to|h|4
+OUT Minimum cost per 1000 h|mn*1000|€
+OUT Cost without prevention per 1000 h|Cf/MT*1000|€
+#END-MODULE

@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: PID position control
+#CATEGORY: Robotics
+IMAGE img/lazo.bmp
+TEXT PD tuning by pole placement for an axis with inertia and friction: G(s) = 1/(J·s² + B·s). Step response.
+H Data
+FIELD J|Inertia J|kg·m²|0.02|1n|1M
+FIELD B|Friction B|N·m·s|0.05|0|1M
+FIELD ts|Settling time|s|0.5|0.0001|10000
+FIELD ze|Desired damping||0.7|0.1|0.99
+FIELD ref|Step|rad|1|-1000|1000
+FIELD Tm|Sampling period|ms|5|0.001|100000
+BUTTON CALC|CALCULATE
+RESULTS
+LET wn|4/(ze*ts)
+LET Kp|J*wn^2
+LET Kd|2*ze*wn*J-B
+LET wd|wn*sqrt(1-ze^2)
+LET Mp|exp(-pi*ze/sqrt(1-ze^2))
+H Gains
+FORMULA Kp = J·ωn²    Kd = 2·ζ·ωn·J - B
+OUT Kp|Kp|N·m/rad
+OUT Kd (on measurement)|Kd|N·m·s/rad
+OUT Suggested Ki (Kp·ωn/10)|Kp*wn/10|
+WARN ?Kd<0|Friction already damps more than requested: lower the settling time.
+H Response
+OUT Natural frequency|wn|rad/s
+OUT Overshoot|100*Mp|%|4
+OUT Peak time|pi/wd|s
+OUT Initial torque|Kp*abs(ref)|N·m
+OK ?Tm/1000<0.1/wn|Sampling is fast enough.
+WARN ?Tm/1000>=0.1/wn|Slow sampling: use less than {100/wn:3} ms.
+FN ex|exp(-ze*wn*x)
+FN os|cos(wd*x)+ze*wn/wd*sin(wd*x)
+PLOT Position (rad)|ref*(1-ex*os);ref|0|1.8*ts|t (s)|output;setpoint
+MARK pi/wd|ref*(1+Mp)|peak
+#END-MODULE

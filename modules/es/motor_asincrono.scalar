@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Motor asíncrono trifásico
+#CATEGORY: Electricidad
+IMAGE img/motor.bmp
+TEXT Corriente, deslizamiento, par y curva par-velocidad (fórmula de Kloss) de un motor de inducción.
+H Datos
+FIELD P|Potencia útil|kW|7.5|0.01|100000
+FIELD U|Tensión de línea|V|400|1|100k
+FIELD fr|Frecuencia|Hz|50|1|1000
+FIELD pp|Pares de polos||2|1|50
+FIELD nn|Velocidad nominal|rpm|1450|1|100000
+FIELD re|Rendimiento|%|88|10|100
+FIELD fp|Factor de potencia||0.84|0.1|1
+FIELD mm|Par máximo / nominal||2.6|1.05|6
+FIELD ia|Arranque Ia/In||6.5|1|12
+BUTTON CALC|CALCULAR
+RESULTS
+LET ns|60*fr/pp
+CHECK nn<ns|La velocidad debe ser menor que la síncrona
+LET s|(ns-nn)/ns
+LET T|P*1000*60/(2*pi*nn)
+LET I|P*100000/(sqrt(3)*U*fp*re)
+LET sm|s*(mm+sqrt(mm^2-1))
+LET Tm|mm*T
+LET Ta|2*Tm/(1/sm+sm)
+H Resultados
+OUT Velocidad síncrona|ns|rpm
+OUT Deslizamiento|100*s|%|4
+OUT Corriente nominal|I|A
+OUT Potencia absorbida|P*100/re|kW
+OUT Par nominal|T|N·m
+OUT Par máximo|Tm|N·m
+OUT Par de arranque (Kloss)|Ta|N·m
+OUT Corriente de arranque directo|ia*I|A
+OUT Arranque estrella-triángulo|ia*I/3|A
+FN sl|max(1-x/ns,0.0001)
+PLOT Par (N·m) según la velocidad|2*Tm/(sl/sm+sm/sl);T|0|ns|n (rpm)|motor;nominal
+MARK nn|T|nominal
+MARK ns*(1-sm)|Tm|máximo
+#END-MODULE

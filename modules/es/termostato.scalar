@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: Control todo-nada (termostato)
+#CATEGORY: Automática
+IMAGE img/termostato.bmp
+TEXT Calentador con termostato e histéresis: periodo, ciclo de trabajo y consumo, analíticos y simulados.
+H Datos
+FIELD P|Potencia|W|2000|0.001|10M
+FIELD R|Resistencia térmica|K/W|0.02|0.000001|1000
+FIELD C|Capacidad térmica|kJ/K|500|0.001|1M
+FIELD Te|Temperatura exterior|°C|5|-100|1000
+FIELD Tr|Consigna|°C|21|-100|2000
+FIELD hi|Histéresis total|°C|1|0.001|100
+FIELD T0|Temperatura inicial|°C|15|-100|2000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET Tf|Te+P*R
+LET Ta|Tr+hi/2
+LET Tb|Tr-hi/2
+CHECK Tf>Ta|La potencia no alcanza la consigna
+CHECK Tb>Te|La consigna debe superar la temperatura exterior
+LET ta|R*C*1000
+LET t1|ta*ln((Tf-Tb)/(Tf-Ta))
+LET t2|ta*ln((Ta-Te)/(Tb-Te))
+LET dc|t1/(t1+t2)
+H Ciclo
+OUT Temperatura máxima posible|Tf|°C
+OUT Constante de tiempo|ta/3600|h
+OUT Tiempo encendido|t1/60|min
+OUT Tiempo apagado|t2/60|min
+OUT Ciclo de trabajo|100*dc|%|4
+OUT Arranques por hora|3600/(t1+t2)||4
+OUT Potencia media|P*dc|W
+OUT Consumo diario|P*dc*0.024|kWh
+WARN ?t1+t2<360|Más de 10 arranques por hora: aumenta la histéresis.
+LET Tt|min(6*(t1+t2)+2*ta*u(Tb-T0)*0.5,8*ta)
+LET dt|max(min(t1,t2)/25,Tt/1800)
+LET T|T0
+LET on|1
+STEP on|max(u(Tb-T),on*u(Ta-T))
+STEP T|T+dt/ta*(Te+on*P*R-T)
+SIM Temperatura (°C)|T;Ta;Tb|dt/60|Tt/dt|t (min)|T;máx.;mín.
+#END-MODULE

@@ -1,0 +1,36 @@
+#SCALAR-MODULE: 2
+#MODULE: 555 timer astable
+#CATEGORY: Electronics
+IMAGE img/ne555.bmp
+TEXT Astable oscillator with the 555 and reverse calculation of the resistors for a target frequency.
+H Data
+FIELD Ra|RA|Ω|10k|100|100M
+FIELD Rb|RB|Ω|47k|100|100M
+FIELD C|C|F|10n|10p|1
+FIELD Vc|Supply|V|9|2|18
+FIELD fd|Target frequency|Hz|1k|1u|1M
+FIELD dd|Target duty cycle|%|60|50.5|99
+BUTTON CALC|CALCULATE
+RESULTS
+LET th|ln(2)*(Ra+Rb)*C
+LET tl|ln(2)*Rb*C
+LET T|th+tl
+LET D|100*th/T
+H With these components
+FORMULA f = 1.443/((RA + 2·RB)·C)
+OUT Frequency|1/T|Hz
+OUT High time|th*1000|ms
+OUT Low time|tl*1000|ms
+OUT Duty cycle|D|%
+H For the target frequency
+LET Td|1/fd
+OUT Required RA|(2*dd/100-1)*Td/(ln(2)*C)|Ω
+OUT Required RB|(1-dd/100)*Td/(ln(2)*C)|Ω
+LET t1|(Ra+Rb)*C
+LET t2|Rb*C
+FN m|x-T*floor(x/T)
+FN up|u(th-m)
+FN ca|Vc*(1-2/3*exp(-m/t1))
+FN cb|Vc*2/3*exp(-(m-th)/t2)
+PLOT Capacitor and output voltage (V)|up*ca+(1-up)*min(cb,Vc);up*(Vc-1.5)|0|3*T|t (s)|C;output
+#END-MODULE

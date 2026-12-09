@@ -1,0 +1,35 @@
+#SCALAR-MODULE: 2
+#MODULE: Medidor Venturi
+#CATEGORY: Hidráulica
+IMAGE img/venturi.bmp
+TEXT Caudal a partir del desnivel entre los piezómetros y perfil de presiones (Bernoulli).
+H Datos
+FIELD D|Diámetro de la tubería D|mm|100|0.1|10000
+FIELD d|Diámetro de garganta d|mm|50|0.1|10000
+FIELD dh|Desnivel Δh|mm|400|0.01|100000
+FIELD Cd|Coeficiente de descarga||0.98|0.5|1
+FIELD p1|Presión de entrada|kPa|50|0|100000
+FIELD rh|Densidad|kg/m³|998|0.1|20000
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK d<D|La garganta debe ser menor que la tubería
+LET be|d/D
+LET A2|pi*(d/1000)^2/4
+LET v2|sqrt(2*9.80665*dh/1000/(1-be^4))
+LET Q|Cd*A2*v2
+LET v1|Q/(pi*(D/1000)^2/4)
+LET dp|rh*9.80665*dh/1000000
+LET k|Q/sqrt(dh)
+H Resultados
+FORMULA Q = Cd·A2·√(2gΔh/(1-β⁴))
+OUT Relación β|be||4
+OUT Caudal|Q*3600|m³/h
+OUT Caudal|Q*1000|l/s
+OUT Velocidad en la tubería|v1|m/s
+OUT Velocidad en la garganta|Q/A2|m/s
+OUT Diferencia de presión|dp|kPa
+OUT Presión en la garganta|p1-dp|kPa
+WARN ?p1-dp<-98|Presión por debajo del vacío: cavitaría.
+PLOT Caudal (m³/h) según Δh|3600*k*sqrt(x)|0|2*dh|Δh (mm)
+MARK dh|Q*3600|
+#END-MODULE

@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: Valoración ácido-base
+#CATEGORY: Química
+IMAGE img/valora.bmp
+TEXT Valoración de un ácido monoprótico con una base fuerte a 25 °C. El pH se obtiene resolviendo el balance de cargas completo, sin aproximaciones.
+H Datos
+CHOICE pK|Ácido (pKa)|1|Acético=4.76|Fórmico=3.75|Benzoico=4.2|HF=3.17|HCl (fuerte)=-6
+FIELD Ca|Concentración ácido|mol/l|0.1|1u|10
+FIELD Va|Volumen de ácido|ml|25|0.1|1000
+FIELD Cb|Concentración base|mol/l|0.1|1u|10
+FIELD Vb|Volumen añadido|ml|20|0|2000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET Ve|Ca*Va/Cb
+LET Na|Cb*Vb/(Va+Vb)
+LET At|Ca*Va/(Va+Vb)
+LET pH|BISECT(Na+10^(-x)-10^(x-14)-At/(1+10^(pK-x)),-2,15)
+LET Ne|Cb*Ve/(Va+Ve)
+LET pE|BISECT(Ne+10^(-x)-10^(x-14)-Ne/(1+10^(pK-x)),-2,15)
+H Resultados
+OUT Volumen de equivalencia|Ve|ml
+OUT pH con {Vb} ml|pH||4
+OUT pH en la equivalencia|pE||4
+BOX ?pE<6.8|Usa un indicador que vire en medio ácido (rojo de metilo).
+BOX ?pE>=7.5|Usa un indicador que vire en medio básico (fenolftaleína, 8.2 a 10).
+BOX ?pE<7.5|Sirve cualquier indicador de viraje cercano a 7 (azul de bromotimol).
+OK ?Vb<Ve|Antes de la equivalencia: falta el {100-100*Vb/Ve:3} % de la base.
+WARN ?Vb>Ve|Has pasado la equivalencia: sobra {Vb-Ve:4} ml de base.
+H Curva de valoración
+FN h|10^(-x)
+FN al|1/(1+10^(pK-x))
+FN de|h-10^(x-14)
+FN Vx|Va*(Ca*al-de)/(Cb+de)
+LET p0|BISECT(10^(-x)-10^(x-14)-Ca/(1+10^(pK-x)),-2,15)
+LET Vf|2*Ve
+LET Nf|Cb*Vf/(Va+Vf)
+LET Af|Ca*Va/(Va+Vf)
+LET pf|BISECT(Nf+10^(-x)-10^(x-14)-Af/(1+10^(pK-x)),-2,15)
+PLOTXY pH frente al volumen añadido|Vx|x|p0|pf|Vb (ml)
+MARK Ve|pE|equivalencia
+MARK Vb|pH|actual
+#END-MODULE

@@ -1,0 +1,34 @@
+#SCALAR-MODULE: 2
+#MODULE: Pila galvánica (Nernst)
+#CATEGORY: Química
+IMAGE img/pila.bmp
+TEXT Fuerza electromotriz de una pila con electrodos metálicos y concentraciones cualesquiera.
+H Datos
+CHOICE Ea|Ánodo|1|Zn=-0.7618|Fe=-0.447|Mg=-2.372|Al=-1.662|Ni=-0.257|Pb=-0.1262
+CHOICE Ec|Cátodo|1|Cu=0.3419|Ag=0.7996|Pb=-0.1262|Ni=-0.257|Au=1.498
+FIELD za|Electrones del ánodo||2|1|4
+FIELD zc|Electrones del cátodo||2|1|4
+FIELD ca|[Ion] en el ánodo|mol/l|0.1|1f|20
+FIELD cc|[Ion] en el cátodo|mol/l|1|1f|20
+FIELD tc|Temperatura|°C|25|-50|200
+BUTTON CALC|CALCULAR
+RESULTS
+LET T|tc+273.15
+LET kk|8.314462618*T/96485.33212
+LET E0|Ec-Ea
+LET Eq|E0-kk*(ln(ca)/za-ln(cc)/zc)
+LET zr|max(za,zc)/min(za,zc)
+LET zi|u(floor(zr)+0.000001-zr)
+LET n|zi*max(za,zc)+(1-zi)*za*zc
+H Resultados
+FORMULA E = E0 - (RT/nF)·ln Q
+OUT Potencial estándar|E0|V
+OUT Fuerza electromotriz E|Eq|V
+OUT Energía de Gibbs ΔG|-n*96.48533212*Eq|kJ
+OUT log K de equilibrio|n*E0/(kk*ln(10))||5
+OK ?Eq>0|Reacción espontánea: funciona como pila.
+WARN ?Eq<=0|No es espontánea: habría que invertir los electrodos (electrólisis).
+TEXT ΔG y K corresponden a {n} electrones.
+PLOT E según log[ion] en el cátodo (V)|E0-kk*(ln(ca)/za-x*ln(10)/zc)|-6|1|log c
+MARK log(cc)|Eq|actual
+#END-MODULE

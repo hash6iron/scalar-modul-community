@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Traffic: Erlang B and C
+#CATEGORY: Networks
+IMAGE img/colas.bmp
+TEXT Sizing lines or agents: blocking probability (Erlang B) and waiting probability (Erlang C).
+H Data
+FIELD la|Calls per hour||120|0.0001|1M
+FIELD du|Mean duration|s|180|0.01|1M
+FIELD n|Lines or agents||9|1|200
+FIELD pb|Target blocking|%|1|0.0001|50
+FIELD to|Target wait|s|20|0|100000
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET A|la*du/3600
+LET b|1
+LET k|0
+LET Bn|1
+LET nn|0
+STEP k|k+1
+STEP b|A*b/(k+A*b)
+STEP Bn|u(n-k)*b+(1-u(n-k))*Bn
+STEP nn|nn+u(b-pb/100)
+SIM Blocking (%) vs number of lines|100*b;pb|1|max(ceil(2*A),10)|lines|Erlang B;target
+LET ro|A/n
+LET es|u(0.999999-ro)
+LET C|es*Bn/(1-ro*(1-Bn)+1-es)+1-es
+LET W|es*C*du/(max(n-A,0.000001))
+H Erlang B (no queue)
+OUT Offered traffic|A|Erlang
+OUT Blocking probability|100*Bn|%|4
+OUT Carried traffic|A*(1-Bn)|Erlang
+OUT Occupancy per line|100*A*(1-Bn)/n|%|4
+OUT Lines for {pb} %|nn+1||4
+H Erlang C (with queue)
+WARN ?es<0.5|Fewer agents than traffic: the queue grows without limit.
+OUT Probability of waiting|100*C|%|4
+OUT Mean wait|W|s
+OUT Answered within {to} s|100*(1-C*exp(-max(n-A,0)*to/du))|%|4
+OUT Mean queue length|la/3600*W||4
+OUT Agent occupancy|100*min(ro,1)|%|4
+#END-MODULE

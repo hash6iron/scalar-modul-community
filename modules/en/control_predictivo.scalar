@@ -1,0 +1,67 @@
+#SCALAR-MODULE: 2
+#MODULE: Model predictive control (MPC)
+#CATEGORY: Control
+IMAGE img/mpc.bmp
+TEXT Predictive control of a first-order plant: each period it minimizes the predicted error over N steps plus the cost of changing the action, within limits. Control horizon 1.
+H Real plant
+FIELD K|Gain K||2|-1M|1M
+FIELD ta|Time constant|s|10|0.0001|1M
+H Controller
+FIELD Ts|Period Ts|s|1|0.0001|1M
+FIELD N|Horizon N||8|1|200
+FIELD la|Penalty λ||2|0|1G
+FIELD er|Model error in K|%|20|-90|500
+FIELD um|Maximum action ±||1.5|0.000001|1G
+FIELD du|Maximum change per period||0.5|0.000001|1G
+H Test
+FIELD r|Setpoint||2|-1M|1M
+FIELD p|Disturbance halfway||-0.5|-1M|1M
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK abs(K)>0|The gain cannot be zero
+LET a|exp(-Ts/ta)
+LET Km|K*(1+er/100)
+LET S1|a*(1-a^N)/(1-a)
+LET S2|a^2*(1-a^(2*N))/(1-a^2)
+LET A1|Km*(N-S1)
+LET A2|Km^2*(N-2*S1+S2)
+LET A3|Km*(S1-S2)
+LET G|A2+la
+H Control law
+FORMULA Δu = [(r-d)·A1 - ym·A3 - u·A2]/(A2+λ)
+OUT Discrete pole a|a||5
+OUT Sum A1|A1|
+OUT Sum A2|A2|
+OUT Sum A3|A3|
+OUT Setpoint gain|A1/G||5
+TEXT The term d (measurement minus model) removes the steady-state error even if the model is wrong.
+LET M|ceil(max(10*ta/Ts,4*N))
+CHECK M<=2000|Period too short for the plant
+LET y|0
+LET ym|0
+LET c|0
+LET ie|0
+STEP d|y-ym
+STEP dc|((r-d)*A1-ym*A3-c*A2)/G
+STEP dc|max(-du,min(du,dc))
+STEP c|max(-um,min(um,c+dc))
+STEP ym|a*ym+Km*(1-a)*c
+STEP y|a*y+(1-a)*(K*c+p*u(x-M*Ts/2))
+STEP ie|ie+abs(r-y)*Ts
+SIM Output y|y;r|Ts|M|t (s)|output;setpoint
+OUT Final error|r-y|
+OUT Accumulated absolute error|ie|
+OUT Final action|c|
+WARN ?abs(abs(c)-um)<0.000001|The action ends saturated: it cannot cancel the error.
+LET y|0
+LET ym|0
+LET c|0
+STEP d|y-ym
+STEP dc|((r-d)*A1-ym*A3-c*A2)/G
+STEP dc|max(-du,min(du,dc))
+STEP c|max(-um,min(um,c+dc))
+STEP ym|a*ym+Km*(1-a)*c
+STEP y|a*y+(1-a)*(K*c+p*u(x-M*Ts/2))
+SIM Control action u|c;um;-um|Ts|M|t (s)|u;limits
+#END-MODULE

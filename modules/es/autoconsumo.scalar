@@ -1,0 +1,53 @@
+#SCALAR-MODULE: 2
+#MODULE: Autoconsumo solar con batería
+#CATEGORY: Medio ambiente
+IMAGE img/autoconsumo.bmp
+TEXT Balance horario de un día con placas, consumo doméstico y batería, y amortización de la instalación.
+H Instalación
+FIELD P|Potencia pico|kWp|4|0|10000
+FIELD hs|Horas de sol pico|h|5|0.1|12
+FIELD PR|Rendimiento global|%|80|10|100
+FIELD B|Batería útil|kWh|5|0|100000
+FIELD Pm|Potencia de la batería|kW|3|0|10000
+FIELD rb|Rendimiento de batería|%|92|10|100
+H Consumo
+FIELD cd|Consumo diario|kWh|12|0.001|100000
+FIELD no|Parte nocturna|%|60|0|100
+H Economía
+FIELD pc|Precio de compra|€/kWh|0.18|0|10
+FIELD pv|Precio de venta|€/kWh|0.06|0|10
+FIELD co|Coste de la instalación|€|7500|0|1G
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET Ed|P*hs*PR/100
+LET c1|cd*(1-no/100)/10
+LET c2|cd*no/1400
+LET k|Ed*pi/24
+LET so|B/2
+LET im|0
+LET xp|0
+LET dt|0.1
+STEP h|x-24*floor(x/24)
+STEP g|u(h-6)*u(18-h)*k*sin(pi*(h-6)/12)
+STEP c|u(h-8)*u(17.999-h)*(c1-c2)+c2
+STEP n|g-c
+STEP ch|min(min(max(n,0),Pm),(B-so)/dt/(rb/100))
+STEP ds|min(min(max(-n,0),Pm),so/dt)
+STEP so|so+dt*(ch*rb/100-ds)
+STEP im|im+dt*u(x-24)*max(-n-ds,0)
+STEP xp|xp+dt*u(x-24)*max(n-ch,0)
+SIM Dos días: placas, consumo y batería|g;c;so|dt|480|h|kW sol;kW uso;kWh bat.
+LET ah|365*(cd*pc-im*pc+xp*pv)
+H Balance del segundo día
+OUT Producción|Ed|kWh
+OUT Compra a la red|im|kWh
+OUT Vertido a la red|xp|kWh
+OUT Autosuficiencia|100*(1-im/cd)|%|4
+OUT Autoconsumo|100*(1-xp/max(Ed,0.000001))|%|4
+H Economía
+OUT Ahorro anual|ah|€|5
+OUT Amortización simple|co/max(ah,0.01)|años|4
+OUT CO2 evitado (0.15 kg/kWh)|365*(Ed)*0.15|kg/año|5
+OK ?co/max(ah,0.01)<10|Se amortiza en menos de 10 años.
+#END-MODULE

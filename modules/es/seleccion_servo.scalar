@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Selección de motor y reductor
+#CATEGORY: Robótica
+IMAGE img/servo.bmp
+TEXT Par y velocidad del motor para mover una carga con perfil trapezoidal (1/3 acelera, 1/3 constante, 1/3 frena).
+H Datos
+FIELD an|Giro de la carga|°|90|0.01|100000
+FIELD t|Tiempo del movimiento|s|0.6|0.001|10000
+FIELD JL|Inercia de la carga|kg·m²|0.05|1n|1M
+FIELD TL|Par resistente|N·m|2|0|1M
+FIELD i|Reducción||50|0.01|10000
+FIELD et|Rendimiento del reductor|%|80|10|100
+FIELD Jm|Inercia del motor|g·cm²|60|0|1M
+BUTTON CALC|CALCULAR
+RESULTS
+LET gr|an*pi/180
+LET wm|1.5*gr/t
+LET al|4.5*gr/t^2
+LET Tc|JL*al+TL
+LET Jr|Jm*0.0000001
+LET Tp|Tc*100/(i*et)+Jr*al*i
+LET T2|TL*100/(i*et)
+LET T3|(JL*al-TL)*et/(100*i)+Jr*al*i
+LET Tr|sqrt((Tp^2+T2^2+T3^2)/3)
+H En la carga
+OUT Velocidad máxima|wm*30/pi|rpm
+OUT Aceleración|al|rad/s²
+OUT Par de pico|Tc|N·m
+H En el motor
+OUT Velocidad|wm*i*30/pi|rpm
+OUT Par de pico|Tp*1000|mN·m
+OUT Par eficaz (rms)|Tr*1000|mN·m
+OUT Potencia de pico|Tp*wm*i|W
+OUT Relación de inercias|JL/(i^2*max(Jr,0.000000000001))||4
+OK ?JL/i^2<10*Jr|Relación de inercias menor que 10: buena dinámica.
+WARN ?JL/i^2>=10*Jr|Relación de inercias alta: aumenta la reducción.
+FN tk|min(x,t/3)
+FN tf|max(x-2*t/3,0)
+PLOT Velocidad de la carga (rad/s)|al*tk-al*tf|0|t|t (s)
+#END-MODULE

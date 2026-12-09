@@ -1,0 +1,47 @@
+#SCALAR-MODULE: 2
+#MODULE: Microstrip line
+#CATEGORY: Antennas and RF
+IMAGE img/microtira.bmp
+TEXT Impedance of a trace over a ground plane (Hammerstad) and width for a given impedance.
+H Data
+FIELD er|Dielectric constant||4.4|1|20
+FIELD h|Substrate height|mm|1.6|0.01|50
+FIELD W|Trace width|mm|3|0.01|500
+FIELD Zd|Target impedance|Ω|50|10|200
+FIELD f|Frequency|MHz|2450|0.01|1M
+FIELD td|Loss tangent||0.02|0|1
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET r|W/h
+LET nw|u(1-r)
+LET F|1/sqrt(1+12/r)
+LET ee|(er+1)/2+(er-1)/2*(F+nw*0.04*(max(1-r,0))^2)
+LET z1|60/sqrt(ee)*ln(8/r+r/4)
+LET z2|120*pi/sqrt(ee)/(r+1.393+0.667*ln(r+1.444))
+LET Z|nw*z1+(1-nw)*z2
+LET A|Zd/60*sqrt((er+1)/2)+(er-1)/(er+1)*(0.23+0.11/er)
+LET wa|8*exp(A)/(exp(2*A)-2)
+LET B|377*pi/(2*Zd*sqrt(er))
+LET wb|2/pi*(B-1-ln(2*B-1)+(er-1)/(2*er)*(ln(B-1)+0.39-0.61/er))
+LET wd|u(2-wa)*wa+(1-u(2-wa))*wb
+LET la|299792.458/f/sqrt(ee)
+H Trace
+OUT Ratio W/h|r||4
+OUT Effective constant|ee||5
+OUT Impedance Z0|Z|Ω
+OUT Guided wavelength|la|mm
+OUT Quarter wave|la/4|mm
+OUT Delay|sqrt(ee)/0.299792458|ps/mm
+LET k|er/sqrt(ee)*(ee-1)/(er-1+0.000001)
+OUT Dielectric loss|2730*k*td*f/299792.458|dB/10cm|4
+H Design
+OUT Width for {Zd} Ω|wd*h|mm
+OK ?abs(Z-Zd)<0.05*Zd|The trace is within 5 % of the target.
+FN rr|x/h
+FN ex|(er+1)/2+(er-1)/2/sqrt(1+12/rr)
+FN za|60/sqrt(ex)*ln(8/rr+rr/4)
+FN zb|120*pi/sqrt(ex)/(rr+1.393+0.667*ln(rr+1.444))
+PLOT Impedance (Ω)|u(1-rr)*za+(1-u(1-rr))*zb;Zd|0.2*h|5*h|W (mm)|Z0;target
+MARK W|Z|
+#END-MODULE

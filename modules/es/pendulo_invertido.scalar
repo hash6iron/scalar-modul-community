@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Péndulo invertido
+#CATEGORY: Automática
+IMAGE img/invertido.bmp
+TEXT Estabilización de un péndulo invertido con par en el eje y control PD. Simulación no lineal con saturación del par.
+H Datos
+FIELD m|Masa|kg|1|0.001|1000
+FIELD l|Longitud|m|0.5|0.01|100
+FIELD c|Rozamiento|N·m·s|0.05|0|1000
+FIELD wn|Pulsación deseada|rad/s|8|0.1|1000
+FIELD ze|Amortiguamiento||0.8|0.1|3
+FIELD tm|Par máximo|N·m|4|0.0001|100000
+FIELD t0|Ángulo inicial|°|20|-179|179
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET g|9.80665
+LET J|m*l^2
+LET Kp|J*wn^2+m*g*l
+LET Kd|2*ze*wn*J-c
+LET tx|tm/(m*g*l)
+H Ganancias
+FORMULA τ = -Kp·θ - Kd·dθ/dt
+OUT Momento de inercia|J|kg·m²
+OUT Polo inestable|sqrt(g/l)|rad/s
+OUT Kp|Kp|N·m/rad
+OUT Kd|Kd|N·m·s/rad
+OUT Par para sostener {t0}°|m*g*l*sin(abs(t0)*pi/180)|N·m
+OUT Ángulo máximo sostenible|asin(min(tx,1))*180/pi|°
+LET dt|0.02/wn
+LET q|t0*pi/180
+LET w|0
+LET pp|0
+STEP ta|max(-tm,min(tm,-Kp*q-Kd*w))
+STEP w|w+dt*(m*g*l*sin(q)+ta-c*w)/J
+STEP q|max(-pi,min(pi,q+dt*w))
+STEP pp|max(pp,abs(ta))
+SIM Ángulo (°)|q*180/pi;0|dt|600|t (s)
+OUT Par de pico usado|pp|N·m
+OK ?abs(q)<0.05|Se estabiliza en vertical.
+WARN ?abs(q)>=0.05|No se estabiliza: aumenta el par o empieza más cerca de la vertical.
+#END-MODULE

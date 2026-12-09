@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Capacidad de Shannon
+#CATEGORY: Comunicaciones
+IMAGE img/canalsh.bmp
+TEXT Capacidad máxima de un canal con ruido, ruido térmico, temperatura de sistema y límite de Nyquist.
+H Datos
+FIELD B|Ancho de banda|MHz|20|0.000001|1M
+FIELD S|Potencia recibida|dBm|-80|-200|60
+FIELD F|Figura de ruido|dB|6|0|60
+FIELD Ta|Temperatura de antena|K|290|1|100000
+FIELD M|Niveles por símbolo||16|2|65536
+FIELD R|Velocidad deseada|Mbit/s|100|0.000001|1T
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET Ts|Ta+290*(10^(F/10)-1)
+LET N|10*log(1.380649*Ts*B)-140
+LET sn|S-N
+LET C|B*log(1+10^(sn/10))/log(2)
+LET se|R/B
+LET sr|10*log(2^se-1)
+H Ruido
+OUT Temperatura de sistema|Ts|K
+OUT Potencia de ruido|N|dBm
+OUT Relación señal/ruido|sn|dB
+H Capacidad
+FORMULA C = B·log2(1 + S/N)
+OUT Capacidad|C|Mbit/s
+OUT Eficiencia máxima|C/B|bit/s/Hz|4
+OUT Nyquist con {M} niveles|2*B*log(M)/log(2)|Mbit/s
+OUT S/N mínima para {R} Mbit/s|sr|dB|4
+OUT Eb/N0 mínima|sr-10*log(se)|dB|4
+OK ?C>=R|El canal admite la velocidad deseada.
+WARN ?C<R|Imposible: aumenta la señal o el ancho de banda.
+PLOT Capacidad (Mbit/s) según S/N|B*log(1+10^(x/10))/log(2);R|-10|40|S/N (dB)|C;deseada
+MARK sn|C|
+#END-MODULE

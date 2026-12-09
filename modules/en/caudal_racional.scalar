@@ -1,0 +1,39 @@
+#SCALAR-MODULE: 2
+#MODULE: Flood peak flow (rational)
+#CATEGORY: Infrastructure
+IMAGE img/cuenca.bmp
+TEXT Rational method with Kirpich time of concentration and full-bore sewer diameter.
+H Data
+FIELD A|Catchment area|ha|12|0.001|100000
+FIELD C|Runoff coefficient||0.6|0.01|1
+FIELD L|Channel length|m|600|1|100000
+FIELD S|Channel slope|m/m|0.02|0.0001|1
+FIELD I1|Hourly intensity I1|mm/h|30|0.1|500
+FIELD k|Torrentiality I1/Id||10|2|15
+FIELD i|Sewer slope|m/m|0.01|0.0001|1
+CHOICE n|Material|1|Concrete=0.014|PVC=0.01|Corrugated=0.022
+BUTTON CALC|CALCULATE
+RESULTS
+LET tc|0.0195*L^0.77*S^(-0.385)
+LET th|max(tc,5)/60
+LET ee|(28^0.1-th^0.1)/(28^0.1-1)
+LET It|I1/k*k^ee
+LET Q|C*It*A/360
+LET D|(Q*n*4^(5/3)/(pi*sqrt(i)))^0.375
+LET v|Q/(pi*D^2/4)
+H Results
+FORMULA Q = C·I·A / 360
+OUT Time of concentration|tc|min
+OUT Design intensity|It|mm/h
+OUT Peak flow|Q|m³/s
+OUT Specific flow|Q*1000/A|l/s·ha
+H Sewer
+OUT Full-bore diameter|D*1000|mm
+OUT Velocity|v|m/s
+WARN ?v>5|High velocity (over 5 m/s): erosion risk.
+WARN ?v<0.6|Low velocity (under 0.6 m/s): sedimentation risk.
+FN hx|x/60
+FN eh|(28^0.1-hx^0.1)/(28^0.1-1)
+PLOT Intensity (mm/h) vs duration|I1/k*k^eh|5|120|t (min)
+MARK max(tc,5)|It|tc
+#END-MODULE

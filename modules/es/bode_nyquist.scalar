@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Bode, Nyquist y márgenes
+#CATEGORY: Automática
+IMAGE img/bode.bmp
+TEXT Márgenes de estabilidad del lazo abierto L(s) = K·e^(-Ls)/(s^n·(T1·s + 1)(T2·s + 1)).
+H Datos
+FIELD K|Ganancia K||2|0.0001|1M
+CHOICE n|Integradores|2|Ninguno=0|Uno=1
+FIELD Ta|Constante T1|s|1|0|10000
+FIELD Tb|Constante T2|s|0.2|0|10000
+FIELD L|Retardo L|s|0.1|0.0001|1000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK K+2*n>1|Sin integrador, la ganancia debe ser mayor que 1
+LET lc|BISECT(K^2-10^(2*n*x)*(1+(Ta*10^x)^2)*(1+(Tb*10^x)^2),-7,9)
+LET lp|BISECT(pi-n*pi/2-atan(Ta*10^x)-atan(Tb*10^x)-L*10^x,-7,9)
+LET wc|10^lc
+LET wp|10^lp
+LET MF|180-n*90-(atan(Ta*wc)+atan(Tb*wc)+L*wc)*180/pi
+LET mp|K/(wp^n*sqrt(1+(Ta*wp)^2)*sqrt(1+(Tb*wp)^2))
+LET MG|-20*log(mp)
+H Márgenes
+OUT Frecuencia de cruce de ganancia|wc|rad/s
+OUT Margen de fase|MF|°
+OUT Frecuencia de cruce de fase|wp|rad/s
+OUT Margen de ganancia|MG|dB
+OUT Ganancia crítica|K/mp|
+OUT Retardo adicional tolerable|MF*pi/180/wc|s
+OK ?min(MF/45,MG/6)>=1|Robusto: MF de al menos 45° y MG de al menos 6 dB.
+WARN ?min(MF/45,MG/6)<1|Márgenes escasos o lazo inestable (si alguno es negativo).
+FN w|10^x
+FN ma|20*log(K/(w^n*sqrt(1+(Ta*w)^2)*sqrt(1+(Tb*w)^2)))
+FN fa|-n*pi/2-atan(Ta*w)-atan(Tb*w)-L*w
+PLOT Módulo (dB)|ma;0|lc-1.5|lp+0.7|log ω
+MARK lc|0|cruce
+PLOT Fase (°)|fa*180/pi;-180|lc-1.5|lp+0.7|log ω
+MARK lc|MF-180|MF
+FN am|10^(ma/20)
+PLOTXY Nyquist: Im L(jω)|am*cos(fa)|am*sin(fa)|lc-0.4|lp+1.2|Re L(jω)
+MARK -1|0|-1
+#END-MODULE

@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Haz láser gaussiano
+#CATEGORY: Óptica y acústica
+IMAGE img/haz.bmp
+TEXT Propagación de un haz gaussiano, intensidad, enfoque con lente y distancia ocular segura aproximada.
+H Datos
+FIELD la|Longitud de onda|nm|532|1|1M
+FIELD w0|Radio de cintura w0|mm|0.5|0.0001|10000
+FIELD M2|Calidad M²||1.1|1|1000
+FIELD P|Potencia|mW|5|0.000001|1G
+FIELD z|Distancia|m|20|0|1G
+FIELD f|Focal de la lente|mm|100|0.1|100000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET l|la*0.000001
+LET zr|pi*w0^2/(M2*l)/1000
+LET w|w0*sqrt(1+(z/zr)^2)
+LET th|M2*l/(pi*w0)
+LET wf|M2*l*f/(pi*w0)
+LET I0|2*P/(pi*w0^2)
+H Propagación
+FORMULA w(z) = w0·√(1 + (z/zR)²)
+OUT Distancia de Rayleigh|zr|m
+OUT Divergencia (semiángulo)|th*1000|mrad
+OUT Radio a {z} m|w|mm
+OUT Diámetro a {z} m|2*w|mm
+OUT Radio de curvatura|z+zr^2/max(z,0.000001)|m
+H Intensidad
+OUT En la cintura|I0*0.1|W/cm²
+OUT A {z} m|2*P/(pi*w^2)*0.1|W/cm²
+H Con la lente
+OUT Radio del foco|wf*1000|µm
+OUT Profundidad de foco|2*pi*wf^2/(M2*l)|mm
+OUT Intensidad en el foco|2*P/(pi*wf^2)*0.1|W/cm²
+BOX ?P<=1|Potencia de clase 2 o inferior (si es visible).
+WARN ?P>5|Más de 5 mW: peligro ocular, usa protección.
+PLOT Radio del haz (mm)|w0*sqrt(1+(x/zr)^2)|0|max(2*z,3*zr)|z (m)
+MARK z|w|
+#END-MODULE

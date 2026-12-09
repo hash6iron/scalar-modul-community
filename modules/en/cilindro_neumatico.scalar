@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Pneumatic cylinder
+#CATEGORY: Pneumatics
+IMAGE img/cilindro.bmp
+TEXT Extend and retract forces, air consumption and rod buckling of a double-acting cylinder.
+H Data
+FIELD D|Piston diameter D|mm|50|4|500
+FIELD d|Rod diameter d|mm|20|1|400
+FIELD L|Stroke L|mm|200|1|3000
+FIELD p|Gauge pressure p|bar|6|0.1|20
+FIELD re|Efficiency|%|90|10|100
+FIELD n|Cycles per minute|1/min|20|0.01|2000
+FIELD F|Required load|N|800|0|1M
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK d<D|The rod must be smaller than the piston
+LET A1|pi*D^2/4
+LET A2|pi*(D^2-d^2)/4
+LET F1|p*0.1*A1*re/100
+LET F2|p*0.1*A2*re/100
+H Forces
+FORMULA F = p·A·η
+OUT Extend area|A1/100|cm²
+OUT Retract area|A2/100|cm²
+BARS Force (N)|Extend=F1;Retract=F2;Load=F
+OK ?F<=F1*0.7|The load uses {F/F1*100:3} % of the extend force: adequate margin.
+WARN ?F>F1*0.7|The load uses {F/F1*100:3} % of the extend force: do not exceed 70 %.
+OUT Minimum diameter (70 %)|sqrt(4*F/(0.7*p*0.1*re/100*pi))|mm|4
+H Free air consumption
+LET rc|(1.01325+p)/1.01325
+LET q|(A1+A2)*L*n*rc/1000000
+OUT Compression ratio|rc||4
+OUT Consumption|q|Nl/min
+H Rod buckling (Euler)
+TEXT Steel, E = 210 GPa; free length equal to twice the stroke; safety factor 5.
+LET Fp|pi^2*210000*pi*d^4/64/((2*L)^2*5)
+OUT Allowable load|Fp|N
+PLOT Extend force vs pressure|x*0.1*A1*re/100;x*0.1*A2*re/100|0|10|p (bar)|extend;retract
+MARK p|F1|F
+TABLE Force vs pressure|p (bar)|2|10|5|Extend (N)=x*0.1*A1*re/100;Retract=x*0.1*A2*re/100
+#END-MODULE

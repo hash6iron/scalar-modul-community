@@ -1,0 +1,61 @@
+#SCALAR-MODULE: 2
+#MODULE: Ortodrómica y loxodrómica
+#CATEGORY: Navegación y aviación
+IMAGE img/globo.bmp
+TEXT Distancia y rumbos entre dos puntos por círculo máximo y por rumbo constante (Tierra esférica).
+H Salida
+FIELD fa|Latitud|°|40.42|-89.9|89.9
+FIELD la|Longitud|°|-3.7|-180|180
+H Llegada
+FIELD fb|Latitud|°|40.64|-89.9|89.9
+FIELD lb|Longitud|°|-73.78|-180|180
+H Viaje
+FIELD v|Velocidad|km/h|850|0.1|30000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET k|pi/180
+LET a|fa*k
+LET b|fb*k
+LET d0|lb-la
+LET dl|(d0-360*round(d0/360))*k
+LET hv|sin((b-a)/2)^2+cos(a)*cos(b)*sin(dl/2)^2
+CHECK hv>0.000000000001|Los puntos coinciden
+LET c|2*asin(sqrt(min(hv,1)))
+LET D|6371.0088*c
+LET y|sin(dl)*cos(b)
+LET x1|cos(a)*sin(b)-sin(a)*cos(b)*cos(dl)
+LET ri|2*atan(y/(sqrt(x1^2+y^2)+x1+0.0000000000001))/k
+LET r0|ri+360*u(-ri-0.000001)
+LET y2|-sin(dl)*cos(a)
+LET x2|cos(b)*sin(a)-sin(b)*cos(a)*cos(dl)
+LET rf|2*atan(y2/(sqrt(x2^2+y2^2)+x2+0.0000000000001))/k+180
+LET r1|rf-360*floor(rf/360)
+LET ps|ln(tan(pi/4+b/2)/tan(pi/4+a/2))
+LET ig|u(0.0000001-abs(ps))
+LET q|ig*cos(a)+(1-ig)*(b-a)/(ps+ig)
+LET L|6371.0088*sqrt((b-a)^2+(q*dl)^2)
+LET rl|2*atan(dl/(sqrt(dl^2+ps^2)+ps+0.0000000000001))/k
+H Ortodrómica (la más corta)
+FORMULA hav c = hav Δφ + cos φ1·cos φ2·hav Δλ
+OUT Distancia|D|km|6
+OUT Distancia|D/1.852|NM|6
+OUT Rumbo inicial|r0|°
+OUT Rumbo de llegada|r1|°
+OUT Latitud máxima|acos(abs(sin(r0*k))*cos(a))/k|°
+OUT Tiempo|D/v|h|4
+H Loxodrómica (rumbo constante)
+OUT Distancia|L|km|6
+OUT Rumbo|rl+360*u(-rl-0.000001)|°
+OUT Diferencia|L-D|km|5
+H Punto medio
+LET bx|cos(b)*cos(dl)
+LET by|cos(b)*sin(dl)
+LET sz|sin(a)+sin(b)
+OUT Latitud|atan(sz/sqrt((cos(a)+bx)^2+by^2))/k|°
+OUT Longitud|la+atan(by/(cos(a)+bx))/k|°
+FN s|sin((1-x)*c)/sin(c)
+FN w|sin(x*c)/sin(c)
+FN zz|s*sin(a)+w*sin(b)
+PLOT Latitud de la ortodrómica (°)|asin(max(-1,min(1,zz)))/k;fa+(fb-fa)*x|0|1|fracción del viaje|orto.;loxo.
+#END-MODULE

@@ -1,0 +1,38 @@
+#SCALAR-MODULE: 2
+#MODULE: Vaciado de un depósito
+#CATEGORY: Hidráulica
+IMAGE img/orificio.bmp
+TEXT Velocidad de salida (Torricelli), caudal, alcance del chorro y tiempo de vaciado por un orificio lateral.
+H Datos
+FIELD h|Altura sobre el orificio|m|2|0.001|1000
+FIELD Dt|Diámetro del depósito|m|1.2|0.001|1000
+FIELD d|Diámetro del orificio|mm|25|0.1|5000
+CHOICE Cd|Tipo de orificio|1|Arista viva=0.61|Redondeado=0.97|Tubo corto=0.82
+FIELD hs|Altura orificio a suelo|m|0.5|0|1000
+FIELD hf|Nivel final|m|0.5|0|1000
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK hf<=h|El nivel final debe ser menor
+CHECK d/1000<Dt|El orificio es mayor que el depósito
+LET g|9.80665
+LET v|sqrt(2*g*h)
+LET Ao|pi*(d/1000)^2/4
+LET At|pi*Dt^2/4
+LET Q|Cd*Ao*v
+LET kk|Cd*Ao*sqrt(g/2)/At
+LET tf|(sqrt(h)-sqrt(hf))/kk
+LET tv|sqrt(h)/kk
+H Instante inicial
+FORMULA v = √(2·g·h)
+OUT Velocidad teórica|v|m/s
+OUT Caudal|Q*1000|l/s
+OUT Alcance del chorro|0.98*v*sqrt(2*hs/g)|m
+H Vaciado
+OUT Tiempo hasta {hf} m|tf/60|min
+OUT Tiempo total|tv/60|min
+OUT Volumen hasta el orificio|At*h*1000|l
+FN r|max(sqrt(h)-kk*x*60,0)
+PLOT Nivel (m)|r^2|0|tv/60*1.1|t (min)
+MARK tf/60|hf|final
+TABLE Evolución|t (min)|0|tv/60|7|nivel (m)=r^2;caudal (l/s)=1000*Cd*Ao*sqrt(2*g)*r
+#END-MODULE

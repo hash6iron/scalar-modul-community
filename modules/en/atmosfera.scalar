@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Standard atmosphere (ISA)
+#CATEGORY: Navigation and aviation
+IMAGE img/atmos.bmp
+TEXT Temperature, pressure, density and speeds up to 20 km, with temperature deviation.
+H Data
+FIELD h|Altitude|m|10000|-500|20000
+FIELD dT|ISA deviation|°C|0|-60|60
+FIELD V|True airspeed|km/h|850|0|10000
+FIELD qn|QNH|hPa|1013.25|900|1080
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET ha|min(h,11000)
+LET Ti|288.15-0.0065*ha
+LET pa|101325*(Ti/288.15)^5.25588
+LET p|pa*exp(-max(h-11000,0)/6341.62)
+LET T|Ti+dT
+LET r|p/(287.053*T)
+LET a|sqrt(1.4*287.053*T)
+LET mu|0.000001458*T^1.5/(T+110.4)
+LET M|V/3.6/a
+LET qc|p*((1+0.2*M^2)^3.5-1)
+LET ci|sqrt(5*((qc/101325+1)^(2/7)-1))*340.294
+H Air
+OUT Temperature|T-273.15|°C
+OUT Pressure|p/100|hPa
+OUT Density|r|kg/m³
+OUT Relative density|r/1.225||4
+OUT Speed of sound|a*3.6|km/h
+OUT Dynamic viscosity|mu*1000000|µPa·s
+OUT Density altitude|44330.8*(1-(r/1.225)^0.234969)|m
+H Flight
+OUT Mach number|M||4
+OUT Equivalent airspeed (EAS)|V*sqrt(r/1.225)|km/h
+OUT Calibrated airspeed (CAS)|ci*3.6|km/h
+OUT Dynamic pressure|r*(V/3.6)^2/2|Pa
+OUT Total air temperature|T*(1+0.2*M^2)-273.15|°C
+OUT QNH correction|(qn-1013.25)*8.23|m
+WARN ?M>1|Supersonic flight: CAS not valid.
+FN hx|min(x,11)
+FN tx|288.15-6.5*hx
+FN px|1013.25*(tx/288.15)^5.25588*exp(-max(x-11,0)/6.34162)
+PLOT Pressure (hPa)|px|0|20|h (km)
+MARK h/1000|p/100|
+PLOT ISA temperature (°C)|tx-273.15|0|20|h (km)
+MARK h/1000|Ti-273.15|
+#END-MODULE

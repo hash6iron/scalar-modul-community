@@ -1,0 +1,54 @@
+#SCALAR-MODULE: 2
+#MODULE: Biquad IIR filter
+#CATEGORY: Signals
+IMAGE img/biquad.bmp
+TEXT Coefficients of a second-order digital filter, frequency response and step response.
+H Data
+FIELD fs|Sampling frequency|Hz|8000|0.001|1G
+FIELD f0|Centre/cut-off frequency|Hz|500|0.0001|1G
+FIELD Q|Q factor||0.7071|0.05|1000
+CHOICE ti|Type|1|Low-pass=1|High-pass=2|Band-pass=3|Band-stop=4
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK f0<fs/2|The frequency must be below fs/2
+LET w|2*pi*f0/fs
+LET c|cos(w)
+LET al|sin(w)/(2*Q)
+LET m1|u(1.5-ti)
+LET m2|u(ti-1.5)*u(2.5-ti)
+LET m3|u(ti-2.5)*u(3.5-ti)
+LET m4|u(ti-3.5)
+LET a0|1+al
+LET b0|(m1*(1-c)/2+m2*(1+c)/2+m3*al+m4)/a0
+LET b1|(m1*(1-c)-m2*(1+c)-m4*2*c)/a0
+LET b2|(m1*(1-c)/2+m2*(1+c)/2-m3*al+m4)/a0
+LET a1|-2*c/a0
+LET a2|(1-al)/a0
+H Coefficients (a0 = 1)
+OUT b0|b0||7
+OUT b1|b1||7
+OUT b2|b2||7
+OUT a1|a1||7
+OUT a2|a2||7
+FORMULA y = b0·x + b1·x1 + b2·x2 - a1·y1 - a2·y2
+H Poles
+OUT Pole magnitude|sqrt(abs(a2))||5
+OK ?abs(a2)<1|Stable.
+OUT Decay time constant|-1000/(fs*ln(sqrt(abs(a2))+0.0000001))|ms
+FN p|sin(pi*x/fs)^2
+FN nu|(b0+b1+b2)^2-4*(b0*b1+4*b0*b2+b1*b2)*p+16*b0*b2*p^2
+FN de|(1+a1+a2)^2-4*(a1+4*a2+a1*a2)*p+16*a2*p^2
+PLOT Response (dB)|max(10*log(max(nu,0.00000001)/de),-80)|fs/2000|fs/2*0.99|f (Hz)
+LET y|0
+LET ya|0
+LET yb|0
+LET xa|0
+LET xb|0
+STEP y|b0+b1*xa+b2*xb-a1*ya-a2*yb
+STEP yb|ya
+STEP ya|y
+STEP xb|xa
+STEP xa|1
+SIM Step response|y|1000/fs|max(20,ceil(3*Q*fs/f0))|t (ms)
+#END-MODULE

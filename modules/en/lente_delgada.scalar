@@ -1,0 +1,27 @@
+#SCALAR-MODULE: 2
+#MODULE: Thin lens
+#CATEGORY: Physics
+IMAGE img/lente.bmp
+TEXT Image formation with a thin lens. Positive distances: object on the left, real image on the right.
+H Data
+CHOICE ti|Lens type|1|Converging=1|Diverging=-1
+FIELD fa|Focal length|cm|10|0.01|10000
+FIELD s|Object distance s|cm|25|0.01|100000
+FIELD y0|Object height|cm|3|0.001|10000
+BUTTON CALC|CALCULATE
+RESULTS
+LET f|ti*fa
+CHECK abs(s-f)>0.000001|Object at the focus: image at infinity
+LET si|f*s/(s-f)
+LET M|-si/s
+H Image
+FORMULA 1/s + 1/s' = 1/f
+OUT Image distance s'|si|cm
+OUT Lateral magnification|M||4
+OUT Lens power|100/f|D
+BOX ?si>0|Real, inverted image.
+BOX ?si<0|Virtual, upright image.
+OUT Image height|M*y0|cm
+PLOTXY Image vs object distance (cm)|x|abs(f*x/(x-f))|fa*1.15|fa*5|s (cm)
+TABLE Moving the object|s (cm)|fa*1.5|fa*4|6|s' (cm)=f*x/(x-f);magnification=-f/(x-f)
+#END-MODULE

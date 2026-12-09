@@ -1,0 +1,55 @@
+#SCALAR-MODULE: 2
+#MODULE: Línea de transmisión y ROE
+#CATEGORY: Antenas y RF
+IMAGE img/lineatx.bmp
+TEXT Coeficiente de reflexión, ROE, impedancia de entrada y pérdidas de una línea cargada.
+H Datos
+FIELD Z0|Impedancia Z0|Ω|50|0.1|10000
+FIELD R|Carga: resistencia|Ω|75|0|1M
+FIELD X|Carga: reactancia|Ω|25|-1M|1M
+FIELD f|Frecuencia|MHz|145|0.001|1M
+FIELD L|Longitud|m|3|0|100000
+FIELD vf|Factor de velocidad||0.66|0.1|1
+FIELD at|Atenuación|dB/100m|8|0|10000
+FIELD P|Potencia incidente|W|25|0.000001|1M
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET la|299.792458*vf/f
+LET be|2*pi/la
+LET de|(R+Z0)^2+X^2
+LET gr|(R^2+X^2-Z0^2)/de
+LET gi|2*X*Z0/de
+LET g|sqrt(gr^2+gi^2)
+LET g1|min(g,0.999999)
+LET ro|(1+g1)/(1-g1)
+LET a1|at*L/100
+LET gk|10^(-a1/10)
+LET c|cos(2*be*L)
+LET s|sin(2*be*L)
+LET ur|gk*(gr*c+gi*s)
+LET ui|gk*(gi*c-gr*s)
+LET dz|max((1-ur)^2+ui^2,0.000000001)
+LET Ri|Z0*(1-ur^2-ui^2)/dz
+LET Xi|2*Z0*ui/dz
+LET Pe|P*(1-g^2)*10^(-a1/10)
+H En la carga
+FORMULA Γ = (ZL - Z0)/(ZL + Z0)
+OUT Módulo de Γ|g||4
+OUT Fase de Γ|2*atan(gi/(g+gr+0.000000001))*180/pi|°
+OUT ROE|ro||4
+OUT Pérdida de retorno|-20*log(max(g,0.000001))|dB
+OUT Pérdida por desadaptación|-10*log(max(1-g^2,0.000001))|dB|4
+H En la entrada
+OUT Longitud de onda en la línea|la|m
+OUT Longitud eléctrica|L/la|λ|4
+OUT Resistencia de entrada|Ri|Ω
+OUT Reactancia de entrada|Xi|Ω
+OUT Potencia entregada a la carga|Pe|W
+OK ?ro<1.5|Buena adaptación.
+WARN ?ro>=3|ROE alta: riesgo para el transmisor.
+OUT Transformador de λ/4 (R pura)|sqrt(Z0*max(R,0.000001))|Ω
+FN vr|1+gr*cos(2*be*x)+gi*sin(2*be*x)
+FN vi|gi*cos(2*be*x)-gr*sin(2*be*x)
+PLOT Tensión relativa según distancia a la carga|sqrt(vr^2+vi^2)|0|1.5*la|m
+#END-MODULE

@@ -1,0 +1,32 @@
+#SCALAR-MODULE: 2
+#MODULE: LED with resistor
+#CATEGORY: Electronics
+IMAGE img/led.bmp
+TEXT Current-limiting resistor for one or more LEDs in series.
+H Data
+FIELD Vc|Supply|V|12|0.1|1000
+CHOICE Vf|LED colour|1|Red=1.9|Amber=2|Green=2.1|Blue=3.1|White=3.1|IR=1.3
+FIELD mA|Current|mA|15|0.01|5000
+FIELD n|LEDs in series||1|1|300
+FIELD R0|Resistor I have|Ω|680|0.01|1G
+BUTTON CALC|CALCULATE
+RESULTS
+LET Vt|n*Vf
+CHECK Vt<Vc|The supply is too low for those LEDs
+LET If|mA/1000
+LET R|(Vc-Vt)/If
+LET Ir|(Vc-Vt)/R0
+H Results
+FORMULA R = (Vcc - n·VF)/IF
+OUT Exact resistance|R|Ω
+OUT Power dissipated|(Vc-Vt)*If*1000|mW
+OUT Recommended rating (x2)|2*(Vc-Vt)*If|W|3
+OUT Efficiency|100*Vt/Vc|%|4
+H With the resistor I have
+OUT Actual current|Ir*1000|mA
+OK ?Ir<=If*1.05|Suitable: does not exceed the desired current.
+WARN ?Ir>If*1.05|Too small: the current exceeds the desired value.
+OUT Power dissipated|Ir^2*R0*1000|mW
+PLOT Current (mA) vs supply|1000*u(x-Vt)*(x-Vt)/R0|0|1.5*Vc|Vcc (V)
+MARK Vc|1000*Ir|
+#END-MODULE

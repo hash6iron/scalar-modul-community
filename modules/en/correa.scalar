@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Belt drive
+#CATEGORY: Mechanics
+IMAGE img/correa.bmp
+TEXT Length, wrap angle and tensions of an open belt (flat or V-belt).
+H Data
+FIELD da|Driving pulley d1|mm|100|1|10000
+FIELD db|Driven pulley d2|mm|200|1|10000
+FIELD a|Centre distance|mm|500|1|100000
+FIELD n|Driving speed|rpm|1450|0.01|100000
+FIELD P|Power|kW|3|0.0001|10000
+CHOICE ty|Belt type|2|Flat=180|V-belt 38°=38
+FIELD mu|Friction||0.3|0.01|1
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK a>(da+db)/2|The pulleys overlap
+LET be|asin(abs(db-da)/(2*a))
+LET te|pi-2*be
+LET L|2*a*cos(be)+pi*(da+db)/2+be*abs(db-da)
+LET v|pi*da*n/60000
+LET me|mu/sin(ty/2*pi/180)
+LET q|exp(me*te)
+LET Fu|P*1000/v
+LET F1|Fu*q/(q-1)
+LET F2|Fu/(q-1)
+H Geometry
+OUT Speed ratio|db/da||5
+OUT Output speed|n*da/db|rpm
+OUT Belt length|L|mm
+OUT Wrap on small pulley|te*180/pi|°
+H Forces
+FORMULA F1/F2 = e^(μ·θ)
+OUT Belt speed|v|m/s
+OUT Effective force|Fu|N
+OUT Tight side F1|F1|N
+OUT Slack side F2|F2|N
+OUT Shaft load|sqrt(F1^2+F2^2+2*F1*F2*cos(2*be))|N
+WARN ?v>25|High speed: over 25 m/s for a V-belt.
+WARN ?te<2.09|Wrap below 120°: increase the centre distance or use an idler.
+PLOT Wrap angle (°) vs centre distance|180-2*asin(abs(db-da)/(2*x))*180/pi|0.6*(da+db)|4*(da+db)|a (mm)
+MARK a|te*180/pi|
+#END-MODULE

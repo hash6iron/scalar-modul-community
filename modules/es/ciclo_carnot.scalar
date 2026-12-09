@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Ciclo de Carnot
+#CATEGORY: Termotecnia
+IMAGE img/carnot.bmp
+TEXT Rendimiento máximo de una máquina térmica o eficiencia máxima de un frigorífico o bomba de calor.
+H Datos
+CHOICE mo|Máquina|1|Motor térmico=1|Frigorífico=2|Bomba de calor=3
+FIELD tc|Foco caliente|°C|500|-272|5000
+FIELD tf|Foco frío|°C|25|-273|5000
+FIELD Q|Calor (Qc; frigorífico Qf)|kW|100|0.000001|10M
+FIELD re|Rendimiento real/ideal|%|55|1|100
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK tc>tf|El foco caliente debe estar a más temperatura
+LET Tc|tc+273.15
+LET Tf|tf+273.15
+LET et|1-Tf/Tc
+LET m1|u(1.5-mo)
+LET m2|u(mo-1.5)*u(2.5-mo)
+LET m3|u(mo-2.5)
+LET ci|m1*et+m2*Tf/(Tc-Tf)+m3*Tc/(Tc-Tf)
+LET cr|ci*re/100
+LET W|m1*Q*cr+(m2+m3)*Q/cr
+H Resultados
+BOX ?mo<1.5|Motor: rendimiento = trabajo / calor absorbido.
+BOX ?mo>2.5|Bomba de calor: COP = calor cedido / trabajo.
+BOX ?m2>0.5|Frigorífico: EER = calor extraído / trabajo.
+FORMULA η = 1 - Tf/Tc
+OUT Rendimiento de Carnot (motor)|100*et|%
+OUT Eficiencia ideal|ci||5
+OUT Eficiencia real|cr||5
+OUT Potencia mecánica|W|kW
+OUT Calor cedido|m1*(Q-W)+m2*(Q+W)+m3*Q|kW
+LET g1|(Q-W)/Tf-Q/Tc
+LET g2|(Q+W)/Tc-Q/Tf
+LET g3|Q/Tc-(Q-W)/Tf
+OUT Generación de entropía|m1*g1+m2*g2+m3*g3|kW/K
+PLOT Rendimiento de Carnot (%)|100*(1-Tf/(x+273.15))|tf+1|1.5*tc+50|foco caliente (°C)
+MARK tc|100*et|
+#END-MODULE

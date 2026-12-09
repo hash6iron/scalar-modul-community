@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Cilindro neumático
+#CATEGORY: Neumática
+IMAGE img/cilindro.bmp
+TEXT Fuerzas de avance y retroceso, consumo de aire y pandeo del vástago de un cilindro de doble efecto.
+H Datos
+FIELD D|Diámetro del émbolo D|mm|50|4|500
+FIELD d|Diámetro del vástago d|mm|20|1|400
+FIELD L|Carrera L|mm|200|1|3000
+FIELD p|Presión manométrica p|bar|6|0.1|20
+FIELD re|Rendimiento|%|90|10|100
+FIELD n|Ciclos por minuto|1/min|20|0.01|2000
+FIELD F|Carga exigida|N|800|0|1M
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK d<D|El vástago debe ser menor que el émbolo
+LET A1|pi*D^2/4
+LET A2|pi*(D^2-d^2)/4
+LET F1|p*0.1*A1*re/100
+LET F2|p*0.1*A2*re/100
+H Fuerzas
+FORMULA F = p·A·η
+OUT Sección de avance|A1/100|cm²
+OUT Sección de retroceso|A2/100|cm²
+BARS Fuerza (N)|Avance=F1;Retroceso=F2;Carga=F
+OK ?F<=F1*0.7|La carga usa el {F/F1*100:3} % de la fuerza de avance: margen correcto.
+WARN ?F>F1*0.7|La carga usa el {F/F1*100:3} % de la fuerza de avance: se recomienda no pasar del 70 %.
+OUT Diámetro mínimo (70 %)|sqrt(4*F/(0.7*p*0.1*re/100*pi))|mm|4
+H Consumo de aire libre
+LET rc|(1.01325+p)/1.01325
+LET q|(A1+A2)*L*n*rc/1000000
+OUT Relación de compresión|rc||4
+OUT Consumo|q|Nl/min
+H Pandeo del vástago (Euler)
+TEXT Acero, E = 210 GPa; longitud libre igual al doble de la carrera; coeficiente 5.
+LET Fp|pi^2*210000*pi*d^4/64/((2*L)^2*5)
+OUT Carga admisible|Fp|N
+PLOT Fuerza de avance según la presión|x*0.1*A1*re/100;x*0.1*A2*re/100|0|10|p (bar)|avance;retroceso
+MARK p|F1|F
+TABLE Fuerza según la presión|p (bar)|2|10|5|Avance (N)=x*0.1*A1*re/100;Retroceso=x*0.1*A2*re/100
+#END-MODULE

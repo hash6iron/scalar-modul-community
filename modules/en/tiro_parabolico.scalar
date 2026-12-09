@@ -1,0 +1,34 @@
+#SCALAR-MODULE: 2
+#MODULE: Projectile motion
+#CATEGORY: Physics
+IMAGE img/tiro.bmp
+TEXT Motion of a projectile without air resistance, launched at an angle α from an initial height.
+H Data
+FIELD v0|Initial velocity|m/s|25|0.01|10000
+FIELD al|Launch angle α|°|50|1|89
+FIELD h0|Initial height|m|0|0|10000
+CHOICE g|Location|1|Earth=9.80665|Moon=1.62|Mars=3.71|Jupiter=24.79
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET vx|v0*cos(al*pi/180)
+LET vy|v0*sin(al*pi/180)
+LET tv|(vy+sqrt(vy^2+2*g*h0))/g
+LET X|vx*tv
+LET H|h0+vy^2/(2*g)
+H Results
+OUT Range xmax|X|m
+OUT Maximum height H|H|m
+OUT Time of flight|tv|s
+OUT Impact speed|sqrt(vx^2+vy^2+2*g*h0)|m/s
+OUT Impact angle|atan((g*tv-vy)/vx)*180/pi|°|5
+LET k|vy/vx
+LET c|g/(2*vx^2)
+FORMULA y = h0 + x·tan α - g·x²/(2·v0²·cos²α)
+PLOT Trajectory y (m)|h0+k*x-c*x^2|0|X|x (m)
+MARK vx*vy/g|H|H
+TABLE Position and velocity|t (s)|0|tv|7|x (m)=vx*x;y (m)=h0+vy*x-g*x^2/2;v (m/s)=sqrt(vx^2+(vy-g*x)^2)
+H Symbolic check
+CAS Derivative dy/dx|DERIV|a+b*x-c*x^2|x
+BOX The derivative vanishes at x = {vx*vy/g:5} m: that is where the maximum height is.
+#END-MODULE

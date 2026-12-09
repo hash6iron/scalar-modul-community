@@ -1,0 +1,46 @@
+#SCALAR-MODULE: 2
+#MODULE: Espectro (FFT) y ventanas
+#CATEGORY: Señales
+IMAGE img/espectro.bmp
+TEXT Espectro que mostraría una FFT de dos tonos según el número de muestras y la ventana: resolución y fugas.
+H Datos
+FIELD fs|Frecuencia de muestreo|Hz|8000|0.001|1G
+FIELD N|Muestras N||64|8|65536
+CHOICE ve|Ventana|2|Rectangular=0|Hann=1
+FIELD fa|Tono 1: frecuencia|Hz|1000|0|1G
+FIELD Aa|Tono 1: amplitud||1|0.000001|1M
+FIELD fb|Tono 2: frecuencia|Hz|1500|0|1G
+FIELD Ab|Tono 2: amplitud||0.1|0.000001|1M
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK max(fa,fb)<fs/2|Los tonos deben estar por debajo de fs/2
+LET df|fs/N
+LET mw|df*(2+2*ve)
+H Resolución
+OUT Resolución fs/N|df|Hz
+OUT Duración de la captura|N/fs*1000|ms
+OUT Ancho del lóbulo principal|mw|Hz
+OUT Casilla del tono 1|fa/df||5
+OUT Casilla del tono 2|fb/df||5
+OUT Error de amplitud máximo|3.92-2.5*ve|dB|3
+OUT Lóbulo secundario mayor|-13.3-18.2*ve|dB|3
+OUT Mejora de ruido por FFT|10*log(N/2)|dB|4
+OK ?abs(fa-fb)>=mw|Los tonos se distinguen.
+WARN ?abs(fa-fb)<mw|Los tonos se confunden: necesitas N de al menos {ceil((2+2*ve)*fs/max(abs(fa-fb),0.000001)):6}.
+LET g|0.5*ve+(1-ve)
+FN ka|(x-fa)/df+0.0000001
+FN kb|(x-fb)/df+0.0000001
+FN a0|sin(pi*ka)/(N*sin(pi*ka/N))
+FN a1|-sin(pi*ka)/(N*sin(pi*(ka-1)/N))
+FN a2|-sin(pi*ka)/(N*sin(pi*(ka+1)/N))
+FN b0|sin(pi*kb)/(N*sin(pi*kb/N))
+FN b1|-sin(pi*kb)/(N*sin(pi*(kb-1)/N))
+FN b2|-sin(pi*kb)/(N*sin(pi*(kb+1)/N))
+FN Ka|Aa*(g*a0+ve*0.25*(a1+a2))/g
+FN Kb|Ab*(g*b0+ve*0.25*(b1+b2))/g
+PLOT Espectro (dB)|max(10*log(Ka^2+Kb^2+0.0000000001),-80)|0|fs/2|f (Hz)
+MARK fa|20*log(Aa)|1
+MARK fb|20*log(Ab)|2
+PLOT Señal en el tiempo|Aa*sin(2*pi*fa*x/1000)+Ab*sin(2*pi*fb*x/1000)|0|min(N/fs,8/max(min(fa,fb),1))*1000|t (ms)
+#END-MODULE

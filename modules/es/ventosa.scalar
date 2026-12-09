@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Ventosas de vacío
+#CATEGORY: Neumática
+IMAGE img/ventosa.bmp
+TEXT Diámetro de ventosa para manipular una pieza con aceleración, en agarre horizontal o vertical.
+H Datos
+FIELD m|Masa de la pieza|kg|5|0.0001|100000
+FIELD n|Número de ventosas||4|1|500
+FIELD a|Aceleración máxima|m/s²|5|0|200
+FIELD v|Vacío|%|60|5|95
+FIELD mu|Rozamiento||0.5|0.05|2
+FIELD S|Coeficiente de seguridad||2|1|10
+CHOICE po|Movimiento|1|Vertical=1|Lateral=2|Pieza vertical=3
+FIELD d|Diámetro que tengo|mm|40|1|2000
+BUTTON CALC|CALCULAR
+RESULTS
+LET g|9.80665
+LET dp|v/100*0.101325
+LET F1|m*(g+a)
+LET F2|m*(g+a/mu)
+LET F3|m*(g+a)/mu
+LET Fn|u(1.5-po)*F1+u(po-1.5)*u(2.5-po)*F2+u(po-2.5)*F3
+LET Ft|Fn*S
+LET dm|sqrt(4*Ft/(n*pi*dp))
+LET Fv|dp*pi*d^2/4
+H Resultados
+FORMULA F = Δp·A·n ≥ S·Fnecesaria
+OUT Fuerza necesaria|Fn|N
+OUT Con seguridad|Ft|N
+OUT Diámetro mínimo|dm|mm
+OUT Fuerza de cada ventosa de {d} mm|Fv|N
+OUT Seguridad real|n*Fv/Fn||4
+OK ?d>=dm|Las ventosas de {d} mm bastan.
+WARN ?d<dm|Insuficientes: usa al menos {dm:3} mm o más ventosas.
+PLOT Diámetro mínimo (mm) según el vacío|sqrt(4*Ft/(n*pi*x*0.00101325))|20|95|vacío (%)
+MARK v|dm|
+#END-MODULE

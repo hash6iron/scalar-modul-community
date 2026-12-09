@@ -1,0 +1,4665 @@
+{
+ "format": 1,
+ "modules": [
+  {
+   "path": "modules/en/antena_yagi.scalar",
+   "name": "antena_yagi.scalar",
+   "lang": "en",
+   "title": "Dipole and Yagi-Uda",
+   "category": "Antennas and RF",
+   "author": "",
+   "version": "1",
+   "size": 1520,
+   "sha256": "e87ed119b1b969e12511bfee69baf8573138795453d15850e5fe03740695a475",
+   "images": [
+    {
+     "path": "modules/en/img/yagi.bmp",
+     "name": "img/yagi.bmp",
+     "size": 22318,
+     "sha256": "45b16b35da1b42a3978856d0af1c4ddb8311408b07b851f17646cdda7b9a1b18"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/microtira.scalar",
+   "name": "microtira.scalar",
+   "lang": "en",
+   "title": "Microstrip line",
+   "category": "Antennas and RF",
+   "author": "",
+   "version": "1",
+   "size": 1495,
+   "sha256": "8f7022d11bc73ebd94844b5712d2994c0272303cbdd83c8735dee74bb34d830b",
+   "images": [
+    {
+     "path": "modules/en/img/microtira.bmp",
+     "name": "img/microtira.bmp",
+     "size": 16398,
+     "sha256": "be230479f6a11fc81cfec71acd882d093ffbaef58ec5ffff1d203911f69735da"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/carta_smith.scalar",
+   "name": "carta_smith.scalar",
+   "lang": "en",
+   "title": "Smith chart and L network",
+   "category": "Antennas and RF",
+   "author": "",
+   "version": "1",
+   "size": 1679,
+   "sha256": "2ec669f859d20f023414a1cb32577595439c12b6534b022b247f4721611a6ad6",
+   "images": [
+    {
+     "path": "modules/en/img/smith.bmp",
+     "name": "img/smith.bmp",
+     "size": 26166,
+     "sha256": "d37563f9da1fd8d1d5b6e7d984db62b5dbfb67cd827fe0abcf5f7b101f90e895"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/linea_transmision.scalar",
+   "name": "linea_transmision.scalar",
+   "lang": "en",
+   "title": "Transmission line and SWR",
+   "category": "Antennas and RF",
+   "author": "",
+   "version": "1",
+   "size": 1612,
+   "sha256": "47c105c9bb29383d6647f994f43bd208d7357760ef1a6b6b9ed349769096aad6",
+   "images": [
+    {
+     "path": "modules/en/img/lineatx.bmp",
+     "name": "img/lineatx.bmp",
+     "size": 20838,
+     "sha256": "114e04e786f69e3d7c571c03d2a1d5165517af52e4568ba9128ac90a8c4d50b1"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/hohmann.scalar",
+   "name": "hohmann.scalar",
+   "lang": "en",
+   "title": "Hohmann transfer",
+   "category": "Astronomy",
+   "author": "",
+   "version": "1",
+   "size": 1645,
+   "sha256": "dc45087e676bc948db5d8dee9068bdb01b54c477d8e36db89b26158a229671e4",
+   "images": [
+    {
+     "path": "modules/en/img/transfer.bmp",
+     "name": "img/transfer.bmp",
+     "size": 25278,
+     "sha256": "78b98359cfa783ba2442d89529cb43d2ecca9cdba77eb76a06774d1dab3cbad5"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/kepler.scalar",
+   "name": "kepler.scalar",
+   "lang": "en",
+   "title": "Keplerian orbit",
+   "category": "Astronomy",
+   "author": "",
+   "version": "1",
+   "size": 1705,
+   "sha256": "a653acdceb4a5285be343b606e0c31e096175756f02bc768d96a61b61ec8c8f5",
+   "images": [
+    {
+     "path": "modules/en/img/elipse.bmp",
+     "name": "img/elipse.bmp",
+     "size": 23798,
+     "sha256": "4f6437e8f11fe65c998026688b56433a58d357356e9267535eb3626d5ca8cb90"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/cohete.scalar",
+   "name": "cohete.scalar",
+   "lang": "en",
+   "title": "Rocket (Tsiolkovsky)",
+   "category": "Astronomy",
+   "author": "",
+   "version": "1",
+   "size": 1733,
+   "sha256": "0918c36736b4ab4f1069c6e993013b853a84682f47b7cfc153b11c669d09ef4e",
+   "images": [
+    {
+     "path": "modules/en/img/cohete.bmp",
+     "name": "img/cohete.bmp",
+     "size": 23798,
+     "sha256": "e21d5111d6fb1b16b95cebab2544449f2665cb0ba4a8d4b6636770ca39860016"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/imc_energia.scalar",
+   "name": "imc_energia.scalar",
+   "lang": "en",
+   "title": "BMI and energy expenditure",
+   "category": "Biomedicine",
+   "author": "",
+   "version": "1",
+   "size": 1419,
+   "sha256": "7a75f0e32efb4588b5077ec220b45216ccd1f5e736b016a24de05eaebb7353f8",
+   "images": [
+    {
+     "path": "modules/en/img/persona.bmp",
+     "name": "img/persona.bmp",
+     "size": 22318,
+     "sha256": "e9f94f837d5f95ef1f8883d0227ea8a53dd2e4517ff7b5044cd04343a9a3f43a"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/epidemia_sir.scalar",
+   "name": "epidemia_sir.scalar",
+   "lang": "en",
+   "title": "Epidemic (SIR model)",
+   "category": "Biomedicine",
+   "author": "",
+   "version": "1",
+   "size": 1325,
+   "sha256": "403a9c2800e8d63e29345eebd33fa5311639834e624b312817077ce71c2f75d3",
+   "images": [
+    {
+     "path": "modules/en/img/sir.bmp",
+     "name": "img/sir.bmp",
+     "size": 20838,
+     "sha256": "d1beb37781b6c83db8607afa89ea7371407c5500d2a6c564b8a44d48f64b1977"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/farmacocinetica.scalar",
+   "name": "farmacocinetica.scalar",
+   "lang": "en",
+   "title": "Oral pharmacokinetics",
+   "category": "Biomedicine",
+   "author": "",
+   "version": "1",
+   "size": 1741,
+   "sha256": "9b06cdd92eba75284f55509455f19f6afee7848c735d87f83ded2ac83af6b6b0",
+   "images": [
+    {
+     "path": "modules/en/img/dosis.bmp",
+     "name": "img/dosis.bmp",
+     "size": 20838,
+     "sha256": "bdb260e43938719506638ce63a00192b8012b13076fffdff390bea1db9caca1e"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/dosis_radiacion.scalar",
+   "name": "dosis_radiacion.scalar",
+   "lang": "en",
+   "title": "Radiation dose and shielding",
+   "category": "Biomedicine",
+   "author": "",
+   "version": "1",
+   "size": 1338,
+   "sha256": "5a563abb16b5fc0642a4d5ed2053a75220ab12025f85573aff3bbd9eeab68a01",
+   "images": [
+    {
+     "path": "modules/en/img/blindaje.bmp",
+     "name": "img/blindaje.bmp",
+     "size": 19358,
+     "sha256": "3ed73587172942cc646c43d25cee0ebb192ae0d934540c542ed74877b829ce6a"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/valoracion.scalar",
+   "name": "valoracion.scalar",
+   "lang": "en",
+   "title": "Acid-base titration",
+   "category": "Chemistry",
+   "author": "",
+   "version": "1",
+   "size": 1551,
+   "sha256": "346bf022865da6d9d92355660066ee5935cf3125c4e9898dbdb9e844abd10180",
+   "images": [
+    {
+     "path": "modules/en/img/valora.bmp",
+     "name": "img/valora.bmp",
+     "size": 26166,
+     "sha256": "31e06bfd964fa09ae778e943783311214421399cf4638ae660882e212a05c558"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/pila_nernst.scalar",
+   "name": "pila_nernst.scalar",
+   "lang": "en",
+   "title": "Galvanic cell (Nernst)",
+   "category": "Chemistry",
+   "author": "",
+   "version": "1",
+   "size": 1213,
+   "sha256": "3fe1753d10cf409276899eb029b31aac143869aa4b80dd0f496ddc7d89a2dad2",
+   "images": [
+    {
+     "path": "modules/en/img/pila.bmp",
+     "name": "img/pila.bmp",
+     "size": 23798,
+     "sha256": "67b327227bac73c28a7cdd39bb33ce6a45c0b348eb380a52f7c3764bfa6eb6ec"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/gas_ideal.scalar",
+   "name": "gas_ideal.scalar",
+   "lang": "en",
+   "title": "Ideal gas and processes",
+   "category": "Chemistry",
+   "author": "",
+   "version": "1",
+   "size": 1153,
+   "sha256": "c3f84c7294daf5f9b00e4907f1a5a0947f2fdd32bafb6d5eee0d6d2a334c09ce",
+   "images": [
+    {
+     "path": "modules/en/img/gas.bmp",
+     "name": "img/gas.bmp",
+     "size": 20838,
+     "sha256": "57d9a2bc34ca42d12945974a04d201879d5158c37c224c89c2f9cc3f118da8f8"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/arrhenius.scalar",
+   "name": "arrhenius.scalar",
+   "lang": "en",
+   "title": "Kinetics and Arrhenius",
+   "category": "Chemistry",
+   "author": "",
+   "version": "1",
+   "size": 1223,
+   "sha256": "62e55e65e17cef80a90da2108c069921061a8de9988709243b7a8e8e9d1cd47d",
+   "images": [
+    {
+     "path": "modules/en/img/arrh.bmp",
+     "name": "img/arrh.bmp",
+     "size": 20838,
+     "sha256": "130595c6afea37375f218c55afa5095d65293092af8d60657fd00c35ccd8f14d"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/disolucion.scalar",
+   "name": "disolucion.scalar",
+   "lang": "en",
+   "title": "Preparing solutions",
+   "category": "Chemistry",
+   "author": "",
+   "version": "1",
+   "size": 1250,
+   "sha256": "9380f73dab4b54a84530e2dd0f1720b03d98e1f61c084aecebabe26602c2ddef",
+   "images": [
+    {
+     "path": "modules/en/img/disol.bmp",
+     "name": "img/disol.bmp",
+     "size": 22318,
+     "sha256": "c87974201cadcc8ddbac488f6c461045e6182769d4721b311416b91b8261449f"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/modulacion_ber.scalar",
+   "name": "modulacion_ber.scalar",
+   "lang": "en",
+   "title": "Modulation and bit error rate",
+   "category": "Communications",
+   "author": "",
+   "version": "1",
+   "size": 1490,
+   "sha256": "286d258b623fd73c0d6e185bb0e390888552f0b995c91af5d1eea59d5eed2d70",
+   "images": [
+    {
+     "path": "modules/en/img/qam.bmp",
+     "name": "img/qam.bmp",
+     "size": 22318,
+     "sha256": "92eb863737a1d41d92fb5e6df3da192b39ed01440c808e8fb38f68539b25c61c"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/fibra_optica.scalar",
+   "name": "fibra_optica.scalar",
+   "lang": "en",
+   "title": "Optical fibre link",
+   "category": "Communications",
+   "author": "",
+   "version": "1",
+   "size": 1631,
+   "sha256": "37f435628916a804bebf722c29b9594840db65e998a6385ee644caadcec2bb54",
+   "images": [
+    {
+     "path": "modules/en/img/fibra.bmp",
+     "name": "img/fibra.bmp",
+     "size": 19358,
+     "sha256": "ed1ec6d0d5ae4f5a3fe65cc26e53f438c3ad19c82936346f007afbbcb981b6ab"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/radioenlace.scalar",
+   "name": "radioenlace.scalar",
+   "lang": "en",
+   "title": "Radio link (Friis and Fresnel)",
+   "category": "Communications",
+   "author": "",
+   "version": "1",
+   "size": 1604,
+   "sha256": "1b3fb127490a8f63d07e2626358f612a1c6cb970f3febd36e504176797faa592",
+   "images": [
+    {
+     "path": "modules/en/img/radio.bmp",
+     "name": "img/radio.bmp",
+     "size": 22318,
+     "sha256": "2cf06902e197d521c2da17e1f989cc1f0cbdf8f074286739466a324be0fb2c73"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/filtro_activo.scalar",
+   "name": "filtro_activo.scalar",
+   "lang": "en",
+   "title": "Sallen-Key active filter",
+   "category": "Communications",
+   "author": "",
+   "version": "1",
+   "size": 1307,
+   "sha256": "2e35c5ab8f2097da79fcd09e6129703be9a049f784819300c59d38c38c4d4ba3",
+   "images": [
+    {
+     "path": "modules/en/img/sallen.bmp",
+     "name": "img/sallen.bmp",
+     "size": 23206,
+     "sha256": "df25ef3d8eb4f103313ce2f8a7f2f2083e9ef2673a23dc7d2b6476e4f19864bb"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/capacidad_shannon.scalar",
+   "name": "capacidad_shannon.scalar",
+   "lang": "en",
+   "title": "Shannon capacity",
+   "category": "Communications",
+   "author": "",
+   "version": "1",
+   "size": 1152,
+   "sha256": "14f143e2c80aa79337750a6ec9ce782bacb709727028c1bce81434bf8f320ad7",
+   "images": [
+    {
+     "path": "modules/en/img/canalsh.bmp",
+     "name": "img/canalsh.bmp",
+     "size": 16398,
+     "sha256": "6fea7ac99dc903abf325c46ca398a6c7508e8c8a9cefc9120f5a7569196d54e1"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/bode_nyquist.scalar",
+   "name": "bode_nyquist.scalar",
+   "lang": "en",
+   "title": "Bode, Nyquist and margins",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1474,
+   "sha256": "f104a05c496db710ecbf1719c5b000b228659be2104bcd36709fab39531a1957",
+   "images": [
+    {
+     "path": "modules/en/img/bode.bmp",
+     "name": "img/bode.bmp",
+     "size": 24390,
+     "sha256": "4e3d489299113a83f66cdf8d20e04052c4d611f0880dad8ebb5bf373b6bfa8f7"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/pendulo_invertido.scalar",
+   "name": "pendulo_invertido.scalar",
+   "lang": "en",
+   "title": "Inverted pendulum",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1243,
+   "sha256": "aaf5cf23eff74ef2a56d3870ba2055ad3e7308e5c03a01a8b3d2f1ff1976e1d3",
+   "images": [
+    {
+     "path": "modules/en/img/invertido.bmp",
+     "name": "img/invertido.bmp",
+     "size": 23798,
+     "sha256": "af49294cb9ea564882615beec1783db70b154d89361d8e187603821ca072340c"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/filtro_kalman.scalar",
+   "name": "filtro_kalman.scalar",
+   "lang": "en",
+   "title": "Kalman filter",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1383,
+   "sha256": "cac203ef62ac43a366d5fad10c15ecb1ba3df070d298dbbae4f98d1e2a90f462",
+   "images": [
+    {
+     "path": "modules/en/img/filtro.bmp",
+     "name": "img/filtro.bmp",
+     "size": 20838,
+     "sha256": "a3b0f82f150e9f832f79efb3b482ff378cf96cb95c348a3399076c2cd4ae3647"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/control_predictivo.scalar",
+   "name": "control_predictivo.scalar",
+   "lang": "en",
+   "title": "Model predictive control (MPC)",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1921,
+   "sha256": "54439d98a6947ce804cecefaa2d0394b429d668238e76e4b1df7c2e7358dad58",
+   "images": [
+    {
+     "path": "modules/en/img/mpc.bmp",
+     "name": "img/mpc.bmp",
+     "size": 23798,
+     "sha256": "644ddc0096349d8d74e9573d26a966fc0cdc721c5a2c390bdfc31f0d0191d83b"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/termostato.scalar",
+   "name": "termostato.scalar",
+   "lang": "en",
+   "title": "On-off control (thermostat)",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1350,
+   "sha256": "fc49bbf5da70fb4f2387c032e173ff3d8075bb301ba14f0443841a6f46dc309b",
+   "images": [
+    {
+     "path": "modules/en/img/termostato.bmp",
+     "name": "img/termostato.bmp",
+     "size": 22318,
+     "sha256": "42caaf73f8c2de82d17c2d8e26cb38860492a930dfcaab7abca0739a7adef854"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/sintonia_pid.scalar",
+   "name": "sintonia_pid.scalar",
+   "lang": "en",
+   "title": "PID tuning",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1748,
+   "sha256": "7fbb3abd581c635447ae0834cb0af8ccc2b60aea8800d7e9f9213d22f8a1c53d",
+   "images": [
+    {
+     "path": "modules/en/img/lazo.bmp",
+     "name": "img/lazo.bmp",
+     "size": 17582,
+     "sha256": "080c21f24cafa4b49392ae90ce562e7b0f128bc3b740ce09054f5236737a4924"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/lugar_raices.scalar",
+   "name": "lugar_raices.scalar",
+   "lang": "en",
+   "title": "Root locus",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1427,
+   "sha256": "2f82266622fd19923441820981fdd9863a051047f7f1aa90b07030af5a28fece",
+   "images": [
+    {
+     "path": "modules/en/img/polos.bmp",
+     "name": "img/polos.bmp",
+     "size": 23798,
+     "sha256": "2faee1a37455f26479ed8cec86140488ca5404f6af7bf165cf28ae9785689490"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/espacio_estados.scalar",
+   "name": "espacio_estados.scalar",
+   "lang": "en",
+   "title": "State space and observer",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1357,
+   "sha256": "f0fd8fb577bcbfc466da6f26e736aac4bdaf435ae7facff5781aeb86bb834e6b",
+   "images": [
+    {
+     "path": "modules/en/img/lazo.bmp",
+     "name": "img/lazo.bmp",
+     "size": 17582,
+     "sha256": "080c21f24cafa4b49392ae90ce562e7b0f128bc3b740ce09054f5236737a4924"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/respuesta_escalon.scalar",
+   "name": "respuesta_escalon.scalar",
+   "lang": "en",
+   "title": "Step response",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1243,
+   "sha256": "f4351cf4981f8d8a9262d7fa32e2f39bfdcc92cb813b014c0531853910ad5441",
+   "images": [
+    {
+     "path": "modules/en/img/escalon.bmp",
+     "name": "img/escalon.bmp",
+     "size": 22318,
+     "sha256": "db28ea173f280cc829f8f9a7c914a34c9dd28365d5d6ae09719c6ca1ae747ea8"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/control_nivel.scalar",
+   "name": "control_nivel.scalar",
+   "lang": "en",
+   "title": "Tank level control",
+   "category": "Control",
+   "author": "",
+   "version": "1",
+   "size": 1359,
+   "sha256": "5072f7d94f1cf44d4afc1a514effb77567ea4c80ba08ea0eae51d347244efc3f",
+   "images": [
+    {
+     "path": "modules/en/img/nivel.bmp",
+     "name": "img/nivel.bmp",
+     "size": 23798,
+     "sha256": "2d3c419d9e76ad4c66973fe653cc9672c2634b59fe00b647add15b441fb74448"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/amortizacion_activo.scalar",
+   "name": "amortizacion_activo.scalar",
+   "lang": "en",
+   "title": "Asset depreciation",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1123,
+   "sha256": "b12e96ff450ab9ab51e24fbce6688df6fa4cb1dfbea87bdeb524c890a04f390d",
+   "images": [
+    {
+     "path": "modules/en/img/deprec.bmp",
+     "name": "img/deprec.bmp",
+     "size": 20838,
+     "sha256": "0f65b3458399e07918c2ea84027f789c9c2ca2a4f5856d17cdb6fb318b14aad1"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/bono.scalar",
+   "name": "bono.scalar",
+   "lang": "en",
+   "title": "Bond: price and duration",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1464,
+   "sha256": "f773d12ef1a9f5a98c1ee3446455c4ef52f8d8d3a79aa588797d4ad6dbc5346a",
+   "images": [
+    {
+     "path": "modules/en/img/bono.bmp",
+     "name": "img/bono.bmp",
+     "size": 20838,
+     "sha256": "c5f56f73ee5ee3808ad93a0b0fe99a01a94f65d391bda465165c88f92606e9ce"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/punto_muerto.scalar",
+   "name": "punto_muerto.scalar",
+   "lang": "en",
+   "title": "Break-even and margin",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1228,
+   "sha256": "d6d078f1876336d082354b54e276e60f124c6a13a08069d4d19332581386a114",
+   "images": [
+    {
+     "path": "modules/en/img/equilibrio.bmp",
+     "name": "img/equilibrio.bmp",
+     "size": 22318,
+     "sha256": "176fbac78ad4f5a4bdd218551c58b5e3bd2e19354896bd09f549602c4393e72a"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/lote_economico.scalar",
+   "name": "lote_economico.scalar",
+   "lang": "en",
+   "title": "Economic order quantity",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1410,
+   "sha256": "d56c842c1ed33310342667f0ace5c81ca6706d7d2a2e22cc02f2def8ccea7a06",
+   "images": [
+    {
+     "path": "modules/en/img/lote.bmp",
+     "name": "img/lote.bmp",
+     "size": 20838,
+     "sha256": "4aa732938831b892e58bd34e679c4a6fd6af1643a27ced6b91c29a153d4f307f"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/prestamo.scalar",
+   "name": "prestamo.scalar",
+   "lang": "en",
+   "title": "Loan and mortgage",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1524,
+   "sha256": "e0bc9a5f454c4743f9492380ea17a7e1d53dc53e43a400564a7198b27c41cd14",
+   "images": [
+    {
+     "path": "modules/en/img/cuotas.bmp",
+     "name": "img/cuotas.bmp",
+     "size": 20838,
+     "sha256": "79ccd51070b6e412333d78d1245a2a798f71fbd9612ba185e1d74412f9db70f1"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/van_tir.scalar",
+   "name": "van_tir.scalar",
+   "lang": "en",
+   "title": "NPV, IRR and payback",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1819,
+   "sha256": "8c4ec1193bb9fb9fa4c53a185bc067934ff195928d758d5c9e8f7568f6d42af2",
+   "images": [
+    {
+     "path": "modules/en/img/flujos.bmp",
+     "name": "img/flujos.bmp",
+     "size": 20838,
+     "sha256": "52f9567a21cbd42cbeb6f1738ae56bdac45c831231305d965227af9a5811d3dd"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/black_scholes.scalar",
+   "name": "black_scholes.scalar",
+   "lang": "en",
+   "title": "Options: Black-Scholes",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1828,
+   "sha256": "fd8407eaeab9451cc731cee30e3b9e29df8dd5e51d559571a8562261cb243a1c",
+   "images": [
+    {
+     "path": "modules/en/img/opcion.bmp",
+     "name": "img/opcion.bmp",
+     "size": 22318,
+     "sha256": "4dae70520a694a11e0f428a0b32541464847a693b9f32c871b7a298617b62bf0"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/plan_ahorro.scalar",
+   "name": "plan_ahorro.scalar",
+   "lang": "en",
+   "title": "Savings plan and inflation",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1592,
+   "sha256": "5534cb0687178ef802fcd6329254dbb9e115217a4c1288fc54c6eb171876b13a",
+   "images": [
+    {
+     "path": "modules/en/img/crecimiento.bmp",
+     "name": "img/crecimiento.bmp",
+     "size": 20838,
+     "sha256": "d008766212e9cf044c1bbaeda84a8c24521323e06af8c4a996009857dadcfedf"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/oferta_demanda.scalar",
+   "name": "oferta_demanda.scalar",
+   "lang": "en",
+   "title": "Supply and demand",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1120,
+   "sha256": "b278dd92ee4bcbbeda607ccadb0b45dc457138968f5d612edc5a94ba04905daa",
+   "images": [
+    {
+     "path": "modules/en/img/mercado.bmp",
+     "name": "img/mercado.bmp",
+     "size": 22318,
+     "sha256": "0e6f20626e68d846335bf8adb061e3cfa685745c058fa05e37d906379756585e"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/cartera.scalar",
+   "name": "cartera.scalar",
+   "lang": "en",
+   "title": "Two-asset portfolio",
+   "category": "Economics and finance",
+   "author": "",
+   "version": "1",
+   "size": 1510,
+   "sha256": "680123e20ffed79a6112d0e23a83edc3ae8f69e1023e91a1f13296d90ae300f9",
+   "images": [
+    {
+     "path": "modules/en/img/frontera.bmp",
+     "name": "img/frontera.bmp",
+     "size": 22318,
+     "sha256": "c3c70b4dc2962c41e3ff0497f0416531ee5682fd1bb3632e2e361d554a1d73b8"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/linea_bt.scalar",
+   "name": "linea_bt.scalar",
+   "lang": "en",
+   "title": "Line: voltage drop",
+   "category": "Electricity",
+   "author": "",
+   "version": "1",
+   "size": 1319,
+   "sha256": "f9b03fcc79786db90e3647e66782db5dec8d3c47f66470b5e28b3bdddc3ecc14",
+   "images": [
+    {
+     "path": "modules/en/img/linea.bmp",
+     "name": "img/linea.bmp",
+     "size": 19358,
+     "sha256": "3d038f155c7ff1d5b65490d70d7b8ed80965fbaa4d8e393424aeb62472847e88"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/resistencias.scalar",
+   "name": "resistencias.scalar",
+   "lang": "en",
+   "title": "Resistors in parallel and series",
+   "category": "Electricity",
+   "author": "",
+   "version": "1",
+   "size": 910,
+   "sha256": "2067d9015db982dedf5dc56170b7d86d958a7c7d675e7502abfbe94ca0d2a2ec",
+   "images": [
+    {
+     "path": "modules/en/img/ohmpar.bmp",
+     "name": "img/ohmpar.bmp",
+     "size": 20246,
+     "sha256": "27c50ba334b8b40007cd119bff39f044dbfe5ba257c26c16995ab4d05f13aaf4"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/rlc_serie.scalar",
+   "name": "rlc_serie.scalar",
+   "lang": "en",
+   "title": "Series RLC circuit",
+   "category": "Electricity",
+   "author": "",
+   "version": "1",
+   "size": 1284,
+   "sha256": "33dc0d89cd62d94c9b0068f0176d504f092fab8d4d274fd205a5ed40dbbd0c76",
+   "images": [
+    {
+     "path": "modules/en/img/rlc.bmp",
+     "name": "img/rlc.bmp",
+     "size": 20542,
+     "sha256": "b38cede608de68148009db8faf82cae1b387a21f37ea958ed12413aa04600424"
+    },
+    {
+     "path": "modules/en/img/fasores.bmp",
+     "name": "img/fasores.bmp",
+     "size": 18766,
+     "sha256": "e991b247d5d64dabeb1093fe8a84753997913e640f5acb2110f19bd765f84b34"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/transformador.scalar",
+   "name": "transformador.scalar",
+   "lang": "en",
+   "title": "Single-phase transformer",
+   "category": "Electricity",
+   "author": "",
+   "version": "1",
+   "size": 1233,
+   "sha256": "c00a099b4b6a5060a31e5fd9523968acf40b547cba55e3766c02431808ec28db",
+   "images": [
+    {
+     "path": "modules/en/img/trafo.bmp",
+     "name": "img/trafo.bmp",
+     "size": 21726,
+     "sha256": "f3d15fcf727bae1b35968e5852bb892293753e9155f8c632f4eea9c6e36206b1"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/motor_asincrono.scalar",
+   "name": "motor_asincrono.scalar",
+   "lang": "en",
+   "title": "Three-phase induction motor",
+   "category": "Electricity",
+   "author": "",
+   "version": "1",
+   "size": 1168,
+   "sha256": "83310d5cc6e3bf856f536273388124826a0309e8fe474b459c1ea2fc8fd69311",
+   "images": [
+    {
+     "path": "modules/en/img/motor.bmp",
+     "name": "img/motor.bmp",
+     "size": 21726,
+     "sha256": "39e7ee86f5ade3a31725c73b70a55b2e82ffbc1f33e9c65c8376e3e71444d6b8"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/trifasica.scalar",
+   "name": "trifasica.scalar",
+   "lang": "en",
+   "title": "Three-phase power and correction",
+   "category": "Electricity",
+   "author": "",
+   "version": "1",
+   "size": 1036,
+   "sha256": "84c47976594465ece965da5057d28a6fc2d518956c62f84ea97f37589405151b",
+   "images": [
+    {
+     "path": "modules/en/img/trif.bmp",
+     "name": "img/trif.bmp",
+     "size": 22318,
+     "sha256": "9d2d519f9117cd1163af2136aacb481f782ee1342ef44af0da750c619e239873"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/ne555_astable.scalar",
+   "name": "ne555_astable.scalar",
+   "lang": "en",
+   "title": "555 timer astable",
+   "category": "Electronics",
+   "author": "",
+   "version": "1",
+   "size": 979,
+   "sha256": "8232712cbe117823c5b847bdd4ab8e6576f5fcb51d20f9d23d3e97324d2f5346",
+   "images": [
+    {
+     "path": "modules/en/img/ne555.bmp",
+     "name": "img/ne555.bmp",
+     "size": 24686,
+     "sha256": "bb3aa1051b1f26f646af9976d822aabb5c501b565be34bea1a6e746870b69c1d"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/polarizacion_bjt.scalar",
+   "name": "polarizacion_bjt.scalar",
+   "lang": "en",
+   "title": "BJT biasing",
+   "category": "Electronics",
+   "author": "",
+   "version": "1",
+   "size": 1142,
+   "sha256": "d8713732e67c0b003b3870ec4731818eb733f07eb10b601f81526d840a4ad49e",
+   "images": [
+    {
+     "path": "modules/en/img/bjt.bmp",
+     "name": "img/bjt.bmp",
+     "size": 23798,
+     "sha256": "4989ad27c7c28339f1b046d4ec3cb44ba08fd722c0bb24b27b6d32d90c8556dd"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/led_resistencia.scalar",
+   "name": "led_resistencia.scalar",
+   "lang": "en",
+   "title": "LED with resistor",
+   "category": "Electronics",
+   "author": "",
+   "version": "1",
+   "size": 1007,
+   "sha256": "8c78ddb8e9884ed243730d3414bef796d9070f54a8d0a0a0683da77db71223b3",
+   "images": [
+    {
+     "path": "modules/en/img/led.bmp",
+     "name": "img/led.bmp",
+     "size": 18766,
+     "sha256": "c773f37986f4230c233f715b653322c98db078b3cc037f1fca785af17f3e92fa"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/amplificador_operacional.scalar",
+   "name": "amplificador_operacional.scalar",
+   "lang": "en",
+   "title": "Operational amplifier",
+   "category": "Electronics",
+   "author": "",
+   "version": "1",
+   "size": 1216,
+   "sha256": "f1f6e1ac95d43d09dcb525f0684409953b9c6d35d6a3cc1274cca9785e9744b6",
+   "images": [
+    {
+     "path": "modules/en/img/opamp.bmp",
+     "name": "img/opamp.bmp",
+     "size": 22318,
+     "sha256": "0d7859adb603e30cab41606765a51bb88f59324f016136be8265dd8e6454e648"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/filtro_rc.scalar",
+   "name": "filtro_rc.scalar",
+   "lang": "en",
+   "title": "RC filter (Bode and step)",
+   "category": "Electronics",
+   "author": "",
+   "version": "1",
+   "size": 1014,
+   "sha256": "3873de538e138f9450c88c7bef5e6282e3f9810db07a373b6cc75121742e4385",
+   "images": [
+    {
+     "path": "modules/en/img/filtrorc.bmp",
+     "name": "img/filtrorc.bmp",
+     "size": 18766,
+     "sha256": "ed7b399cfb0ab3d4bbe3451ffd21fccd5914664aee0f920373dbae41efad8ccb"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/convertidor_buck.scalar",
+   "name": "convertidor_buck.scalar",
+   "lang": "en",
+   "title": "Step-down (buck) converter",
+   "category": "Electronics",
+   "author": "",
+   "version": "1",
+   "size": 1090,
+   "sha256": "455b420a9a03446de67e78e5f0c31c173b4266bd707d0fa9e076d09b02884341",
+   "images": [
+    {
+     "path": "modules/en/img/buck.bmp",
+     "name": "img/buck.bmp",
+     "size": 20246,
+     "sha256": "8db26534ca364ec5052ef59566cd84ab69cc0017d5b90f007001d4eb9ec818b3"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/fotovoltaica.scalar",
+   "name": "fotovoltaica.scalar",
+   "lang": "en",
+   "title": "Photovoltaic installation",
+   "category": "Energy",
+   "author": "",
+   "version": "1",
+   "size": 1293,
+   "sha256": "18d63516a7b4621b6fe74687221d5e70082a7854df69076764320290f184e957",
+   "images": [
+    {
+     "path": "modules/en/img/solar.bmp",
+     "name": "img/solar.bmp",
+     "size": 22318,
+     "sha256": "1b731937b2a1d95e0c96387fb4a34ae0f61d6794a0b47dc20c94bd813e698166"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/aerogenerador.scalar",
+   "name": "aerogenerador.scalar",
+   "lang": "en",
+   "title": "Wind turbine",
+   "category": "Energy",
+   "author": "",
+   "version": "1",
+   "size": 1390,
+   "sha256": "086cdb8c4167639d223be8af10d70f1a340934aa784c9061f5f327a7eb154c7c",
+   "images": [
+    {
+     "path": "modules/en/img/eolica.bmp",
+     "name": "img/eolica.bmp",
+     "size": 24686,
+     "sha256": "19dde2f85a4509c23d2907c963c6a5108152764cf56158aac010d14a59d84288"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/dispersion_gauss.scalar",
+   "name": "dispersion_gauss.scalar",
+   "lang": "en",
+   "title": "Atmospheric dispersion",
+   "category": "Environment",
+   "author": "",
+   "version": "1",
+   "size": 1861,
+   "sha256": "ff4835b9d35fa3c9e8d79b4f035925c9aa8ac855c7771754e5e7e2c7096c9f9b",
+   "images": [
+    {
+     "path": "modules/en/img/penacho.bmp",
+     "name": "img/penacho.bmp",
+     "size": 22318,
+     "sha256": "79b66e0775f2361d09c23c3fe52666ac09f2410064baeca8394581ff5910789d"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/huella_carbono.scalar",
+   "name": "huella_carbono.scalar",
+   "lang": "en",
+   "title": "Personal carbon footprint",
+   "category": "Environment",
+   "author": "",
+   "version": "1",
+   "size": 1489,
+   "sha256": "bcb8bb1eace9fb3e3886037c8b5229d5c2e38f5482fb3fbef1c3676d397612f1",
+   "images": [
+    {
+     "path": "modules/en/img/huella.bmp",
+     "name": "img/huella.bmp",
+     "size": 19358,
+     "sha256": "4954056ebabbbe911bb00b3b1ee5819f7b3fcd5682c6087b5886d3c5dd31f258"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/autoconsumo.scalar",
+   "name": "autoconsumo.scalar",
+   "lang": "en",
+   "title": "Solar self-consumption with battery",
+   "category": "Environment",
+   "author": "",
+   "version": "1",
+   "size": 1664,
+   "sha256": "c6911c69b235605b8867f75eb2106b3a17c7309d3b658349d888161a71d2adea",
+   "images": [
+    {
+     "path": "modules/en/img/autoconsumo.bmp",
+     "name": "img/autoconsumo.bmp",
+     "size": 22318,
+     "sha256": "972bf9143f39b38787ebafe16eb6811a799724c5409d88f062ab56ccba361f97"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/vaciado_deposito.scalar",
+   "name": "vaciado_deposito.scalar",
+   "lang": "en",
+   "title": "Draining a tank",
+   "category": "Hydraulics",
+   "author": "",
+   "version": "1",
+   "size": 1173,
+   "sha256": "bc9c2b7cfd0384723582d368caa7c5f4f5bd89847f35c078a660f2146cf87aa0",
+   "images": [
+    {
+     "path": "modules/en/img/orificio.bmp",
+     "name": "img/orificio.bmp",
+     "size": 23798,
+     "sha256": "bf60f2ee314e9da95da4fa10765cddb99f0e096a78f733724c41ca5fee072fc0"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/prensa_hidraulica.scalar",
+   "name": "prensa_hidraulica.scalar",
+   "lang": "en",
+   "title": "Hydraulic press and cylinder",
+   "category": "Hydraulics",
+   "author": "",
+   "version": "1",
+   "size": 1051,
+   "sha256": "2b3969c114fc560ad37634c99517490def8c331203745cab51dec4a715d4440f",
+   "images": [
+    {
+     "path": "modules/en/img/prensa.bmp",
+     "name": "img/prensa.bmp",
+     "size": 23206,
+     "sha256": "59659476f5635a85f38e6bb7a0de19808d27a5d7da82ee05009cba616d81ba6b"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/canal_manning.scalar",
+   "name": "canal_manning.scalar",
+   "lang": "en",
+   "title": "Open channel (Manning)",
+   "category": "Hydraulics",
+   "author": "",
+   "version": "1",
+   "size": 1269,
+   "sha256": "3806d455a0847c741d995913ae0978240f809079bb36467125a77ad7982aa3c7",
+   "images": [
+    {
+     "path": "modules/en/img/canal.bmp",
+     "name": "img/canal.bmp",
+     "size": 19358,
+     "sha256": "4decb04e18c5802d2373682e72c32e80c3b77fdc2c2e94c6516b2557bf0fea0e"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/tuberia.scalar",
+   "name": "tuberia.scalar",
+   "lang": "en",
+   "title": "Pipe head loss",
+   "category": "Hydraulics",
+   "author": "",
+   "version": "1",
+   "size": 1284,
+   "sha256": "8e53df3a0b69933dc31a70ad5f7596dd4e0c5552b88bab28c7d9a3a34f9109f1",
+   "images": [
+    {
+     "path": "modules/en/img/tuberia.bmp",
+     "name": "img/tuberia.bmp",
+     "size": 17878,
+     "sha256": "a986691b8b46ae6820c2f4cac414cbb878b0a17bf822f3d0d46fdba37114c43f"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/bomba.scalar",
+   "name": "bomba.scalar",
+   "lang": "en",
+   "title": "Pump: operating point and NPSH",
+   "category": "Hydraulics",
+   "author": "",
+   "version": "1",
+   "size": 1320,
+   "sha256": "76603b7050e3621731a65cb555f087a0bc9b64875d168e96dd357b79279a26a5",
+   "images": [
+    {
+     "path": "modules/en/img/bomba.bmp",
+     "name": "img/bomba.bmp",
+     "size": 24686,
+     "sha256": "659ba141a48a6b033fd811444090df14669ce2ef9f2b6993417c8ab389574673"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/venturi.scalar",
+   "name": "venturi.scalar",
+   "lang": "en",
+   "title": "Venturi meter",
+   "category": "Hydraulics",
+   "author": "",
+   "version": "1",
+   "size": 1050,
+   "sha256": "2911ead911d9181b18887aa69211a9a3d1fdb3661cdee1e5c7a0c79073f9a2b4",
+   "images": [
+    {
+     "path": "modules/en/img/venturi.bmp",
+     "name": "img/venturi.bmp",
+     "size": 21726,
+     "sha256": "b7ae77c68d62e2978110440deeee79a6410776711fcbf38913abe4a60c208fcc"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/curva_carretera.scalar",
+   "name": "curva_carretera.scalar",
+   "lang": "en",
+   "title": "Circular road curve",
+   "category": "Infrastructure",
+   "author": "",
+   "version": "1",
+   "size": 1443,
+   "sha256": "0fb7dcaa1ce1ad3ce91556f79cefee24c15d63f50cb81b05fbd3cf8cca3a743b",
+   "images": [
+    {
+     "path": "modules/en/img/curva.bmp",
+     "name": "img/curva.bmp",
+     "size": 23798,
+     "sha256": "c4b1444cf514d8cd0b9a118d442896af87043ab8ea62ec52f8e8aba51689b2a3"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/caudal_racional.scalar",
+   "name": "caudal_racional.scalar",
+   "lang": "en",
+   "title": "Flood peak flow (rational)",
+   "category": "Infrastructure",
+   "author": "",
+   "version": "1",
+   "size": 1206,
+   "sha256": "f58d61bec8d6db94cf09cf289242867f4ed4f76ad5813e3468e7b2ac3e3c5e6f",
+   "images": [
+    {
+     "path": "modules/en/img/cuenca.bmp",
+     "name": "img/cuenca.bmp",
+     "size": 22318,
+     "sha256": "77bde8289a87303ea3237469619b4925262e19258a513e419758d289583b35f7"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/zapata.scalar",
+   "name": "zapata.scalar",
+   "lang": "en",
+   "title": "Isolated footing",
+   "category": "Infrastructure",
+   "author": "",
+   "version": "1",
+   "size": 1549,
+   "sha256": "09fa54542e6298cf1e19a2b957a9e8e18998ebc32ab2aba78ce02eaf78361679",
+   "images": [
+    {
+     "path": "modules/en/img/zapata.bmp",
+     "name": "img/zapata.bmp",
+     "size": 23206,
+     "sha256": "56dd6ae060219d2579baa0ac3624af394c1ce88333d9a3b6df08b0016acc8572"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/viga_hormigon.scalar",
+   "name": "viga_hormigon.scalar",
+   "lang": "en",
+   "title": "Reinforced concrete beam",
+   "category": "Infrastructure",
+   "author": "",
+   "version": "1",
+   "size": 1623,
+   "sha256": "6d7e71ab836f49bb1fe4a311ad1307f5566b10cbed2271a3af12e3a67dc8cc66",
+   "images": [
+    {
+     "path": "modules/en/img/hormigon.bmp",
+     "name": "img/hormigon.bmp",
+     "size": 23798,
+     "sha256": "2e594b109d588ed3310ab5c1649e8784d1bc4cbebbc1dc0c0cc0ee0e6fd14b03"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/muro_contencion.scalar",
+   "name": "muro_contencion.scalar",
+   "lang": "en",
+   "title": "Retaining wall",
+   "category": "Infrastructure",
+   "author": "",
+   "version": "1",
+   "size": 1552,
+   "sha256": "1cd1b721219c8c56bacd9ca474c4a5615005dba54e907aa94eafed8af6e6a62f",
+   "images": [
+    {
+     "path": "modules/en/img/muro.bmp",
+     "name": "img/muro.bmp",
+     "size": 25278,
+     "sha256": "0ab1fe7e988b7db446b777d6a11583e8e55910c64428bab244719dec9f3c44e3"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/pandeo.scalar",
+   "name": "pandeo.scalar",
+   "lang": "en",
+   "title": "Column buckling",
+   "category": "Materials",
+   "author": "",
+   "version": "1",
+   "size": 1355,
+   "sha256": "09a31aebe17dc2a1245f2db4b1ff4c1f511fefd9fe59d87f4d30e15220730423",
+   "images": [
+    {
+     "path": "modules/en/img/columna.bmp",
+     "name": "img/columna.bmp",
+     "size": 24390,
+     "sha256": "2bf16e0999bccf9ca3c5b013fbc8f252b6d1641d3cde3bf9208979c798b4183b"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/circulo_mohr.scalar",
+   "name": "circulo_mohr.scalar",
+   "lang": "en",
+   "title": "Mohr's circle",
+   "category": "Materials",
+   "author": "",
+   "version": "1",
+   "size": 1222,
+   "sha256": "7676e5c4247510e99a71d8b8e7980b438957b812501223d062f1e3833a289310",
+   "images": [
+    {
+     "path": "modules/en/img/mohr.bmp",
+     "name": "img/mohr.bmp",
+     "size": 22318,
+     "sha256": "9d9d6ac11711822ef85230230df5cad9a9e4baabbf7a25603fcbf319d93c2708"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/ensayo_traccion.scalar",
+   "name": "ensayo_traccion.scalar",
+   "lang": "en",
+   "title": "Tensile test",
+   "category": "Materials",
+   "author": "",
+   "version": "1",
+   "size": 1402,
+   "sha256": "5b46d67ec81087c63cc11cb8e5c22ece8268a9e279f2931a0710bf82a220c9e5",
+   "images": [
+    {
+     "path": "modules/en/img/probeta.bmp",
+     "name": "img/probeta.bmp",
+     "size": 22318,
+     "sha256": "adc4984a7598816cb294cc12161f2087ee9facb3340f1c9bf9906ed52af5fb9e"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/dilatacion.scalar",
+   "name": "dilatacion.scalar",
+   "lang": "en",
+   "title": "Thermal expansion",
+   "category": "Materials",
+   "author": "",
+   "version": "1",
+   "size": 1152,
+   "sha256": "355c0be26b3b543ea097a580d6d12ea4b477997cfb07f5e295a1a8bd0527248e",
+   "images": [
+    {
+     "path": "modules/en/img/dilata.bmp",
+     "name": "img/dilata.bmp",
+     "size": 17878,
+     "sha256": "7ee005f389e288c151e66c3b557aa07706b6254533e4ce50aa43c6ce0d366a58"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/viga_puntual.scalar",
+   "name": "viga_puntual.scalar",
+   "lang": "en",
+   "title": "Beam with point load",
+   "category": "Mechanics",
+   "author": "",
+   "version": "1",
+   "size": 1384,
+   "sha256": "2d573e0c289bb2d942c63631e9e490e54921b7165aed87b4e2aa73590617659c",
+   "images": [
+    {
+     "path": "modules/en/img/viga.bmp",
+     "name": "img/viga.bmp",
+     "size": 22318,
+     "sha256": "10093b6865b718ee1945e20879ff23217746505491c8d9da359a01ee41ced8dd"
+    },
+    {
+     "path": "modules/en/img/seccion.bmp",
+     "name": "img/seccion.bmp",
+     "size": 19062,
+     "sha256": "4cf0cdca3d5e43477b03ff95c202d9020d6c9ad7fe78e0f3c3983591686eb09f"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/correa.scalar",
+   "name": "correa.scalar",
+   "lang": "en",
+   "title": "Belt drive",
+   "category": "Mechanics",
+   "author": "",
+   "version": "1",
+   "size": 1269,
+   "sha256": "53b8b1538cdf203f9dbfd08a7657aed3613ba0840de235a2cbd5ba76461da068",
+   "images": [
+    {
+     "path": "modules/en/img/correa.bmp",
+     "name": "img/correa.bmp",
+     "size": 22318,
+     "sha256": "22ce4c69f3925a1f8230026935fd033a3b9beba5dfee375a65a800002ddcc121"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/union_atornillada.scalar",
+   "name": "union_atornillada.scalar",
+   "lang": "en",
+   "title": "Bolted joint",
+   "category": "Mechanics",
+   "author": "",
+   "version": "1",
+   "size": 1147,
+   "sha256": "4993fa41299a9156c4bc193ef3abeced74a8e0f73b0c601da38ace6f96eb2e9e",
+   "images": [
+    {
+     "path": "modules/en/img/tornillo.bmp",
+     "name": "img/tornillo.bmp",
+     "size": 23798,
+     "sha256": "8fcb549ab84043964fd4272b225eef1267c0a3810652b6298031e698835f45d7"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/resorte_helicoidal.scalar",
+   "name": "resorte_helicoidal.scalar",
+   "lang": "en",
+   "title": "Helical compression spring",
+   "category": "Mechanics",
+   "author": "",
+   "version": "1",
+   "size": 1231,
+   "sha256": "140d5a6aac9cdb2c234b9b95056233d4ac7ca509f57a551141ccf3e19d7ebbcc",
+   "images": [
+    {
+     "path": "modules/en/img/helicoidal.bmp",
+     "name": "img/helicoidal.bmp",
+     "size": 22318,
+     "sha256": "ad1876182f7abb81413f9c1d63e2203a4e090b1a21eecf0ac545aa1ddc3714ec"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/arbol_torsion.scalar",
+   "name": "arbol_torsion.scalar",
+   "lang": "en",
+   "title": "Shaft in torsion",
+   "category": "Mechanics",
+   "author": "",
+   "version": "1",
+   "size": 1275,
+   "sha256": "4c911888685e306b7ffe38886069784f8e9c531a5414369b303a635f9899abe7",
+   "images": [
+    {
+     "path": "modules/en/img/torsion.bmp",
+     "name": "img/torsion.bmp",
+     "size": 19358,
+     "sha256": "5458c11a922923fe4e7bfafd399342d62f4eb790f07beec03c59afe683b803fc"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/engranajes.scalar",
+   "name": "engranajes.scalar",
+   "lang": "en",
+   "title": "Spur gears",
+   "category": "Mechanics",
+   "author": "",
+   "version": "1",
+   "size": 1395,
+   "sha256": "33f98eedf5818582be5ff2b197eea9d642a2f47776876308f9cd465f8d03c7dc",
+   "images": [
+    {
+     "path": "modules/en/img/engrane.bmp",
+     "name": "img/engrane.bmp",
+     "size": 24686,
+     "sha256": "046bb0e1b3bbb41ee4d45e8f456c6aba2aa0df9db23e95bc5e92468b20391788"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/ortodromica.scalar",
+   "name": "ortodromica.scalar",
+   "lang": "en",
+   "title": "Great circle and rhumb line",
+   "category": "Navigation and aviation",
+   "author": "",
+   "version": "1",
+   "size": 1925,
+   "sha256": "47c5bce086aed891d77bd699d90b809166541c55b672a09d3aa82bc591250e1e",
+   "images": [
+    {
+     "path": "modules/en/img/globo.bmp",
+     "name": "img/globo.bmp",
+     "size": 23798,
+     "sha256": "ebc22964c8146cfd790915bfafcaaa27548d815b3c267fb2302f6f4fcf543760"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/ala_avion.scalar",
+   "name": "ala_avion.scalar",
+   "lang": "en",
+   "title": "Lift and aircraft performance",
+   "category": "Navigation and aviation",
+   "author": "",
+   "version": "1",
+   "size": 1437,
+   "sha256": "b0c47ad4aff2d4537b8ea92849b13ad72fb1d75717fb15edafbd7ef3124b71ee",
+   "images": [
+    {
+     "path": "modules/en/img/ala.bmp",
+     "name": "img/ala.bmp",
+     "size": 20838,
+     "sha256": "81652424396759a89758ec7ad1695f543596e41f81bb029985b5497dbb8fb511"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/atmosfera.scalar",
+   "name": "atmosfera.scalar",
+   "lang": "en",
+   "title": "Standard atmosphere (ISA)",
+   "category": "Navigation and aviation",
+   "author": "",
+   "version": "1",
+   "size": 1461,
+   "sha256": "fc76fb965ae87fe2a6d8d8b9d958d9560108a76d3d6e5d0900effba2af176583",
+   "images": [
+    {
+     "path": "modules/en/img/atmos.bmp",
+     "name": "img/atmos.bmp",
+     "size": 23798,
+     "sha256": "1fe532cd5af6bf1821979ddb68ed9d499b0b4b6bbbbe965a5b8fb259abd66717"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/triangulo_viento.scalar",
+   "name": "triangulo_viento.scalar",
+   "lang": "en",
+   "title": "Wind triangle",
+   "category": "Navigation and aviation",
+   "author": "",
+   "version": "1",
+   "size": 1297,
+   "sha256": "0f8b5e2a0067e3db7d8d7bb7115a93b75ee4ca61535b1bf7002a5daf2d4178d1",
+   "images": [
+    {
+     "path": "modules/en/img/viento.bmp",
+     "name": "img/viento.bmp",
+     "size": 22318,
+     "sha256": "cc736b5349002be268d377900bc1cf012315993ca69e03f2cd13bb58b857db26"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/subred_ipv4.scalar",
+   "name": "subred_ipv4.scalar",
+   "lang": "en",
+   "title": "IPv4 subnets",
+   "category": "Networks",
+   "author": "",
+   "version": "1",
+   "size": 1925,
+   "sha256": "06ebf43f4e41d8ed70af3074dd15273c7414865b3875f9c7da5b31e8c92c2b1f",
+   "images": [
+    {
+     "path": "modules/en/img/subred.bmp",
+     "name": "img/subred.bmp",
+     "size": 19358,
+     "sha256": "bbf09646345b7f689108330db7be7b608b7f43bd12541e5d3ad2c09d68cae0c1"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/ipv6_plan.scalar",
+   "name": "ipv6_plan.scalar",
+   "lang": "en",
+   "title": "IPv6 addressing plan",
+   "category": "Networks",
+   "author": "",
+   "version": "1",
+   "size": 1121,
+   "sha256": "2ce40ea44c7a946253fd7301a9da15f8a66bf43a2591d44744c7afee5149f737",
+   "images": [
+    {
+     "path": "modules/en/img/subred.bmp",
+     "name": "img/subred.bmp",
+     "size": 19358,
+     "sha256": "bbf09646345b7f689108330db7be7b608b7f43bd12541e5d3ad2c09d68cae0c1"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/latencia_tcp.scalar",
+   "name": "latencia_tcp.scalar",
+   "lang": "en",
+   "title": "Network latency and throughput",
+   "category": "Networks",
+   "author": "",
+   "version": "1",
+   "size": 1392,
+   "sha256": "2817a4282964bab8b3be43e9f2a3f0c412cc1a75decc763836091b0b1c32873c",
+   "images": [
+    {
+     "path": "modules/en/img/latencia.bmp",
+     "name": "img/latencia.bmp",
+     "size": 22318,
+     "sha256": "64ecb5fafabbcdadcbafcafb7ffaeee80cc9197c4ce17a50abe24e50cfcfecd5"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/erlang.scalar",
+   "name": "erlang.scalar",
+   "lang": "en",
+   "title": "Traffic: Erlang B and C",
+   "category": "Networks",
+   "author": "",
+   "version": "1",
+   "size": 1245,
+   "sha256": "5624255d9604ecb4e833d9fa4c2a2303e3340461f095390bf92d69d09f694a79",
+   "images": [
+    {
+     "path": "modules/en/img/colas.bmp",
+     "name": "img/colas.bmp",
+     "size": 17878,
+     "sha256": "63dc28e93f5165bca5286541b2553391a49c9aaf0f939e9c11113d33f062f233"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/doppler.scalar",
+   "name": "doppler.scalar",
+   "lang": "en",
+   "title": "Doppler effect",
+   "category": "Optics and acoustics",
+   "author": "",
+   "version": "1",
+   "size": 1227,
+   "sha256": "ce9839a3184361606ae3b269ba4c987c1aa87fbfafb4bbf7e6757cd6d9dca9da",
+   "images": [
+    {
+     "path": "modules/en/img/doppler.bmp",
+     "name": "img/doppler.bmp",
+     "size": 19358,
+     "sha256": "e1ab7aba928de014ed821bef605b6f97a9d2af85d04a37fe2dfb0183bf8fbca0"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/haz_laser.scalar",
+   "name": "haz_laser.scalar",
+   "lang": "en",
+   "title": "Gaussian laser beam",
+   "category": "Optics and acoustics",
+   "author": "",
+   "version": "1",
+   "size": 1222,
+   "sha256": "d41e35971f895be386cc1a6f5d11916b34530825e5470579e4fd676c881b2fd7",
+   "images": [
+    {
+     "path": "modules/en/img/haz.bmp",
+     "name": "img/haz.bmp",
+     "size": 17878,
+     "sha256": "f05b9795dc409e2bff32609898decfa52aaf5bb5e9ad4be1f49dbdeac8e68e7a"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/reverberacion.scalar",
+   "name": "reverberacion.scalar",
+   "lang": "en",
+   "title": "Room reverberation",
+   "category": "Optics and acoustics",
+   "author": "",
+   "version": "1",
+   "size": 1317,
+   "sha256": "d981f7e8213952813dbfd3da93a306ce4e55c3844753e9370ab3ba60e2905e22",
+   "images": [
+    {
+     "path": "modules/en/img/sala.bmp",
+     "name": "img/sala.bmp",
+     "size": 22318,
+     "sha256": "8e81a6ef953cb28128bebb2fb6760fe5760875600abd390ae1ec522ed7dc3648"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/difraccion.scalar",
+   "name": "difraccion.scalar",
+   "lang": "en",
+   "title": "Slits and diffraction grating",
+   "category": "Optics and acoustics",
+   "author": "",
+   "version": "1",
+   "size": 1149,
+   "sha256": "65adf128ecf000e81dcc84ce9e64e512e52b8eeb6d3dd89c5e3e65b5de5d6331",
+   "images": [
+    {
+     "path": "modules/en/img/rendija.bmp",
+     "name": "img/rendija.bmp",
+     "size": 22318,
+     "sha256": "a6d48b1a04305d3bee15aad50171f528ed135e56018034a08954192557b232fe"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/nivel_sonoro.scalar",
+   "name": "nivel_sonoro.scalar",
+   "lang": "en",
+   "title": "Sound level and exposure",
+   "category": "Optics and acoustics",
+   "author": "",
+   "version": "1",
+   "size": 1307,
+   "sha256": "f9bab065a048aebaec5ba7ddb2afe7968a28abd2fc474da9e94810e80b75c3e6",
+   "images": [
+    {
+     "path": "modules/en/img/sonido.bmp",
+     "name": "img/sonido.bmp",
+     "size": 19358,
+     "sha256": "5ea08c732249b1572ddaeff09f86bb98558dd430890d2b62ac552f907c989ba0"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/plano_inclinado.scalar",
+   "name": "plano_inclinado.scalar",
+   "lang": "en",
+   "title": "Inclined plane with friction",
+   "category": "Physics",
+   "author": "",
+   "version": "1",
+   "size": 1288,
+   "sha256": "af8dfdf90348c8eca074b8bdcb37dbe3e57270afb41f5f26a0693ddff15f43aa",
+   "images": [
+    {
+     "path": "modules/en/img/plano.bmp",
+     "name": "img/plano.bmp",
+     "size": 22318,
+     "sha256": "a05634ce946d358cbcc0bbb05fd73b8c59d2a5457f359e9e9504002988c3f3fe"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/oscilador.scalar",
+   "name": "oscilador.scalar",
+   "lang": "en",
+   "title": "Mass-spring oscillator",
+   "category": "Physics",
+   "author": "",
+   "version": "1",
+   "size": 1287,
+   "sha256": "7c3ce571e57cbc9dde16c42c9ce252fde286e99a2ddb35dcf5b726bc6781945d",
+   "images": [
+    {
+     "path": "modules/en/img/muelle.bmp",
+     "name": "img/muelle.bmp",
+     "size": 19358,
+     "sha256": "0f33cdc2848e710c70c1a8146223d208a01f066bf1a26327872917cefe961ff7"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/tiro_parabolico.scalar",
+   "name": "tiro_parabolico.scalar",
+   "lang": "en",
+   "title": "Projectile motion",
+   "category": "Physics",
+   "author": "",
+   "version": "1",
+   "size": 1114,
+   "sha256": "70b7935b54c236f2eb6c75bdb5f340a6688085ce16f8652f2f91a0ab418b65f0",
+   "images": [
+    {
+     "path": "modules/en/img/tiro.bmp",
+     "name": "img/tiro.bmp",
+     "size": 23502,
+     "sha256": "4f4c5e713c6b44d284eca33f20033d30b6e2cdcca1b9afa5ea2b114661c48b9f"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/refraccion.scalar",
+   "name": "refraccion.scalar",
+   "lang": "en",
+   "title": "Refraction of light",
+   "category": "Physics",
+   "author": "",
+   "version": "1",
+   "size": 1096,
+   "sha256": "ede4b656f7e16d098292b2d62828361dc65d46d52e1b1a342fa12b9f4debad15",
+   "images": [
+    {
+     "path": "modules/en/img/snell.bmp",
+     "name": "img/snell.bmp",
+     "size": 22318,
+     "sha256": "801fe5857a3fb924cb592258a9388797591192d911ff9dbf12085f66ea42e6ee"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/pendulo.scalar",
+   "name": "pendulo.scalar",
+   "lang": "en",
+   "title": "Simple pendulum",
+   "category": "Physics",
+   "author": "",
+   "version": "1",
+   "size": 911,
+   "sha256": "d3809d22da74bbb305aa9a228c6255b94fb50358c9088d09816ed7b2dace8d4e",
+   "images": [
+    {
+     "path": "modules/en/img/pendulo.bmp",
+     "name": "img/pendulo.bmp",
+     "size": 22318,
+     "sha256": "3ac410b8ae96ff193edf2c5938f1477b8a63086120f86cc883ad9734d9e44c3f"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/lente_delgada.scalar",
+   "name": "lente_delgada.scalar",
+   "lang": "en",
+   "title": "Thin lens",
+   "category": "Physics",
+   "author": "",
+   "version": "1",
+   "size": 870,
+   "sha256": "5a2dd668e56a5e5bdc67b2c73907e5822c305d9bbe80963bda7ceded9cb9f8cf",
+   "images": [
+    {
+     "path": "modules/en/img/lente.bmp",
+     "name": "img/lente.bmp",
+     "size": 22318,
+     "sha256": "b984dbdbac263040374c0de1792881e872a9d5e4922b391f3f46bfd7545808ca"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/compresor_deposito.scalar",
+   "name": "compresor_deposito.scalar",
+   "lang": "en",
+   "title": "Compressor and air receiver",
+   "category": "Pneumatics",
+   "author": "",
+   "version": "1",
+   "size": 1344,
+   "sha256": "3858bd841dfb9f414edc83593985360196d00fa0f4c6d8f8aab3e33853b19e7e",
+   "images": [
+    {
+     "path": "modules/en/img/compresor.bmp",
+     "name": "img/compresor.bmp",
+     "size": 20838,
+     "sha256": "b2082ec03e574472dbeb137e1fa37d6f2f0a5ce02cb33cd149d8b78e74553f0c"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/cilindro_neumatico.scalar",
+   "name": "cilindro_neumatico.scalar",
+   "lang": "en",
+   "title": "Pneumatic cylinder",
+   "category": "Pneumatics",
+   "author": "",
+   "version": "1",
+   "size": 1474,
+   "sha256": "73abf5e064fa8dee456839e80c0b95487e7d90609ea9b9bbb566f6542319ba5a",
+   "images": [
+    {
+     "path": "modules/en/img/cilindro.bmp",
+     "name": "img/cilindro.bmp",
+     "size": 22318,
+     "sha256": "52250ab070afbf37e90f8f1836b3860cbde42ecc46ce00e8207144124da697d6"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/caudal_valvula.scalar",
+   "name": "caudal_valvula.scalar",
+   "lang": "en",
+   "title": "Pneumatic valve flow",
+   "category": "Pneumatics",
+   "author": "",
+   "version": "1",
+   "size": 1219,
+   "sha256": "b703be682807139bed680ad8e5a6c260dec2f46e07cbc7e8fbfe72efa1eb549e",
+   "images": [
+    {
+     "path": "modules/en/img/valvula.bmp",
+     "name": "img/valvula.bmp",
+     "size": 17878,
+     "sha256": "344a987cc9e12b64a8b5b9a0e7011a5c0338596224073e1c2e3dd2dd54349d35"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/ventosa.scalar",
+   "name": "ventosa.scalar",
+   "lang": "en",
+   "title": "Vacuum suction cups",
+   "category": "Pneumatics",
+   "author": "",
+   "version": "1",
+   "size": 1122,
+   "sha256": "c99d2bc1d0502d78a9f2817bc3bd45e22ed40254928785dd90c6573405efcb82",
+   "images": [
+    {
+     "path": "modules/en/img/ventosa.bmp",
+     "name": "img/ventosa.bmp",
+     "size": 20838,
+     "sha256": "ee2513bde657b0e6d9600669731cad8c129f48e475af0a863d6d1bdcdc9c4f2c"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/brazo_directa.scalar",
+   "name": "brazo_directa.scalar",
+   "lang": "en",
+   "title": "2R arm: forward kinematics",
+   "category": "Robotics",
+   "author": "",
+   "version": "1",
+   "size": 1341,
+   "sha256": "76b4493424dd82284b58ff3c23e48cdc10a267295780fbcc37b2b6213099aa71",
+   "images": [
+    {
+     "path": "modules/en/img/brazo.bmp",
+     "name": "img/brazo.bmp",
+     "size": 24686,
+     "sha256": "1f2049f119aa391d8bb346f0ac6f4ddabdad5ba665f5041b7ae22920f0eb47a4"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/brazo_inversa.scalar",
+   "name": "brazo_inversa.scalar",
+   "lang": "en",
+   "title": "2R arm: inverse kinematics",
+   "category": "Robotics",
+   "author": "",
+   "version": "1",
+   "size": 1160,
+   "sha256": "72794ed06a6118d1330747122271b52137bf7c19f702868346e226379a29df32",
+   "images": [
+    {
+     "path": "modules/en/img/brazo.bmp",
+     "name": "img/brazo.bmp",
+     "size": 24686,
+     "sha256": "1f2049f119aa391d8bb346f0ac6f4ddabdad5ba665f5041b7ae22920f0eb47a4"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/robot_diferencial.scalar",
+   "name": "robot_diferencial.scalar",
+   "lang": "en",
+   "title": "Differential-drive robot",
+   "category": "Robotics",
+   "author": "",
+   "version": "1",
+   "size": 1221,
+   "sha256": "1dd34719b316cf9dfe5e8250d0d950a75a6ae3299ff3c58135c107b5b221e9d7",
+   "images": [
+    {
+     "path": "modules/en/img/diferencial.bmp",
+     "name": "img/diferencial.bmp",
+     "size": 23798,
+     "sha256": "7b76248ed03e84d131a2af527f8f4cf6736f9a23a7692573245b464c8fa1a6b8"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/seleccion_servo.scalar",
+   "name": "seleccion_servo.scalar",
+   "lang": "en",
+   "title": "Motor and gearbox selection",
+   "category": "Robotics",
+   "author": "",
+   "version": "1",
+   "size": 1211,
+   "sha256": "cad0c5161e9cfb1dbbf5dc0bb39909e3e3941da8a483bf282100bea8c3cf127c",
+   "images": [
+    {
+     "path": "modules/en/img/servo.bmp",
+     "name": "img/servo.bmp",
+     "size": 22318,
+     "sha256": "6004f0a57d6e63ccb542d98e949b3b7113bc5c17536d0d9bf3fcdd42ada18c57"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/control_pid.scalar",
+   "name": "control_pid.scalar",
+   "lang": "en",
+   "title": "PID position control",
+   "category": "Robotics",
+   "author": "",
+   "version": "1",
+   "size": 1204,
+   "sha256": "bf2acf6b448883f0b165d46509e632b0049a07122d22bc7f45c6dbdb4365850e",
+   "images": [
+    {
+     "path": "modules/en/img/lazo.bmp",
+     "name": "img/lazo.bmp",
+     "size": 17582,
+     "sha256": "080c21f24cafa4b49392ae90ce562e7b0f128bc3b740ce09054f5236737a4924"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/filtro_fir.scalar",
+   "name": "filtro_fir.scalar",
+   "lang": "en",
+   "title": "11-tap FIR filter",
+   "category": "Signals",
+   "author": "",
+   "version": "1",
+   "size": 1607,
+   "sha256": "4e560463debc043830feef0db06771807ee124ad2715c0db7bf11bb4d4c936d6",
+   "images": [
+    {
+     "path": "modules/en/img/retardos.bmp",
+     "name": "img/retardos.bmp",
+     "size": 19358,
+     "sha256": "a5e2751f6da70a4daecdeccbc7b348605389fd9817e12cefebc66ce2cd8b65b7"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/filtro_iir.scalar",
+   "name": "filtro_iir.scalar",
+   "lang": "en",
+   "title": "Biquad IIR filter",
+   "category": "Signals",
+   "author": "",
+   "version": "1",
+   "size": 1453,
+   "sha256": "58329b3765742ffed149c20455f78ce81337028fb6fd3de18faa971d814ff7ae",
+   "images": [
+    {
+     "path": "modules/en/img/biquad.bmp",
+     "name": "img/biquad.bmp",
+     "size": 22318,
+     "sha256": "f27b9caccb6fdb51c87d82e1b209df123da0936518f088e746b615036f2890b1"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/muestreo.scalar",
+   "name": "muestreo.scalar",
+   "lang": "en",
+   "title": "Sampling, aliasing and quantization",
+   "category": "Signals",
+   "author": "",
+   "version": "1",
+   "size": 1484,
+   "sha256": "6c0c8efe20f20ca4e882ae8788e65f5de9b24d0b4e1e01cd9977ec449b945f68",
+   "images": [
+    {
+     "path": "modules/en/img/muestreo.bmp",
+     "name": "img/muestreo.bmp",
+     "size": 19358,
+     "sha256": "d3a0af335271418ac783286deb5fe1ceafff2f76ff058cfb4b380efbb877009e"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/fft_espectro.scalar",
+   "name": "fft_espectro.scalar",
+   "lang": "en",
+   "title": "Spectrum (FFT) and windows",
+   "category": "Signals",
+   "author": "",
+   "version": "1",
+   "size": 1675,
+   "sha256": "fc2527038d1009c415a6b4c49f9bed879afda92ceba92ed03c316cbfbfef1e87",
+   "images": [
+    {
+     "path": "modules/en/img/espectro.bmp",
+     "name": "img/espectro.bmp",
+     "size": 20838,
+     "sha256": "7b2265f531a07d7d516ccd63206239d5b1f916d3a69cb363d01d09f13091fbcf"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/intervalo_confianza.scalar",
+   "name": "intervalo_confianza.scalar",
+   "lang": "en",
+   "title": "Confidence intervals",
+   "category": "Statistics and quality",
+   "author": "",
+   "version": "1",
+   "size": 1663,
+   "sha256": "5c72fcc01e55918dcf4db9bb8f14a718048c2b1a009d857ea75073d3b0eb9a2c",
+   "images": [
+    {
+     "path": "modules/en/img/campana.bmp",
+     "name": "img/campana.bmp",
+     "size": 20838,
+     "sha256": "e69acc5064123546fde4d0ca3883366fcf4cb23edf7d32ec65ed4a85989eea0a"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/normal.scalar",
+   "name": "normal.scalar",
+   "lang": "en",
+   "title": "Normal distribution",
+   "category": "Statistics and quality",
+   "author": "",
+   "version": "1",
+   "size": 1232,
+   "sha256": "0ca24f2298f20953f2dbc0e86fd849f725656465795270165159398e522e7b6b",
+   "images": [
+    {
+     "path": "modules/en/img/campana.bmp",
+     "name": "img/campana.bmp",
+     "size": 20838,
+     "sha256": "e69acc5064123546fde4d0ca3883366fcf4cb23edf7d32ec65ed4a85989eea0a"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/control_procesos.scalar",
+   "name": "control_procesos.scalar",
+   "lang": "en",
+   "title": "Process control (Cp and charts)",
+   "category": "Statistics and quality",
+   "author": "",
+   "version": "1",
+   "size": 1739,
+   "sha256": "2c44a1a7f926e492292e60322a78d20bc61cf8dff2658810363d15b397d863ad",
+   "images": [
+    {
+     "path": "modules/en/img/carta.bmp",
+     "name": "img/carta.bmp",
+     "size": 20838,
+     "sha256": "76ddb5a353832a7db0ad4dd4727e5007785b12b1b5cebee251424ac933f7b251"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/contraste_medias.scalar",
+   "name": "contraste_medias.scalar",
+   "lang": "en",
+   "title": "Two-sample mean test",
+   "category": "Statistics and quality",
+   "author": "",
+   "version": "1",
+   "size": 1869,
+   "sha256": "8ac1a82238d10abe86f2db9f48ed0bf0015ddd28e2646aef26d4df9de1c1586c",
+   "images": [
+    {
+     "path": "modules/en/img/dosmedias.bmp",
+     "name": "img/dosmedias.bmp",
+     "size": 20838,
+     "sha256": "119f592678872db8ac1a0b297a59145556ed35231eb20a1d35c8264a227ed3c2"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/weibull.scalar",
+   "name": "weibull.scalar",
+   "lang": "en",
+   "title": "Weibull reliability",
+   "category": "Statistics and quality",
+   "author": "",
+   "version": "1",
+   "size": 1776,
+   "sha256": "087e50f7649e9cce98cd564165b21bc521504ca4ee2d827b5eb2c2e0832f739a",
+   "images": [
+    {
+     "path": "modules/en/img/banera.bmp",
+     "name": "img/banera.bmp",
+     "size": 20838,
+     "sha256": "12b7aa6675b2f6826917503b1b8da8c9211c79d6cc8723323cfcd14ce80eba73"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/area_coordenadas.scalar",
+   "name": "area_coordenadas.scalar",
+   "lang": "en",
+   "title": "Area from coordinates",
+   "category": "Surveying and geodesy",
+   "author": "",
+   "version": "1",
+   "size": 1629,
+   "sha256": "e2cb2f4ac233e0a35ea9c420121c534d046116c83e44ff0f306d133da3f63af8",
+   "images": [
+    {
+     "path": "modules/en/img/parcela.bmp",
+     "name": "img/parcela.bmp",
+     "size": 23798,
+     "sha256": "f09a457f56f7b86f0eb66b73af7c75e7a5142f34252e250a161e38a065e7fe2a"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/nivelacion.scalar",
+   "name": "nivelacion.scalar",
+   "lang": "en",
+   "title": "Differential levelling",
+   "category": "Surveying and geodesy",
+   "author": "",
+   "version": "1",
+   "size": 1450,
+   "sha256": "0554ce6a2be1b85e62864d536267ce021d8148d64a9803d9ae437176c73d61ed",
+   "images": [
+    {
+     "path": "modules/en/img/nivela.bmp",
+     "name": "img/nivela.bmp",
+     "size": 21726,
+     "sha256": "5771d16cd9e60300a33851e9df004ed9ef7d84d3715ee39bb0f88340aab08490"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/utm.scalar",
+   "name": "utm.scalar",
+   "lang": "en",
+   "title": "UTM coordinates (WGS84)",
+   "category": "Surveying and geodesy",
+   "author": "",
+   "version": "1",
+   "size": 1831,
+   "sha256": "1dbfb5d95b71b672ecbf82d490ba479283c5a8f39064647bfc906d591c96fb6c",
+   "images": [
+    {
+     "path": "modules/en/img/huso.bmp",
+     "name": "img/huso.bmp",
+     "size": 23798,
+     "sha256": "02b24bbf86cb1e9241e5c5aaede0f00c8d8db51d6aac9729bb2dbbc328913b81"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/ciclo_carnot.scalar",
+   "name": "ciclo_carnot.scalar",
+   "lang": "en",
+   "title": "Carnot cycle",
+   "category": "Thermal engineering",
+   "author": "",
+   "version": "1",
+   "size": 1299,
+   "sha256": "aca73849e860c32853993da8ce59472269b02798507c8cf03bbc5d04d36402b9",
+   "images": [
+    {
+     "path": "modules/en/img/carnot.bmp",
+     "name": "img/carnot.bmp",
+     "size": 23798,
+     "sha256": "616137e8d3cb1a25016b4e797e909c4289d00490357eb70e36464a072dc92b0d"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/intercambiador.scalar",
+   "name": "intercambiador.scalar",
+   "lang": "en",
+   "title": "Heat exchanger",
+   "category": "Thermal engineering",
+   "author": "",
+   "version": "1",
+   "size": 1361,
+   "sha256": "c463691e6ababb398d02bc876c350231eb9942507a6731ca5d97701fb742bb67",
+   "images": [
+    {
+     "path": "modules/en/img/intercambiador.bmp",
+     "name": "img/intercambiador.bmp",
+     "size": 22318,
+     "sha256": "3973564a56a469554672802d0d2fbbd8577924c0604013140b6dc5003f4793a6"
+    }
+   ]
+  },
+  {
+   "path": "modules/en/pared_calor.scalar",
+   "name": "pared_calor.scalar",
+   "lang": "en",
+   "title": "Multilayer wall (heat)",
+   "category": "Thermal engineering",
+   "author": "",
+   "version": "1",
+   "size": 1503,
+   "sha256": "458fc399dd93f868f07292793f2962ede42abe7139cd2d4930da8b3b72a708a6",
+   "images": [
+    {
+     "path": "modules/en/img/pared.bmp",
+     "name": "img/pared.bmp",
+     "size": 21726,
+     "sha256": "53f0c2db7bfc5f1e77332d86152de34217ebc8efd32da52a67e985b3134f2185"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/carta_smith.scalar",
+   "name": "carta_smith.scalar",
+   "lang": "es",
+   "title": "Carta de Smith y red en L",
+   "category": "Antenas y RF",
+   "author": "",
+   "version": "1",
+   "size": 1723,
+   "sha256": "867a2007485356c31baadfe7208701d97aebc2ddc785f7d0f8e2a6cd3182e471",
+   "images": [
+    {
+     "path": "modules/es/img/smith.bmp",
+     "name": "img/smith.bmp",
+     "size": 26166,
+     "sha256": "d37563f9da1fd8d1d5b6e7d984db62b5dbfb67cd827fe0abcf5f7b101f90e895"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/antena_yagi.scalar",
+   "name": "antena_yagi.scalar",
+   "lang": "es",
+   "title": "Dipolo y Yagi-Uda",
+   "category": "Antenas y RF",
+   "author": "",
+   "version": "1",
+   "size": 1614,
+   "sha256": "55070b6e85630692af07ceea44e9b29a6d28553dbc59a1a0af5c2a150698311d",
+   "images": [
+    {
+     "path": "modules/es/img/yagi.bmp",
+     "name": "img/yagi.bmp",
+     "size": 22318,
+     "sha256": "45b16b35da1b42a3978856d0af1c4ddb8311408b07b851f17646cdda7b9a1b18"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/linea_transmision.scalar",
+   "name": "linea_transmision.scalar",
+   "lang": "es",
+   "title": "Línea de transmisión y ROE",
+   "category": "Antenas y RF",
+   "author": "",
+   "version": "1",
+   "size": 1713,
+   "sha256": "5a19537ba0b53e090ac59254bf734e95fd6414b826037f2bdce33efe3fe63e34",
+   "images": [
+    {
+     "path": "modules/es/img/lineatx.bmp",
+     "name": "img/lineatx.bmp",
+     "size": 20838,
+     "sha256": "114e04e786f69e3d7c571c03d2a1d5165517af52e4568ba9128ac90a8c4d50b1"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/microtira.scalar",
+   "name": "microtira.scalar",
+   "lang": "es",
+   "title": "Línea microstrip",
+   "category": "Antenas y RF",
+   "author": "",
+   "version": "1",
+   "size": 1566,
+   "sha256": "2fc04ac696220d2cfafd619ae2f4535a2357b96d025f0995bdef5cc8ab75c4d0",
+   "images": [
+    {
+     "path": "modules/es/img/microtira.bmp",
+     "name": "img/microtira.bmp",
+     "size": 16398,
+     "sha256": "be230479f6a11fc81cfec71acd882d093ffbaef58ec5ffff1d203911f69735da"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/cohete.scalar",
+   "name": "cohete.scalar",
+   "lang": "es",
+   "title": "Cohete (Tsiolkovsky)",
+   "category": "Astronomía",
+   "author": "",
+   "version": "1",
+   "size": 1809,
+   "sha256": "fc6d303b2b9b25122bc248e5f7eff4cf3bee2d2d67c409f2845983642bf162f4",
+   "images": [
+    {
+     "path": "modules/es/img/cohete.bmp",
+     "name": "img/cohete.bmp",
+     "size": 23798,
+     "sha256": "e21d5111d6fb1b16b95cebab2544449f2665cb0ba4a8d4b6636770ca39860016"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/hohmann.scalar",
+   "name": "hohmann.scalar",
+   "lang": "es",
+   "title": "Transferencia de Hohmann",
+   "category": "Astronomía",
+   "author": "",
+   "version": "1",
+   "size": 1713,
+   "sha256": "8e34586fd19230fef0d454ce505e97db2d9aa034a47a35e136e9fc1936cb138e",
+   "images": [
+    {
+     "path": "modules/es/img/transfer.bmp",
+     "name": "img/transfer.bmp",
+     "size": 25278,
+     "sha256": "78b98359cfa783ba2442d89529cb43d2ecca9cdba77eb76a06774d1dab3cbad5"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/kepler.scalar",
+   "name": "kepler.scalar",
+   "lang": "es",
+   "title": "Órbita kepleriana",
+   "category": "Astronomía",
+   "author": "",
+   "version": "1",
+   "size": 1760,
+   "sha256": "b0083d5cc16e11393e7fed43fe2f7ad8d64c61f9a68d863aca3a542716b092b2",
+   "images": [
+    {
+     "path": "modules/es/img/elipse.bmp",
+     "name": "img/elipse.bmp",
+     "size": 23798,
+     "sha256": "4f6437e8f11fe65c998026688b56433a58d357356e9267535eb3626d5ca8cb90"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/bode_nyquist.scalar",
+   "name": "bode_nyquist.scalar",
+   "lang": "es",
+   "title": "Bode, Nyquist y márgenes",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 1512,
+   "sha256": "f028b5003a99ea850ebc12fd399b74c5ac2de3f44e8ebeb6599de020d8e62897",
+   "images": [
+    {
+     "path": "modules/es/img/bode.bmp",
+     "name": "img/bode.bmp",
+     "size": 24390,
+     "sha256": "4e3d489299113a83f66cdf8d20e04052c4d611f0880dad8ebb5bf373b6bfa8f7"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/control_nivel.scalar",
+   "name": "control_nivel.scalar",
+   "lang": "es",
+   "title": "Control de nivel de un depósito",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 1457,
+   "sha256": "4c046f1ddf4b16d89f93521623c1518727245fc40f5a1f2da98b685d1d1cf3be",
+   "images": [
+    {
+     "path": "modules/es/img/nivel.bmp",
+     "name": "img/nivel.bmp",
+     "size": 23798,
+     "sha256": "2d3c419d9e76ad4c66973fe653cc9672c2634b59fe00b647add15b441fb74448"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/control_predictivo.scalar",
+   "name": "control_predictivo.scalar",
+   "lang": "es",
+   "title": "Control predictivo (MPC)",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 2013,
+   "sha256": "ce59953b64bdfc04975c4a140a95469fb4f5ba8252f9728208a113df76dc98d8",
+   "images": [
+    {
+     "path": "modules/es/img/mpc.bmp",
+     "name": "img/mpc.bmp",
+     "size": 23798,
+     "sha256": "644ddc0096349d8d74e9573d26a966fc0cdc721c5a2c390bdfc31f0d0191d83b"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/termostato.scalar",
+   "name": "termostato.scalar",
+   "lang": "es",
+   "title": "Control todo-nada (termostato)",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 1400,
+   "sha256": "d132f9bc15f346b6e1127417a98c4fdf6253d4f88a0f1f63da29348ec0cfbc25",
+   "images": [
+    {
+     "path": "modules/es/img/termostato.bmp",
+     "name": "img/termostato.bmp",
+     "size": 22318,
+     "sha256": "42caaf73f8c2de82d17c2d8e26cb38860492a930dfcaab7abca0739a7adef854"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/espacio_estados.scalar",
+   "name": "espacio_estados.scalar",
+   "lang": "es",
+   "title": "Espacio de estados y observador",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 1441,
+   "sha256": "4dc66049d27c2fd1b1d632473a3a1ea7236bafeefd90246a233bb98353a5ec9f",
+   "images": [
+    {
+     "path": "modules/es/img/lazo.bmp",
+     "name": "img/lazo.bmp",
+     "size": 17582,
+     "sha256": "080c21f24cafa4b49392ae90ce562e7b0f128bc3b740ce09054f5236737a4924"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/filtro_kalman.scalar",
+   "name": "filtro_kalman.scalar",
+   "lang": "es",
+   "title": "Filtro de Kalman",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 1411,
+   "sha256": "21441f5d9b827b9b2c355ccfb44a857e074c82314fb3c0b1b3f4029087a926fc",
+   "images": [
+    {
+     "path": "modules/es/img/filtro.bmp",
+     "name": "img/filtro.bmp",
+     "size": 20838,
+     "sha256": "a3b0f82f150e9f832f79efb3b482ff378cf96cb95c348a3399076c2cd4ae3647"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/lugar_raices.scalar",
+   "name": "lugar_raices.scalar",
+   "lang": "es",
+   "title": "Lugar de las raíces",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 1506,
+   "sha256": "aba001666c4ea4954f5a9c85a8906494ed000bcb44b888e249c9b845a8a13dce",
+   "images": [
+    {
+     "path": "modules/es/img/polos.bmp",
+     "name": "img/polos.bmp",
+     "size": 23798,
+     "sha256": "2faee1a37455f26479ed8cec86140488ca5404f6af7bf165cf28ae9785689490"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/pendulo_invertido.scalar",
+   "name": "pendulo_invertido.scalar",
+   "lang": "es",
+   "title": "Péndulo invertido",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 1288,
+   "sha256": "77e4e0576b1039e09e8f0ab4be41b25d55c82961c15c19277ae76d1d6c97e38e",
+   "images": [
+    {
+     "path": "modules/es/img/invertido.bmp",
+     "name": "img/invertido.bmp",
+     "size": 23798,
+     "sha256": "af49294cb9ea564882615beec1783db70b154d89361d8e187603821ca072340c"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/respuesta_escalon.scalar",
+   "name": "respuesta_escalon.scalar",
+   "lang": "es",
+   "title": "Respuesta al escalón",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 1340,
+   "sha256": "8c8af0b8db59e3e9b21ed58bb69c621f1f4336b8f22155268352cc1de966fa92",
+   "images": [
+    {
+     "path": "modules/es/img/escalon.bmp",
+     "name": "img/escalon.bmp",
+     "size": 22318,
+     "sha256": "db28ea173f280cc829f8f9a7c914a34c9dd28365d5d6ae09719c6ca1ae747ea8"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/sintonia_pid.scalar",
+   "name": "sintonia_pid.scalar",
+   "lang": "es",
+   "title": "Sintonía de PID",
+   "category": "Automática",
+   "author": "",
+   "version": "1",
+   "size": 1827,
+   "sha256": "b94f8dd79ba270f79cdfae446758debf97f46104073ff015751672d801cd93af",
+   "images": [
+    {
+     "path": "modules/es/img/lazo.bmp",
+     "name": "img/lazo.bmp",
+     "size": 17582,
+     "sha256": "080c21f24cafa4b49392ae90ce562e7b0f128bc3b740ce09054f5236737a4924"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/dosis_radiacion.scalar",
+   "name": "dosis_radiacion.scalar",
+   "lang": "es",
+   "title": "Dosis de radiación y blindaje",
+   "category": "Biomedicina",
+   "author": "",
+   "version": "1",
+   "size": 1444,
+   "sha256": "eeb5b22b926f7f7e208a383c712ccde5413af51767f741514473930f3997255e",
+   "images": [
+    {
+     "path": "modules/es/img/blindaje.bmp",
+     "name": "img/blindaje.bmp",
+     "size": 19358,
+     "sha256": "3ed73587172942cc646c43d25cee0ebb192ae0d934540c542ed74877b829ce6a"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/epidemia_sir.scalar",
+   "name": "epidemia_sir.scalar",
+   "lang": "es",
+   "title": "Epidemia (modelo SIR)",
+   "category": "Biomedicina",
+   "author": "",
+   "version": "1",
+   "size": 1393,
+   "sha256": "140bf398bf944754744a6ae28fb9c55c8ddcb12f9751c55e94813f0aa0536484",
+   "images": [
+    {
+     "path": "modules/es/img/sir.bmp",
+     "name": "img/sir.bmp",
+     "size": 20838,
+     "sha256": "d1beb37781b6c83db8607afa89ea7371407c5500d2a6c564b8a44d48f64b1977"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/farmacocinetica.scalar",
+   "name": "farmacocinetica.scalar",
+   "lang": "es",
+   "title": "Farmacocinética oral",
+   "category": "Biomedicina",
+   "author": "",
+   "version": "1",
+   "size": 1758,
+   "sha256": "e0b0c26f3186e5cc5263641fc2217c03250814497d432bfafc8a84d249a8dd37",
+   "images": [
+    {
+     "path": "modules/es/img/dosis.bmp",
+     "name": "img/dosis.bmp",
+     "size": 20838,
+     "sha256": "bdb260e43938719506638ce63a00192b8012b13076fffdff390bea1db9caca1e"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/imc_energia.scalar",
+   "name": "imc_energia.scalar",
+   "lang": "es",
+   "title": "IMC y gasto energético",
+   "category": "Biomedicina",
+   "author": "",
+   "version": "1",
+   "size": 1436,
+   "sha256": "7b4ac53bb9cb0dfaf90e62aecc40ace103d8e6575952f59e389796482c65db53",
+   "images": [
+    {
+     "path": "modules/es/img/persona.bmp",
+     "name": "img/persona.bmp",
+     "size": 22318,
+     "sha256": "e9f94f837d5f95ef1f8883d0227ea8a53dd2e4517ff7b5044cd04343a9a3f43a"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/capacidad_shannon.scalar",
+   "name": "capacidad_shannon.scalar",
+   "lang": "es",
+   "title": "Capacidad de Shannon",
+   "category": "Comunicaciones",
+   "author": "",
+   "version": "1",
+   "size": 1208,
+   "sha256": "8db1f446f08b4adfb644c80591655f1d102622b00329473d1ecc79e658177cdc",
+   "images": [
+    {
+     "path": "modules/es/img/canalsh.bmp",
+     "name": "img/canalsh.bmp",
+     "size": 16398,
+     "sha256": "6fea7ac99dc903abf325c46ca398a6c7508e8c8a9cefc9120f5a7569196d54e1"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/fibra_optica.scalar",
+   "name": "fibra_optica.scalar",
+   "lang": "es",
+   "title": "Enlace de fibra óptica",
+   "category": "Comunicaciones",
+   "author": "",
+   "version": "1",
+   "size": 1767,
+   "sha256": "40851b09a8e6bbb3c6cf10e6931c6a3d8296d409269b7db468b458829247475b",
+   "images": [
+    {
+     "path": "modules/es/img/fibra.bmp",
+     "name": "img/fibra.bmp",
+     "size": 19358,
+     "sha256": "ed1ec6d0d5ae4f5a3fe65cc26e53f438c3ad19c82936346f007afbbcb981b6ab"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/filtro_activo.scalar",
+   "name": "filtro_activo.scalar",
+   "lang": "es",
+   "title": "Filtro activo Sallen-Key",
+   "category": "Comunicaciones",
+   "author": "",
+   "version": "1",
+   "size": 1375,
+   "sha256": "b25c0d9629bcc9844dd45539f2c835c170185ae6c501cdf3df5b5d7636a12d22",
+   "images": [
+    {
+     "path": "modules/es/img/sallen.bmp",
+     "name": "img/sallen.bmp",
+     "size": 23206,
+     "sha256": "df25ef3d8eb4f103313ce2f8a7f2f2083e9ef2673a23dc7d2b6476e4f19864bb"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/modulacion_ber.scalar",
+   "name": "modulacion_ber.scalar",
+   "lang": "es",
+   "title": "Modulación y tasa de error",
+   "category": "Comunicaciones",
+   "author": "",
+   "version": "1",
+   "size": 1567,
+   "sha256": "21a32fa948fb9d8d9dcb955b3353399725e57d62ab9a403f0b489c2f15476d97",
+   "images": [
+    {
+     "path": "modules/es/img/qam.bmp",
+     "name": "img/qam.bmp",
+     "size": 22318,
+     "sha256": "92eb863737a1d41d92fb5e6df3da192b39ed01440c808e8fb38f68539b25c61c"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/radioenlace.scalar",
+   "name": "radioenlace.scalar",
+   "lang": "es",
+   "title": "Radioenlace (Friis y Fresnel)",
+   "category": "Comunicaciones",
+   "author": "",
+   "version": "1",
+   "size": 1703,
+   "sha256": "33aaf586815d4258b33236585ff163fae913c07dcf451ef4a37d83e6d0c6e2a6",
+   "images": [
+    {
+     "path": "modules/es/img/radio.bmp",
+     "name": "img/radio.bmp",
+     "size": 22318,
+     "sha256": "2cf06902e197d521c2da17e1f989cc1f0cbdf8f074286739466a324be0fb2c73"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/amortizacion_activo.scalar",
+   "name": "amortizacion_activo.scalar",
+   "lang": "es",
+   "title": "Amortización de un activo",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1108,
+   "sha256": "ab18e24ab963708d552a2afef4265ca09ad205156db59178973e6fd1ac3f9db0",
+   "images": [
+    {
+     "path": "modules/es/img/deprec.bmp",
+     "name": "img/deprec.bmp",
+     "size": 20838,
+     "sha256": "0f65b3458399e07918c2ea84027f789c9c2ca2a4f5856d17cdb6fb318b14aad1"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/bono.scalar",
+   "name": "bono.scalar",
+   "lang": "es",
+   "title": "Bono: precio y duración",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1557,
+   "sha256": "806ad775feddc71fb617bf0008a59d8b4322bfbc182434a7cf2981434c555990",
+   "images": [
+    {
+     "path": "modules/es/img/bono.bmp",
+     "name": "img/bono.bmp",
+     "size": 20838,
+     "sha256": "c5f56f73ee5ee3808ad93a0b0fe99a01a94f65d391bda465165c88f92606e9ce"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/cartera.scalar",
+   "name": "cartera.scalar",
+   "lang": "es",
+   "title": "Cartera de dos activos",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1554,
+   "sha256": "7164ad410e2c468d95458370349709db3fc23c33d475d716f60c37e1ff8f8afe",
+   "images": [
+    {
+     "path": "modules/es/img/frontera.bmp",
+     "name": "img/frontera.bmp",
+     "size": 22318,
+     "sha256": "c3c70b4dc2962c41e3ff0497f0416531ee5682fd1bb3632e2e361d554a1d73b8"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/lote_economico.scalar",
+   "name": "lote_economico.scalar",
+   "lang": "es",
+   "title": "Lote económico (inventario)",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1490,
+   "sha256": "a22ab17d1950413aea5511a562d9aeeb8e0240fcc004dd9e90ab772d90a19edb",
+   "images": [
+    {
+     "path": "modules/es/img/lote.bmp",
+     "name": "img/lote.bmp",
+     "size": 20838,
+     "sha256": "4aa732938831b892e58bd34e679c4a6fd6af1643a27ced6b91c29a153d4f307f"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/oferta_demanda.scalar",
+   "name": "oferta_demanda.scalar",
+   "lang": "es",
+   "title": "Oferta y demanda",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1208,
+   "sha256": "f52a409786861c2839eff9369a8249de02d223036b8145a37dc5fad0b2c62640",
+   "images": [
+    {
+     "path": "modules/es/img/mercado.bmp",
+     "name": "img/mercado.bmp",
+     "size": 22318,
+     "sha256": "0e6f20626e68d846335bf8adb061e3cfa685745c058fa05e37d906379756585e"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/black_scholes.scalar",
+   "name": "black_scholes.scalar",
+   "lang": "es",
+   "title": "Opciones: Black-Scholes",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1897,
+   "sha256": "e98c94f22c1ab1a351a86940614448bfd8c2dfc6904edddc6bdbf78fc10677d7",
+   "images": [
+    {
+     "path": "modules/es/img/opcion.bmp",
+     "name": "img/opcion.bmp",
+     "size": 22318,
+     "sha256": "4dae70520a694a11e0f428a0b32541464847a693b9f32c871b7a298617b62bf0"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/plan_ahorro.scalar",
+   "name": "plan_ahorro.scalar",
+   "lang": "es",
+   "title": "Plan de ahorro e inflación",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1595,
+   "sha256": "42f54e72acccf7aaeb14dfdc1640dee4e736a4e99e66faa7838ec3036b645b8a",
+   "images": [
+    {
+     "path": "modules/es/img/crecimiento.bmp",
+     "name": "img/crecimiento.bmp",
+     "size": 20838,
+     "sha256": "d008766212e9cf044c1bbaeda84a8c24521323e06af8c4a996009857dadcfedf"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/prestamo.scalar",
+   "name": "prestamo.scalar",
+   "lang": "es",
+   "title": "Préstamo e hipoteca",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1588,
+   "sha256": "db180d4a3b9c783234b0d83bc1725fbb6b272ebd935c1fbb7afe00a5cabb90dc",
+   "images": [
+    {
+     "path": "modules/es/img/cuotas.bmp",
+     "name": "img/cuotas.bmp",
+     "size": 20838,
+     "sha256": "79ccd51070b6e412333d78d1245a2a798f71fbd9612ba185e1d74412f9db70f1"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/punto_muerto.scalar",
+   "name": "punto_muerto.scalar",
+   "lang": "es",
+   "title": "Punto muerto y margen",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1315,
+   "sha256": "8356ce26b9b8c0a11f65d062eb449892a41514cd0d633f00fe437a22fcf9b7d4",
+   "images": [
+    {
+     "path": "modules/es/img/equilibrio.bmp",
+     "name": "img/equilibrio.bmp",
+     "size": 22318,
+     "sha256": "176fbac78ad4f5a4bdd218551c58b5e3bd2e19354896bd09f549602c4393e72a"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/van_tir.scalar",
+   "name": "van_tir.scalar",
+   "lang": "es",
+   "title": "VAN, TIR y plazo de recuperación",
+   "category": "Economía y finanzas",
+   "author": "",
+   "version": "1",
+   "size": 1801,
+   "sha256": "71efc5c3689b5002f9794612e65db99adeb158a0bda9da3df4c6fd245545ce19",
+   "images": [
+    {
+     "path": "modules/es/img/flujos.bmp",
+     "name": "img/flujos.bmp",
+     "size": 20838,
+     "sha256": "52f9567a21cbd42cbeb6f1738ae56bdac45c831231305d965227af9a5811d3dd"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/rlc_serie.scalar",
+   "name": "rlc_serie.scalar",
+   "lang": "es",
+   "title": "Circuito RLC serie",
+   "category": "Electricidad",
+   "author": "",
+   "version": "1",
+   "size": 1391,
+   "sha256": "8e91c434b35752b9dfdf59b90608f8b676259b420a8551f545c85f4d6c088f28",
+   "images": [
+    {
+     "path": "modules/es/img/rlc.bmp",
+     "name": "img/rlc.bmp",
+     "size": 20542,
+     "sha256": "b38cede608de68148009db8faf82cae1b387a21f37ea958ed12413aa04600424"
+    },
+    {
+     "path": "modules/es/img/fasores.bmp",
+     "name": "img/fasores.bmp",
+     "size": 18766,
+     "sha256": "e991b247d5d64dabeb1093fe8a84753997913e640f5acb2110f19bd765f84b34"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/linea_bt.scalar",
+   "name": "linea_bt.scalar",
+   "lang": "es",
+   "title": "Línea: caída de tensión",
+   "category": "Electricidad",
+   "author": "",
+   "version": "1",
+   "size": 1407,
+   "sha256": "a9460b045eb532ba6e753a907b11cd94ddc08d876777deff2517c0c269e68a01",
+   "images": [
+    {
+     "path": "modules/es/img/linea.bmp",
+     "name": "img/linea.bmp",
+     "size": 19358,
+     "sha256": "3d038f155c7ff1d5b65490d70d7b8ed80965fbaa4d8e393424aeb62472847e88"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/motor_asincrono.scalar",
+   "name": "motor_asincrono.scalar",
+   "lang": "es",
+   "title": "Motor asíncrono trifásico",
+   "category": "Electricidad",
+   "author": "",
+   "version": "1",
+   "size": 1256,
+   "sha256": "f9b900ca6e260e68a98c462d70c78e0dcbf1b8596bd67904934fd02f65796c19",
+   "images": [
+    {
+     "path": "modules/es/img/motor.bmp",
+     "name": "img/motor.bmp",
+     "size": 21726,
+     "sha256": "39e7ee86f5ade3a31725c73b70a55b2e82ffbc1f33e9c65c8376e3e71444d6b8"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/trifasica.scalar",
+   "name": "trifasica.scalar",
+   "lang": "es",
+   "title": "Potencia trifásica y compensación",
+   "category": "Electricidad",
+   "author": "",
+   "version": "1",
+   "size": 1145,
+   "sha256": "53979090119b62f22826dec20ee9911e986bf4c86ddbdd6e9fd43595457e9fdd",
+   "images": [
+    {
+     "path": "modules/es/img/trif.bmp",
+     "name": "img/trif.bmp",
+     "size": 22318,
+     "sha256": "9d2d519f9117cd1163af2136aacb481f782ee1342ef44af0da750c619e239873"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/resistencias.scalar",
+   "name": "resistencias.scalar",
+   "lang": "es",
+   "title": "Resistencias en paralelo y serie",
+   "category": "Electricidad",
+   "author": "",
+   "version": "1",
+   "size": 926,
+   "sha256": "a3d6ef57d5702706160d55eeeeaf807ab5c440dee03b4ecae4c0a167410babb6",
+   "images": [
+    {
+     "path": "modules/es/img/ohmpar.bmp",
+     "name": "img/ohmpar.bmp",
+     "size": 20246,
+     "sha256": "27c50ba334b8b40007cd119bff39f044dbfe5ba257c26c16995ab4d05f13aaf4"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/transformador.scalar",
+   "name": "transformador.scalar",
+   "lang": "es",
+   "title": "Transformador monofásico",
+   "category": "Electricidad",
+   "author": "",
+   "version": "1",
+   "size": 1351,
+   "sha256": "bfc52a5ae51d9eaffeaf7d3a13d97a4f8dd2aa719a3be35759abd6145cb794de",
+   "images": [
+    {
+     "path": "modules/es/img/trafo.bmp",
+     "name": "img/trafo.bmp",
+     "size": 21726,
+     "sha256": "f3d15fcf727bae1b35968e5852bb892293753e9155f8c632f4eea9c6e36206b1"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/amplificador_operacional.scalar",
+   "name": "amplificador_operacional.scalar",
+   "lang": "es",
+   "title": "Amplificador operacional",
+   "category": "Electrónica",
+   "author": "",
+   "version": "1",
+   "size": 1250,
+   "sha256": "cc3151191b829b349ca0ed94453736f1f286f5e4109a1de8148b55c96352adc3",
+   "images": [
+    {
+     "path": "modules/es/img/opamp.bmp",
+     "name": "img/opamp.bmp",
+     "size": 22318,
+     "sha256": "0d7859adb603e30cab41606765a51bb88f59324f016136be8265dd8e6454e648"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/convertidor_buck.scalar",
+   "name": "convertidor_buck.scalar",
+   "lang": "es",
+   "title": "Convertidor reductor (buck)",
+   "category": "Electrónica",
+   "author": "",
+   "version": "1",
+   "size": 1172,
+   "sha256": "d6ac7544289d6ec6c4d7c7bcb4413868be70f7a1da88cac8a378f09733a24a9c",
+   "images": [
+    {
+     "path": "modules/es/img/buck.bmp",
+     "name": "img/buck.bmp",
+     "size": 20246,
+     "sha256": "8db26534ca364ec5052ef59566cd84ab69cc0017d5b90f007001d4eb9ec818b3"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/filtro_rc.scalar",
+   "name": "filtro_rc.scalar",
+   "lang": "es",
+   "title": "Filtro RC (Bode y escalón)",
+   "category": "Electrónica",
+   "author": "",
+   "version": "1",
+   "size": 1043,
+   "sha256": "db3304be9e000b579452410be74f9bafe843bd97cee38d07a497a953b025061a",
+   "images": [
+    {
+     "path": "modules/es/img/filtrorc.bmp",
+     "name": "img/filtrorc.bmp",
+     "size": 18766,
+     "sha256": "ed7b399cfb0ab3d4bbe3451ffd21fccd5914664aee0f920373dbae41efad8ccb"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/led_resistencia.scalar",
+   "name": "led_resistencia.scalar",
+   "lang": "es",
+   "title": "LED con resistencia",
+   "category": "Electrónica",
+   "author": "",
+   "version": "1",
+   "size": 1058,
+   "sha256": "6fbefb1421eba27f73692fe7ecec571e1b84c53b09beeccffcb7daa88fb9ab17",
+   "images": [
+    {
+     "path": "modules/es/img/led.bmp",
+     "name": "img/led.bmp",
+     "size": 18766,
+     "sha256": "c773f37986f4230c233f715b653322c98db078b3cc037f1fca785af17f3e92fa"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/polarizacion_bjt.scalar",
+   "name": "polarizacion_bjt.scalar",
+   "lang": "es",
+   "title": "Polarización de un BJT",
+   "category": "Electrónica",
+   "author": "",
+   "version": "1",
+   "size": 1215,
+   "sha256": "7c507ee707a0be4277447d3d435c0e1e195be4780b1e0f50bf2e266ac175e6bc",
+   "images": [
+    {
+     "path": "modules/es/img/bjt.bmp",
+     "name": "img/bjt.bmp",
+     "size": 23798,
+     "sha256": "4989ad27c7c28339f1b046d4ec3cb44ba08fd722c0bb24b27b6d32d90c8556dd"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/ne555_astable.scalar",
+   "name": "ne555_astable.scalar",
+   "lang": "es",
+   "title": "Temporizador 555 astable",
+   "category": "Electrónica",
+   "author": "",
+   "version": "1",
+   "size": 1028,
+   "sha256": "0f31e00b483636efdfd81ac3ba5e0c500c95e38d8486fb8499cffe60776fd2d1",
+   "images": [
+    {
+     "path": "modules/es/img/ne555.bmp",
+     "name": "img/ne555.bmp",
+     "size": 24686,
+     "sha256": "bb3aa1051b1f26f646af9976d822aabb5c501b565be34bea1a6e746870b69c1d"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/aerogenerador.scalar",
+   "name": "aerogenerador.scalar",
+   "lang": "es",
+   "title": "Aerogenerador",
+   "category": "Energía",
+   "author": "",
+   "version": "1",
+   "size": 1522,
+   "sha256": "fe3a98cd6e5fc5c00d90a929cd3e73ce9bb40073257a73b12afcc22936f7612a",
+   "images": [
+    {
+     "path": "modules/es/img/eolica.bmp",
+     "name": "img/eolica.bmp",
+     "size": 24686,
+     "sha256": "19dde2f85a4509c23d2907c963c6a5108152764cf56158aac010d14a59d84288"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/fotovoltaica.scalar",
+   "name": "fotovoltaica.scalar",
+   "lang": "es",
+   "title": "Instalación fotovoltaica",
+   "category": "Energía",
+   "author": "",
+   "version": "1",
+   "size": 1371,
+   "sha256": "ac79d5454b55fa8f79a0f5785f35d73ca976ace129dfb28c4a41208d69cd623c",
+   "images": [
+    {
+     "path": "modules/es/img/solar.bmp",
+     "name": "img/solar.bmp",
+     "size": 22318,
+     "sha256": "1b731937b2a1d95e0c96387fb4a34ae0f61d6794a0b47dc20c94bd813e698166"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/contraste_medias.scalar",
+   "name": "contraste_medias.scalar",
+   "lang": "es",
+   "title": "Contraste de dos medias",
+   "category": "Estadística y calidad",
+   "author": "",
+   "version": "1",
+   "size": 1921,
+   "sha256": "123986f59e642daa41591b6b7b94a84595447b447fcd13180d25940b236f3cfc",
+   "images": [
+    {
+     "path": "modules/es/img/dosmedias.bmp",
+     "name": "img/dosmedias.bmp",
+     "size": 20838,
+     "sha256": "119f592678872db8ac1a0b297a59145556ed35231eb20a1d35c8264a227ed3c2"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/control_procesos.scalar",
+   "name": "control_procesos.scalar",
+   "lang": "es",
+   "title": "Control de procesos (Cp y cartas)",
+   "category": "Estadística y calidad",
+   "author": "",
+   "version": "1",
+   "size": 1803,
+   "sha256": "284ecfa256919c0edcc1ee0501ee13b4d246256a1762d0bc3aa3f0e3ba855d4c",
+   "images": [
+    {
+     "path": "modules/es/img/carta.bmp",
+     "name": "img/carta.bmp",
+     "size": 20838,
+     "sha256": "76ddb5a353832a7db0ad4dd4727e5007785b12b1b5cebee251424ac933f7b251"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/normal.scalar",
+   "name": "normal.scalar",
+   "lang": "es",
+   "title": "Distribución normal",
+   "category": "Estadística y calidad",
+   "author": "",
+   "version": "1",
+   "size": 1243,
+   "sha256": "202bb67cc32fbcd0f1e860eaeb2fee86da1ff16786c8d6004de1a893e5b65bd3",
+   "images": [
+    {
+     "path": "modules/es/img/campana.bmp",
+     "name": "img/campana.bmp",
+     "size": 20838,
+     "sha256": "e69acc5064123546fde4d0ca3883366fcf4cb23edf7d32ec65ed4a85989eea0a"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/weibull.scalar",
+   "name": "weibull.scalar",
+   "lang": "es",
+   "title": "Fiabilidad Weibull",
+   "category": "Estadística y calidad",
+   "author": "",
+   "version": "1",
+   "size": 1809,
+   "sha256": "354e311e43a3061278ae2b817be91828cb78f2909c54e8edcaa14b71e35e62a0",
+   "images": [
+    {
+     "path": "modules/es/img/banera.bmp",
+     "name": "img/banera.bmp",
+     "size": 20838,
+     "sha256": "12b7aa6675b2f6826917503b1b8da8c9211c79d6cc8723323cfcd14ce80eba73"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/intervalo_confianza.scalar",
+   "name": "intervalo_confianza.scalar",
+   "lang": "es",
+   "title": "Intervalos de confianza",
+   "category": "Estadística y calidad",
+   "author": "",
+   "version": "1",
+   "size": 1750,
+   "sha256": "719d6b035115fbd66c8d17b12bf9301f57f291de2cbcefbe691223ec7e24a791",
+   "images": [
+    {
+     "path": "modules/es/img/campana.bmp",
+     "name": "img/campana.bmp",
+     "size": 20838,
+     "sha256": "e69acc5064123546fde4d0ca3883366fcf4cb23edf7d32ec65ed4a85989eea0a"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/lente_delgada.scalar",
+   "name": "lente_delgada.scalar",
+   "lang": "es",
+   "title": "Lente delgada",
+   "category": "Física",
+   "author": "",
+   "version": "1",
+   "size": 946,
+   "sha256": "3536c7eb4b43cf0b765bbd3b11d55761a75ca9b90e7f47545ed3bb11d8b1d61f",
+   "images": [
+    {
+     "path": "modules/es/img/lente.bmp",
+     "name": "img/lente.bmp",
+     "size": 22318,
+     "sha256": "b984dbdbac263040374c0de1792881e872a9d5e4922b391f3f46bfd7545808ca"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/oscilador.scalar",
+   "name": "oscilador.scalar",
+   "lang": "es",
+   "title": "Oscilador masa-muelle",
+   "category": "Física",
+   "author": "",
+   "version": "1",
+   "size": 1327,
+   "sha256": "d1bc292e796b8859556c7aa941f1d12f5b271a5a4c24f5365a12b3d894839d13",
+   "images": [
+    {
+     "path": "modules/es/img/muelle.bmp",
+     "name": "img/muelle.bmp",
+     "size": 19358,
+     "sha256": "0f33cdc2848e710c70c1a8146223d208a01f066bf1a26327872917cefe961ff7"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/plano_inclinado.scalar",
+   "name": "plano_inclinado.scalar",
+   "lang": "es",
+   "title": "Plano inclinado con rozamiento",
+   "category": "Física",
+   "author": "",
+   "version": "1",
+   "size": 1334,
+   "sha256": "efb3dedd2f751d2b4cae80361ce8884470f22f916b8446194147f90c55053bdf",
+   "images": [
+    {
+     "path": "modules/es/img/plano.bmp",
+     "name": "img/plano.bmp",
+     "size": 22318,
+     "sha256": "a05634ce946d358cbcc0bbb05fd73b8c59d2a5457f359e9e9504002988c3f3fe"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/pendulo.scalar",
+   "name": "pendulo.scalar",
+   "lang": "es",
+   "title": "Péndulo simple",
+   "category": "Física",
+   "author": "",
+   "version": "1",
+   "size": 934,
+   "sha256": "7f6a3c31efafc52a9ebfb74a89ccf94cc983e9bcb28944887ef1148fecf987ed",
+   "images": [
+    {
+     "path": "modules/es/img/pendulo.bmp",
+     "name": "img/pendulo.bmp",
+     "size": 22318,
+     "sha256": "3ac410b8ae96ff193edf2c5938f1477b8a63086120f86cc883ad9734d9e44c3f"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/refraccion.scalar",
+   "name": "refraccion.scalar",
+   "lang": "es",
+   "title": "Refracción de la luz",
+   "category": "Física",
+   "author": "",
+   "version": "1",
+   "size": 1132,
+   "sha256": "c6fd88e15bcde6e2f91510716ac4c3409521e39675fdee073f6975f6668f7bf7",
+   "images": [
+    {
+     "path": "modules/es/img/snell.bmp",
+     "name": "img/snell.bmp",
+     "size": 22318,
+     "sha256": "801fe5857a3fb924cb592258a9388797591192d911ff9dbf12085f66ea42e6ee"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/tiro_parabolico.scalar",
+   "name": "tiro_parabolico.scalar",
+   "lang": "es",
+   "title": "Tiro parabólico",
+   "category": "Física",
+   "author": "",
+   "version": "1",
+   "size": 1143,
+   "sha256": "af58d1754f99a56df14a16a54fa21567209bac053c99f98f99d04c914756c8e8",
+   "images": [
+    {
+     "path": "modules/es/img/tiro.bmp",
+     "name": "img/tiro.bmp",
+     "size": 23502,
+     "sha256": "4f4c5e713c6b44d284eca33f20033d30b6e2cdcca1b9afa5ea2b114661c48b9f"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/bomba.scalar",
+   "name": "bomba.scalar",
+   "lang": "es",
+   "title": "Bomba: punto de trabajo y NPSH",
+   "category": "Hidráulica",
+   "author": "",
+   "version": "1",
+   "size": 1405,
+   "sha256": "943ec22ba065e071f38ea68b873175cffbc150c7e0a3a533f263109c00a8776f",
+   "images": [
+    {
+     "path": "modules/es/img/bomba.bmp",
+     "name": "img/bomba.bmp",
+     "size": 24686,
+     "sha256": "659ba141a48a6b033fd811444090df14669ce2ef9f2b6993417c8ab389574673"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/canal_manning.scalar",
+   "name": "canal_manning.scalar",
+   "lang": "es",
+   "title": "Canal abierto (Manning)",
+   "category": "Hidráulica",
+   "author": "",
+   "version": "1",
+   "size": 1330,
+   "sha256": "46256968b221999b88e06f59ccf4c4ac5b0be464a9ac55509049a3bebbdfc15d",
+   "images": [
+    {
+     "path": "modules/es/img/canal.bmp",
+     "name": "img/canal.bmp",
+     "size": 19358,
+     "sha256": "4decb04e18c5802d2373682e72c32e80c3b77fdc2c2e94c6516b2557bf0fea0e"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/venturi.scalar",
+   "name": "venturi.scalar",
+   "lang": "es",
+   "title": "Medidor Venturi",
+   "category": "Hidráulica",
+   "author": "",
+   "version": "1",
+   "size": 1121,
+   "sha256": "6edbb6331e89d27ab6f0972fe60a5b8474b0e14ec364905ffbd9117a4c9e4698",
+   "images": [
+    {
+     "path": "modules/es/img/venturi.bmp",
+     "name": "img/venturi.bmp",
+     "size": 21726,
+     "sha256": "b7ae77c68d62e2978110440deeee79a6410776711fcbf38913abe4a60c208fcc"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/prensa_hidraulica.scalar",
+   "name": "prensa_hidraulica.scalar",
+   "lang": "es",
+   "title": "Prensa y cilindro hidráulico",
+   "category": "Hidráulica",
+   "author": "",
+   "version": "1",
+   "size": 1117,
+   "sha256": "de22025dc4b881e6aad226061766d557a3359d29869f5b6963071a3ad6cfbc2d",
+   "images": [
+    {
+     "path": "modules/es/img/prensa.bmp",
+     "name": "img/prensa.bmp",
+     "size": 23206,
+     "sha256": "59659476f5635a85f38e6bb7a0de19808d27a5d7da82ee05009cba616d81ba6b"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/tuberia.scalar",
+   "name": "tuberia.scalar",
+   "lang": "es",
+   "title": "Pérdida de carga en tubería",
+   "category": "Hidráulica",
+   "author": "",
+   "version": "1",
+   "size": 1391,
+   "sha256": "50c97486069306443e338462f8104b94cc946fc229f44b1557d9edfebf556755",
+   "images": [
+    {
+     "path": "modules/es/img/tuberia.bmp",
+     "name": "img/tuberia.bmp",
+     "size": 17878,
+     "sha256": "a986691b8b46ae6820c2f4cac414cbb878b0a17bf822f3d0d46fdba37114c43f"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/vaciado_deposito.scalar",
+   "name": "vaciado_deposito.scalar",
+   "lang": "es",
+   "title": "Vaciado de un depósito",
+   "category": "Hidráulica",
+   "author": "",
+   "version": "1",
+   "size": 1239,
+   "sha256": "f5225d06aeea5c645cd7a3217d1b5db922b00068b31ff3839a0a8345d2c42e58",
+   "images": [
+    {
+     "path": "modules/es/img/orificio.bmp",
+     "name": "img/orificio.bmp",
+     "size": 23798,
+     "sha256": "bf60f2ee314e9da95da4fa10765cddb99f0e096a78f733724c41ca5fee072fc0"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/caudal_racional.scalar",
+   "name": "caudal_racional.scalar",
+   "lang": "es",
+   "title": "Caudal de avenida (racional)",
+   "category": "Infraestructura",
+   "author": "",
+   "version": "1",
+   "size": 1311,
+   "sha256": "f072b283bb8c49bbbbfc9ef9cdee0a37bcbcc91fc2e2fb289c04e41cb6d627c3",
+   "images": [
+    {
+     "path": "modules/es/img/cuenca.bmp",
+     "name": "img/cuenca.bmp",
+     "size": 22318,
+     "sha256": "77bde8289a87303ea3237469619b4925262e19258a513e419758d289583b35f7"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/curva_carretera.scalar",
+   "name": "curva_carretera.scalar",
+   "lang": "es",
+   "title": "Curva circular de carretera",
+   "category": "Infraestructura",
+   "author": "",
+   "version": "1",
+   "size": 1480,
+   "sha256": "22282a6768fb6cc2cf8d4bda1663c8b82971c141d21ad4cce9af1fb3e28a3b89",
+   "images": [
+    {
+     "path": "modules/es/img/curva.bmp",
+     "name": "img/curva.bmp",
+     "size": 23798,
+     "sha256": "c4b1444cf514d8cd0b9a118d442896af87043ab8ea62ec52f8e8aba51689b2a3"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/muro_contencion.scalar",
+   "name": "muro_contencion.scalar",
+   "lang": "es",
+   "title": "Muro de contención",
+   "category": "Infraestructura",
+   "author": "",
+   "version": "1",
+   "size": 1621,
+   "sha256": "b8e438b871633b3de61baa3c633179017e4e31dd4631a45b3bfa2633e35db819",
+   "images": [
+    {
+     "path": "modules/es/img/muro.bmp",
+     "name": "img/muro.bmp",
+     "size": 25278,
+     "sha256": "0ab1fe7e988b7db446b777d6a11583e8e55910c64428bab244719dec9f3c44e3"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/viga_hormigon.scalar",
+   "name": "viga_hormigon.scalar",
+   "lang": "es",
+   "title": "Viga de hormigón armado",
+   "category": "Infraestructura",
+   "author": "",
+   "version": "1",
+   "size": 1661,
+   "sha256": "b76a5cf5010ff655fc0dd67f09f18ad979eea34275a2e40eb37ef770b017ae29",
+   "images": [
+    {
+     "path": "modules/es/img/hormigon.bmp",
+     "name": "img/hormigon.bmp",
+     "size": 23798,
+     "sha256": "2e594b109d588ed3310ab5c1649e8784d1bc4cbebbc1dc0c0cc0ee0e6fd14b03"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/zapata.scalar",
+   "name": "zapata.scalar",
+   "lang": "es",
+   "title": "Zapata aislada",
+   "category": "Infraestructura",
+   "author": "",
+   "version": "1",
+   "size": 1549,
+   "sha256": "02ae096a966a34fd98a186460703f37d29544d19904cf8bfccec522f087ddbd8",
+   "images": [
+    {
+     "path": "modules/es/img/zapata.bmp",
+     "name": "img/zapata.bmp",
+     "size": 23206,
+     "sha256": "56dd6ae060219d2579baa0ac3624af394c1ce88333d9a3b6df08b0016acc8572"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/circulo_mohr.scalar",
+   "name": "circulo_mohr.scalar",
+   "lang": "es",
+   "title": "Círculo de Mohr",
+   "category": "Materiales",
+   "author": "",
+   "version": "1",
+   "size": 1272,
+   "sha256": "a07cf3bd87534b907a34a3dec188f5b2d8ea6510e3fe5fdfa8ef5bab286e198a",
+   "images": [
+    {
+     "path": "modules/es/img/mohr.bmp",
+     "name": "img/mohr.bmp",
+     "size": 22318,
+     "sha256": "9d9d6ac11711822ef85230230df5cad9a9e4baabbf7a25603fcbf319d93c2708"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/dilatacion.scalar",
+   "name": "dilatacion.scalar",
+   "lang": "es",
+   "title": "Dilatación térmica",
+   "category": "Materiales",
+   "author": "",
+   "version": "1",
+   "size": 1182,
+   "sha256": "68c1c5a09de795dbf1c83651f23331a7f1f9e9eda22df204492f4a4a29a1c56f",
+   "images": [
+    {
+     "path": "modules/es/img/dilata.bmp",
+     "name": "img/dilata.bmp",
+     "size": 17878,
+     "sha256": "7ee005f389e288c151e66c3b557aa07706b6254533e4ce50aa43c6ce0d366a58"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/ensayo_traccion.scalar",
+   "name": "ensayo_traccion.scalar",
+   "lang": "es",
+   "title": "Ensayo de tracción",
+   "category": "Materiales",
+   "author": "",
+   "version": "1",
+   "size": 1456,
+   "sha256": "223989539a2e3b9f2c80fa31d77ba8f75425bcd9cf8f9617522b235d88c068d0",
+   "images": [
+    {
+     "path": "modules/es/img/probeta.bmp",
+     "name": "img/probeta.bmp",
+     "size": 22318,
+     "sha256": "adc4984a7598816cb294cc12161f2087ee9facb3340f1c9bf9906ed52af5fb9e"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/pandeo.scalar",
+   "name": "pandeo.scalar",
+   "lang": "es",
+   "title": "Pandeo de columnas",
+   "category": "Materiales",
+   "author": "",
+   "version": "1",
+   "size": 1363,
+   "sha256": "c9e6d9824333a0ff5c7754462a52a1cfaff31206009e5280adf9e86458568023",
+   "images": [
+    {
+     "path": "modules/es/img/columna.bmp",
+     "name": "img/columna.bmp",
+     "size": 24390,
+     "sha256": "2bf16e0999bccf9ca3c5b013fbc8f252b6d1641d3cde3bf9208979c798b4183b"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/engranajes.scalar",
+   "name": "engranajes.scalar",
+   "lang": "es",
+   "title": "Engranajes rectos",
+   "category": "Mecánica",
+   "author": "",
+   "version": "1",
+   "size": 1558,
+   "sha256": "681cc3fe763d851f71af89c6ba6c9da5ab9562afa3d041ba7d375dabb2d3b4d2",
+   "images": [
+    {
+     "path": "modules/es/img/engrane.bmp",
+     "name": "img/engrane.bmp",
+     "size": 24686,
+     "sha256": "046bb0e1b3bbb41ee4d45e8f456c6aba2aa0df9db23e95bc5e92468b20391788"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/resorte_helicoidal.scalar",
+   "name": "resorte_helicoidal.scalar",
+   "lang": "es",
+   "title": "Resorte helicoidal de compresión",
+   "category": "Mecánica",
+   "author": "",
+   "version": "1",
+   "size": 1307,
+   "sha256": "b8690df9c8b1aac52b21c864623f8ec57ad37281bfb171c771b600d68c8c2d63",
+   "images": [
+    {
+     "path": "modules/es/img/helicoidal.bmp",
+     "name": "img/helicoidal.bmp",
+     "size": 22318,
+     "sha256": "ad1876182f7abb81413f9c1d63e2203a4e090b1a21eecf0ac545aa1ddc3714ec"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/correa.scalar",
+   "name": "correa.scalar",
+   "lang": "es",
+   "title": "Transmisión por correa",
+   "category": "Mecánica",
+   "author": "",
+   "version": "1",
+   "size": 1388,
+   "sha256": "cd21b15137168d43dd0961dd8ddc9ac36c020b646df6f103b822070179110879",
+   "images": [
+    {
+     "path": "modules/es/img/correa.bmp",
+     "name": "img/correa.bmp",
+     "size": 22318,
+     "sha256": "22ce4c69f3925a1f8230026935fd033a3b9beba5dfee375a65a800002ddcc121"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/union_atornillada.scalar",
+   "name": "union_atornillada.scalar",
+   "lang": "es",
+   "title": "Unión atornillada",
+   "category": "Mecánica",
+   "author": "",
+   "version": "1",
+   "size": 1213,
+   "sha256": "2bf298a3550d590a0dfc964216b2551a777bc105988a711d36aea7092759d460",
+   "images": [
+    {
+     "path": "modules/es/img/tornillo.bmp",
+     "name": "img/tornillo.bmp",
+     "size": 23798,
+     "sha256": "8fcb549ab84043964fd4272b225eef1267c0a3810652b6298031e698835f45d7"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/viga_puntual.scalar",
+   "name": "viga_puntual.scalar",
+   "lang": "es",
+   "title": "Viga con carga puntual",
+   "category": "Mecánica",
+   "author": "",
+   "version": "1",
+   "size": 1406,
+   "sha256": "ad8b25bf530e907c62352591f3278555dcce328dcace848af78d7878dff42a2d",
+   "images": [
+    {
+     "path": "modules/es/img/viga.bmp",
+     "name": "img/viga.bmp",
+     "size": 22318,
+     "sha256": "10093b6865b718ee1945e20879ff23217746505491c8d9da359a01ee41ced8dd"
+    },
+    {
+     "path": "modules/es/img/seccion.bmp",
+     "name": "img/seccion.bmp",
+     "size": 19062,
+     "sha256": "4cf0cdca3d5e43477b03ff95c202d9020d6c9ad7fe78e0f3c3983591686eb09f"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/arbol_torsion.scalar",
+   "name": "arbol_torsion.scalar",
+   "lang": "es",
+   "title": "Árbol a torsión",
+   "category": "Mecánica",
+   "author": "",
+   "version": "1",
+   "size": 1299,
+   "sha256": "ffee369175798392e4e71f01495f48d3187146ec7cf6a720e0e9ab76c6996aaf",
+   "images": [
+    {
+     "path": "modules/es/img/torsion.bmp",
+     "name": "img/torsion.bmp",
+     "size": 19358,
+     "sha256": "5458c11a922923fe4e7bfafd399342d62f4eb790f07beec03c59afe683b803fc"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/autoconsumo.scalar",
+   "name": "autoconsumo.scalar",
+   "lang": "es",
+   "title": "Autoconsumo solar con batería",
+   "category": "Medio ambiente",
+   "author": "",
+   "version": "1",
+   "size": 1695,
+   "sha256": "86da2fd3f59ff4e4917cba9990476b1946a5c46ffc0293a17069248e965d6526",
+   "images": [
+    {
+     "path": "modules/es/img/autoconsumo.bmp",
+     "name": "img/autoconsumo.bmp",
+     "size": 22318,
+     "sha256": "972bf9143f39b38787ebafe16eb6811a799724c5409d88f062ab56ccba361f97"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/dispersion_gauss.scalar",
+   "name": "dispersion_gauss.scalar",
+   "lang": "es",
+   "title": "Dispersión atmosférica",
+   "category": "Medio ambiente",
+   "author": "",
+   "version": "1",
+   "size": 1909,
+   "sha256": "cd87f0f9889b68e9252e3565ac6db4f5af8b53c3334fd645c2dc812e50dd895e",
+   "images": [
+    {
+     "path": "modules/es/img/penacho.bmp",
+     "name": "img/penacho.bmp",
+     "size": 22318,
+     "sha256": "79b66e0775f2361d09c23c3fe52666ac09f2410064baeca8394581ff5910789d"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/huella_carbono.scalar",
+   "name": "huella_carbono.scalar",
+   "lang": "es",
+   "title": "Huella de carbono personal",
+   "category": "Medio ambiente",
+   "author": "",
+   "version": "1",
+   "size": 1541,
+   "sha256": "0f138c146b370229bb1c03f20f19c9e2b27059361cedb76089654eba7fb6e1d1",
+   "images": [
+    {
+     "path": "modules/es/img/huella.bmp",
+     "name": "img/huella.bmp",
+     "size": 19358,
+     "sha256": "4954056ebabbbe911bb00b3b1ee5819f7b3fcd5682c6087b5886d3c5dd31f258"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/atmosfera.scalar",
+   "name": "atmosfera.scalar",
+   "lang": "es",
+   "title": "Atmósfera estándar (ISA)",
+   "category": "Navegación y aviación",
+   "author": "",
+   "version": "1",
+   "size": 1513,
+   "sha256": "6aa25026c8f7c550e879e43d1619b2941e7f9fc0ac4e350179927a926c883e02",
+   "images": [
+    {
+     "path": "modules/es/img/atmos.bmp",
+     "name": "img/atmos.bmp",
+     "size": 23798,
+     "sha256": "1fe532cd5af6bf1821979ddb68ed9d499b0b4b6bbbbe965a5b8fb259abd66717"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/ortodromica.scalar",
+   "name": "ortodromica.scalar",
+   "lang": "es",
+   "title": "Ortodrómica y loxodrómica",
+   "category": "Navegación y aviación",
+   "author": "",
+   "version": "1",
+   "size": 1939,
+   "sha256": "6915236236fcd2e3236a1fe30120845d3c25b44d1d6d5e23337ed1d6357e44b0",
+   "images": [
+    {
+     "path": "modules/es/img/globo.bmp",
+     "name": "img/globo.bmp",
+     "size": 23798,
+     "sha256": "ebc22964c8146cfd790915bfafcaaa27548d815b3c267fb2302f6f4fcf543760"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/ala_avion.scalar",
+   "name": "ala_avion.scalar",
+   "lang": "es",
+   "title": "Sustentación y prestaciones",
+   "category": "Navegación y aviación",
+   "author": "",
+   "version": "1",
+   "size": 1524,
+   "sha256": "c2dd6a97bb553630db41e6072d37f1df6bdaa8d5835e1057e3f815f2dc58ff37",
+   "images": [
+    {
+     "path": "modules/es/img/ala.bmp",
+     "name": "img/ala.bmp",
+     "size": 20838,
+     "sha256": "81652424396759a89758ec7ad1695f543596e41f81bb029985b5497dbb8fb511"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/triangulo_viento.scalar",
+   "name": "triangulo_viento.scalar",
+   "lang": "es",
+   "title": "Triángulo de velocidades (viento)",
+   "category": "Navegación y aviación",
+   "author": "",
+   "version": "1",
+   "size": 1430,
+   "sha256": "2ccb13d97a749abf0e07f9b15f9b1bba4b5b9d7b0882d2133a84bb4eacb9f393",
+   "images": [
+    {
+     "path": "modules/es/img/viento.bmp",
+     "name": "img/viento.bmp",
+     "size": 22318,
+     "sha256": "cc736b5349002be268d377900bc1cf012315993ca69e03f2cd13bb58b857db26"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/caudal_valvula.scalar",
+   "name": "caudal_valvula.scalar",
+   "lang": "es",
+   "title": "Caudal de una válvula neumática",
+   "category": "Neumática",
+   "author": "",
+   "version": "1",
+   "size": 1280,
+   "sha256": "b7d80ffc59876b5607b0dba520f827780d6ff7d44df2439a2a391c902a6105e8",
+   "images": [
+    {
+     "path": "modules/es/img/valvula.bmp",
+     "name": "img/valvula.bmp",
+     "size": 17878,
+     "sha256": "344a987cc9e12b64a8b5b9a0e7011a5c0338596224073e1c2e3dd2dd54349d35"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/cilindro_neumatico.scalar",
+   "name": "cilindro_neumatico.scalar",
+   "lang": "es",
+   "title": "Cilindro neumático",
+   "category": "Neumática",
+   "author": "",
+   "version": "1",
+   "size": 1598,
+   "sha256": "e7a87fa549ed6952e6531d5655ead9accce0d2c85cf306bd75e674ff107496d2",
+   "images": [
+    {
+     "path": "modules/es/img/cilindro.bmp",
+     "name": "img/cilindro.bmp",
+     "size": 22318,
+     "sha256": "52250ab070afbf37e90f8f1836b3860cbde42ecc46ce00e8207144124da697d6"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/compresor_deposito.scalar",
+   "name": "compresor_deposito.scalar",
+   "lang": "es",
+   "title": "Compresor y depósito de aire",
+   "category": "Neumática",
+   "author": "",
+   "version": "1",
+   "size": 1395,
+   "sha256": "224a37f9303b186739a0f87d61433a03e5ac990e8f40bea23bd1898d66d66c1d",
+   "images": [
+    {
+     "path": "modules/es/img/compresor.bmp",
+     "name": "img/compresor.bmp",
+     "size": 20838,
+     "sha256": "b2082ec03e574472dbeb137e1fa37d6f2f0a5ce02cb33cd149d8b78e74553f0c"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/ventosa.scalar",
+   "name": "ventosa.scalar",
+   "lang": "es",
+   "title": "Ventosas de vacío",
+   "category": "Neumática",
+   "author": "",
+   "version": "1",
+   "size": 1180,
+   "sha256": "2a5caf4236d936642cc2847fff343f6e04cc3a31848ab0002ec62b8fab64b2df",
+   "images": [
+    {
+     "path": "modules/es/img/ventosa.bmp",
+     "name": "img/ventosa.bmp",
+     "size": 20838,
+     "sha256": "ee2513bde657b0e6d9600669731cad8c129f48e475af0a863d6d1bdcdc9c4f2c"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/arrhenius.scalar",
+   "name": "arrhenius.scalar",
+   "lang": "es",
+   "title": "Cinética y Arrhenius",
+   "category": "Química",
+   "author": "",
+   "version": "1",
+   "size": 1273,
+   "sha256": "c18c2befb39a73ef41d26b1504e8cba6607ffcb9b63d34410c994ebef396c21a",
+   "images": [
+    {
+     "path": "modules/es/img/arrh.bmp",
+     "name": "img/arrh.bmp",
+     "size": 20838,
+     "sha256": "130595c6afea37375f218c55afa5095d65293092af8d60657fd00c35ccd8f14d"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/gas_ideal.scalar",
+   "name": "gas_ideal.scalar",
+   "lang": "es",
+   "title": "Gas ideal y transformaciones",
+   "category": "Química",
+   "author": "",
+   "version": "1",
+   "size": 1197,
+   "sha256": "b7b0ebd4dc95f1174588be406dcc1117b6dadf43523310c2589d06c6dbf014c6",
+   "images": [
+    {
+     "path": "modules/es/img/gas.bmp",
+     "name": "img/gas.bmp",
+     "size": 20838,
+     "sha256": "57d9a2bc34ca42d12945974a04d201879d5158c37c224c89c2f9cc3f118da8f8"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/pila_nernst.scalar",
+   "name": "pila_nernst.scalar",
+   "lang": "es",
+   "title": "Pila galvánica (Nernst)",
+   "category": "Química",
+   "author": "",
+   "version": "1",
+   "size": 1259,
+   "sha256": "10f5ed0db96026811a10fb9ac090b8ddf8c4eb1e6fe2241d0eabc0287340eee9",
+   "images": [
+    {
+     "path": "modules/es/img/pila.bmp",
+     "name": "img/pila.bmp",
+     "size": 23798,
+     "sha256": "67b327227bac73c28a7cdd39bb33ce6a45c0b348eb380a52f7c3764bfa6eb6ec"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/disolucion.scalar",
+   "name": "disolucion.scalar",
+   "lang": "es",
+   "title": "Preparación de disoluciones",
+   "category": "Química",
+   "author": "",
+   "version": "1",
+   "size": 1269,
+   "sha256": "c108dc0d0526c96f5ec59a33a4840afb80176e89f873b923801b79926ab998d0",
+   "images": [
+    {
+     "path": "modules/es/img/disol.bmp",
+     "name": "img/disol.bmp",
+     "size": 22318,
+     "sha256": "c87974201cadcc8ddbac488f6c461045e6182769d4721b311416b91b8261449f"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/valoracion.scalar",
+   "name": "valoracion.scalar",
+   "lang": "es",
+   "title": "Valoración ácido-base",
+   "category": "Química",
+   "author": "",
+   "version": "1",
+   "size": 1637,
+   "sha256": "61a59a6f0d04a6aaac2761bdc5fd51abb02b2694a1d13594fe900d2373534fba",
+   "images": [
+    {
+     "path": "modules/es/img/valora.bmp",
+     "name": "img/valora.bmp",
+     "size": 26166,
+     "sha256": "31e06bfd964fa09ae778e943783311214421399cf4638ae660882e212a05c558"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/latencia_tcp.scalar",
+   "name": "latencia_tcp.scalar",
+   "lang": "es",
+   "title": "Latencia y rendimiento de red",
+   "category": "Redes",
+   "author": "",
+   "version": "1",
+   "size": 1503,
+   "sha256": "798db84769d3fa47d6d4eb8ba6b8678f25c828e535e2c781806898cd9484a6a6",
+   "images": [
+    {
+     "path": "modules/es/img/latencia.bmp",
+     "name": "img/latencia.bmp",
+     "size": 22318,
+     "sha256": "64ecb5fafabbcdadcbafcafb7ffaeee80cc9197c4ce17a50abe24e50cfcfecd5"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/ipv6_plan.scalar",
+   "name": "ipv6_plan.scalar",
+   "lang": "es",
+   "title": "Plan de direcciones IPv6",
+   "category": "Redes",
+   "author": "",
+   "version": "1",
+   "size": 1199,
+   "sha256": "5f60b225402019aa2f7b7c210da30a08d139dee579e40539b07f56be9b6eff90",
+   "images": [
+    {
+     "path": "modules/es/img/subred.bmp",
+     "name": "img/subred.bmp",
+     "size": 19358,
+     "sha256": "bbf09646345b7f689108330db7be7b608b7f43bd12541e5d3ad2c09d68cae0c1"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/subred_ipv4.scalar",
+   "name": "subred_ipv4.scalar",
+   "lang": "es",
+   "title": "Subredes IPv4",
+   "category": "Redes",
+   "author": "",
+   "version": "1",
+   "size": 2057,
+   "sha256": "ce635a8596a521b9a2c8d4b80d13b2119f8db08395716d273a98b8f9898da820",
+   "images": [
+    {
+     "path": "modules/es/img/subred.bmp",
+     "name": "img/subred.bmp",
+     "size": 19358,
+     "sha256": "bbf09646345b7f689108330db7be7b608b7f43bd12541e5d3ad2c09d68cae0c1"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/erlang.scalar",
+   "name": "erlang.scalar",
+   "lang": "es",
+   "title": "Tráfico: Erlang B y C",
+   "category": "Redes",
+   "author": "",
+   "version": "1",
+   "size": 1309,
+   "sha256": "614a8967b20ae4d71b9f87d9c3a2f16e76567ba5b2e449fcb92adcfdc53a5627",
+   "images": [
+    {
+     "path": "modules/es/img/colas.bmp",
+     "name": "img/colas.bmp",
+     "size": 17878,
+     "sha256": "63dc28e93f5165bca5286541b2553391a49c9aaf0f939e9c11113d33f062f233"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/brazo_directa.scalar",
+   "name": "brazo_directa.scalar",
+   "lang": "es",
+   "title": "Brazo 2R: cinemática directa",
+   "category": "Robótica",
+   "author": "",
+   "version": "1",
+   "size": 1418,
+   "sha256": "8dfa7ef75a14476f917945d62fef9ee33b05f441fc7489a0bf11896727444ccd",
+   "images": [
+    {
+     "path": "modules/es/img/brazo.bmp",
+     "name": "img/brazo.bmp",
+     "size": 24686,
+     "sha256": "1f2049f119aa391d8bb346f0ac6f4ddabdad5ba665f5041b7ae22920f0eb47a4"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/brazo_inversa.scalar",
+   "name": "brazo_inversa.scalar",
+   "lang": "es",
+   "title": "Brazo 2R: cinemática inversa",
+   "category": "Robótica",
+   "author": "",
+   "version": "1",
+   "size": 1219,
+   "sha256": "a291d1dd8bd71c121a648f2d377ff4112f67d71199a85f5f944171a5e00a9764",
+   "images": [
+    {
+     "path": "modules/es/img/brazo.bmp",
+     "name": "img/brazo.bmp",
+     "size": 24686,
+     "sha256": "1f2049f119aa391d8bb346f0ac6f4ddabdad5ba665f5041b7ae22920f0eb47a4"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/control_pid.scalar",
+   "name": "control_pid.scalar",
+   "lang": "es",
+   "title": "Control PID de posición",
+   "category": "Robótica",
+   "author": "",
+   "version": "1",
+   "size": 1279,
+   "sha256": "fcd4fedcc3f181371ac36a862a404ed51718147dab2e1fc436175154a72b1085",
+   "images": [
+    {
+     "path": "modules/es/img/lazo.bmp",
+     "name": "img/lazo.bmp",
+     "size": 17582,
+     "sha256": "080c21f24cafa4b49392ae90ce562e7b0f128bc3b740ce09054f5236737a4924"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/robot_diferencial.scalar",
+   "name": "robot_diferencial.scalar",
+   "lang": "es",
+   "title": "Robot diferencial",
+   "category": "Robótica",
+   "author": "",
+   "version": "1",
+   "size": 1285,
+   "sha256": "799cc658d262c5bd59f12366695f2dd7b52f085082332d6461f26c7339e55773",
+   "images": [
+    {
+     "path": "modules/es/img/diferencial.bmp",
+     "name": "img/diferencial.bmp",
+     "size": 23798,
+     "sha256": "7b76248ed03e84d131a2af527f8f4cf6736f9a23a7692573245b464c8fa1a6b8"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/seleccion_servo.scalar",
+   "name": "seleccion_servo.scalar",
+   "lang": "es",
+   "title": "Selección de motor y reductor",
+   "category": "Robótica",
+   "author": "",
+   "version": "1",
+   "size": 1306,
+   "sha256": "01904cb054a24e3d8004fcaf33c27e7d4f516e4f20dc233ae71d452e4180d0c9",
+   "images": [
+    {
+     "path": "modules/es/img/servo.bmp",
+     "name": "img/servo.bmp",
+     "size": 22318,
+     "sha256": "6004f0a57d6e63ccb542d98e949b3b7113bc5c17536d0d9bf3fcdd42ada18c57"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/fft_espectro.scalar",
+   "name": "fft_espectro.scalar",
+   "lang": "es",
+   "title": "Espectro (FFT) y ventanas",
+   "category": "Señales",
+   "author": "",
+   "version": "1",
+   "size": 1744,
+   "sha256": "d39c0a79d5e6f04884af2900c697642da8f3ed9822e4bec60279b663e4bb9c49",
+   "images": [
+    {
+     "path": "modules/es/img/espectro.bmp",
+     "name": "img/espectro.bmp",
+     "size": 20838,
+     "sha256": "7b2265f531a07d7d516ccd63206239d5b1f916d3a69cb363d01d09f13091fbcf"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/filtro_fir.scalar",
+   "name": "filtro_fir.scalar",
+   "lang": "es",
+   "title": "Filtro FIR de 11 coeficientes",
+   "category": "Señales",
+   "author": "",
+   "version": "1",
+   "size": 1665,
+   "sha256": "3025af63df1ecf7f08e3b60019fb7b04b16dea50b70310b8a31a89ee7ac4ddbf",
+   "images": [
+    {
+     "path": "modules/es/img/retardos.bmp",
+     "name": "img/retardos.bmp",
+     "size": 19358,
+     "sha256": "a5e2751f6da70a4daecdeccbc7b348605389fd9817e12cefebc66ce2cd8b65b7"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/filtro_iir.scalar",
+   "name": "filtro_iir.scalar",
+   "lang": "es",
+   "title": "Filtro IIR bicuadrático",
+   "category": "Señales",
+   "author": "",
+   "version": "1",
+   "size": 1509,
+   "sha256": "3c7c25c6fa526f1cfa920ecb9de7e305faf12ced4b73e649cf5a85a1fb64ee49",
+   "images": [
+    {
+     "path": "modules/es/img/biquad.bmp",
+     "name": "img/biquad.bmp",
+     "size": 22318,
+     "sha256": "f27b9caccb6fdb51c87d82e1b209df123da0936518f088e746b615036f2890b1"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/muestreo.scalar",
+   "name": "muestreo.scalar",
+   "lang": "es",
+   "title": "Muestreo, alias y cuantificación",
+   "category": "Señales",
+   "author": "",
+   "version": "1",
+   "size": 1574,
+   "sha256": "eba621c07ab194e35e6e215484aff7f0c9573d377a35895e4071c852b8c009e8",
+   "images": [
+    {
+     "path": "modules/es/img/muestreo.bmp",
+     "name": "img/muestreo.bmp",
+     "size": 19358,
+     "sha256": "d3a0af335271418ac783286deb5fe1ceafff2f76ff058cfb4b380efbb877009e"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/ciclo_carnot.scalar",
+   "name": "ciclo_carnot.scalar",
+   "lang": "es",
+   "title": "Ciclo de Carnot",
+   "category": "Termotecnia",
+   "author": "",
+   "version": "1",
+   "size": 1344,
+   "sha256": "69f23400994cc85d896c995415ec0a402659f379599655fbb10a920640864216",
+   "images": [
+    {
+     "path": "modules/es/img/carnot.bmp",
+     "name": "img/carnot.bmp",
+     "size": 23798,
+     "sha256": "616137e8d3cb1a25016b4e797e909c4289d00490357eb70e36464a072dc92b0d"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/intercambiador.scalar",
+   "name": "intercambiador.scalar",
+   "lang": "es",
+   "title": "Intercambiador de calor",
+   "category": "Termotecnia",
+   "author": "",
+   "version": "1",
+   "size": 1400,
+   "sha256": "6de2cb58f6f70812f87bd9eac8b3af0ad3c4c4edc736c7cb2520de1628fc87c5",
+   "images": [
+    {
+     "path": "modules/es/img/intercambiador.bmp",
+     "name": "img/intercambiador.bmp",
+     "size": 22318,
+     "sha256": "3973564a56a469554672802d0d2fbbd8577924c0604013140b6dc5003f4793a6"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/pared_calor.scalar",
+   "name": "pared_calor.scalar",
+   "lang": "es",
+   "title": "Pared multicapa (calor)",
+   "category": "Termotecnia",
+   "author": "",
+   "version": "1",
+   "size": 1550,
+   "sha256": "de37c7aa0573db1c3a225371df5b7881f36158d6d90fbca31d6b4db1b77b7d46",
+   "images": [
+    {
+     "path": "modules/es/img/pared.bmp",
+     "name": "img/pared.bmp",
+     "size": 21726,
+     "sha256": "53f0c2db7bfc5f1e77332d86152de34217ebc8efd32da52a67e985b3134f2185"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/utm.scalar",
+   "name": "utm.scalar",
+   "lang": "es",
+   "title": "Coordenadas UTM (WGS84)",
+   "category": "Topografía y geodesia",
+   "author": "",
+   "version": "1",
+   "size": 1854,
+   "sha256": "d951598f6cff3fa41b22bdaee11a9c49b9be8b8ff3e88c319c46359bed7801c4",
+   "images": [
+    {
+     "path": "modules/es/img/huso.bmp",
+     "name": "img/huso.bmp",
+     "size": 23798,
+     "sha256": "02b24bbf86cb1e9241e5c5aaede0f00c8d8db51d6aac9729bb2dbbc328913b81"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/nivelacion.scalar",
+   "name": "nivelacion.scalar",
+   "lang": "es",
+   "title": "Nivelación geométrica",
+   "category": "Topografía y geodesia",
+   "author": "",
+   "version": "1",
+   "size": 1452,
+   "sha256": "4acf26b7028dc3fde36a6a9c9c8d21cc16aef78f048b29fab54297cba7a076de",
+   "images": [
+    {
+     "path": "modules/es/img/nivela.bmp",
+     "name": "img/nivela.bmp",
+     "size": 21726,
+     "sha256": "5771d16cd9e60300a33851e9df004ed9ef7d84d3715ee39bb0f88340aab08490"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/area_coordenadas.scalar",
+   "name": "area_coordenadas.scalar",
+   "lang": "es",
+   "title": "Área por coordenadas",
+   "category": "Topografía y geodesia",
+   "author": "",
+   "version": "1",
+   "size": 1681,
+   "sha256": "f1acf3fe4c0823f3833cee713cbc1b4b72248a1e0955907f70a4915f476a98f1",
+   "images": [
+    {
+     "path": "modules/es/img/parcela.bmp",
+     "name": "img/parcela.bmp",
+     "size": 23798,
+     "sha256": "f09a457f56f7b86f0eb66b73af7c75e7a5142f34252e250a161e38a065e7fe2a"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/doppler.scalar",
+   "name": "doppler.scalar",
+   "lang": "es",
+   "title": "Efecto Doppler",
+   "category": "Óptica y acústica",
+   "author": "",
+   "version": "1",
+   "size": 1291,
+   "sha256": "e19252984bbd21716a6bfee2a0feebb13cb9f9d2421a291e0f9a86f0b278c0d6",
+   "images": [
+    {
+     "path": "modules/es/img/doppler.bmp",
+     "name": "img/doppler.bmp",
+     "size": 19358,
+     "sha256": "e1ab7aba928de014ed821bef605b6f97a9d2af85d04a37fe2dfb0183bf8fbca0"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/haz_laser.scalar",
+   "name": "haz_laser.scalar",
+   "lang": "es",
+   "title": "Haz láser gaussiano",
+   "category": "Óptica y acústica",
+   "author": "",
+   "version": "1",
+   "size": 1277,
+   "sha256": "693d884d5f0c4ba77b36a31d831eea483c80231a4fa646837e591f41fca12942",
+   "images": [
+    {
+     "path": "modules/es/img/haz.bmp",
+     "name": "img/haz.bmp",
+     "size": 17878,
+     "sha256": "f05b9795dc409e2bff32609898decfa52aaf5bb5e9ad4be1f49dbdeac8e68e7a"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/nivel_sonoro.scalar",
+   "name": "nivel_sonoro.scalar",
+   "lang": "es",
+   "title": "Nivel sonoro y exposición",
+   "category": "Óptica y acústica",
+   "author": "",
+   "version": "1",
+   "size": 1356,
+   "sha256": "af0269ad7c7a4ea17c9d0ce24bdd623dfebeb4339e740d4e3fba572a024ca65c",
+   "images": [
+    {
+     "path": "modules/es/img/sonido.bmp",
+     "name": "img/sonido.bmp",
+     "size": 19358,
+     "sha256": "5ea08c732249b1572ddaeff09f86bb98558dd430890d2b62ac552f907c989ba0"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/difraccion.scalar",
+   "name": "difraccion.scalar",
+   "lang": "es",
+   "title": "Rendijas y red de difracción",
+   "category": "Óptica y acústica",
+   "author": "",
+   "version": "1",
+   "size": 1212,
+   "sha256": "90566cc714a40eee303e873c6398a1ebb8197828ac41204fd4d392792ee69292",
+   "images": [
+    {
+     "path": "modules/es/img/rendija.bmp",
+     "name": "img/rendija.bmp",
+     "size": 22318,
+     "sha256": "a6d48b1a04305d3bee15aad50171f528ed135e56018034a08954192557b232fe"
+    }
+   ]
+  },
+  {
+   "path": "modules/es/reverberacion.scalar",
+   "name": "reverberacion.scalar",
+   "lang": "es",
+   "title": "Reverberación de una sala",
+   "category": "Óptica y acústica",
+   "author": "",
+   "version": "1",
+   "size": 1366,
+   "sha256": "93f187834a95d9b3dc107065ea9c1de4db8b2e9b6873c374224afa2cb7849dcd",
+   "images": [
+    {
+     "path": "modules/es/img/sala.bmp",
+     "name": "img/sala.bmp",
+     "size": 22318,
+     "sha256": "8e81a6ef953cb28128bebb2fb6760fe5760875600abd390ae1ec522ed7dc3648"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Pared multicapa (calor)
+#CATEGORY: Termotecnia
+IMAGE img/pared.bmp
+TEXT Transmitancia, flujo de calor, temperaturas y riesgo de condensación de una pared de tres capas.
+H Datos
+FIELD e1|Espesor 1|cm|12|0|1000
+FIELD k1|Conductividad 1|W/m·K|0.8|0.001|1000
+FIELD e2|Espesor 2 (aislante)|cm|6|0|1000
+FIELD k2|Conductividad 2|W/m·K|0.035|0.001|1000
+FIELD e3|Espesor 3|cm|10|0|1000
+FIELD k3|Conductividad 3|W/m·K|1.7|0.001|1000
+FIELD Ti|Temperatura interior|°C|21|-100|2000
+FIELD Te|Temperatura exterior|°C|2|-100|2000
+FIELD A|Superficie|m²|20|0.0001|1M
+FIELD hr|Humedad relativa interior|%|55|1|100
+BUTTON CALC|CALCULAR
+RESULTS
+LET R1|e1/100/k1
+LET R2|e2/100/k2
+LET R3|e3/100/k3
+LET Rt|0.13+R1+R2+R3+0.04
+LET q|(Ti-Te)/Rt
+LET ti|Ti-q*0.13
+LET tj|ti-q*R1
+LET tk|tj-q*R2
+LET to|tk-q*R3
+LET ga|ln(hr/100)+17.625*Ti/(243.04+Ti)
+LET tr|243.04*ga/(17.625-ga)
+H Resultados
+FORMULA U = 1/(Rsi + Σ e/λ + Rse)
+OUT Resistencia total|Rt|m²·K/W
+OUT Transmitancia U|1/Rt|W/m²·K
+OUT Flujo de calor|q|W/m²
+OUT Potencia perdida|q*A|W
+OUT Energía en 24 h|q*A*0.024|kWh
+BARS Resistencias (m²·K/W)|Interior=0.13;Capa 1=R1;Capa 2=R2;Capa 3=R3;Exterior=0.04
+H Temperaturas
+OUT Superficie interior|ti|°C
+OUT Entre capas 1 y 2|tj|°C
+OUT Entre capas 2 y 3|tk|°C
+OUT Superficie exterior|to|°C
+OUT Punto de rocío interior|tr|°C
+OK ?ti>tr|Sin condensación superficial.
+WARN ?ti<=tr|Condensación en la superficie interior.
+PLOT U (W/m²·K) según el aislante|1/(Rt-R2+x/100/k2)|0|20|espesor 2 (cm)
+MARK e2|1/Rt|actual
+#END-MODULE

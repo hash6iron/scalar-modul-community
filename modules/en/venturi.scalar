@@ -1,0 +1,35 @@
+#SCALAR-MODULE: 2
+#MODULE: Venturi meter
+#CATEGORY: Hydraulics
+IMAGE img/venturi.bmp
+TEXT Flow from the head difference between the piezometers, and pressure profile (Bernoulli).
+H Data
+FIELD D|Pipe diameter D|mm|100|0.1|10000
+FIELD d|Throat diameter d|mm|50|0.1|10000
+FIELD dh|Head difference Δh|mm|400|0.01|100000
+FIELD Cd|Discharge coefficient||0.98|0.5|1
+FIELD p1|Inlet pressure|kPa|50|0|100000
+FIELD rh|Density|kg/m³|998|0.1|20000
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK d<D|The throat must be smaller than the pipe
+LET be|d/D
+LET A2|pi*(d/1000)^2/4
+LET v2|sqrt(2*9.80665*dh/1000/(1-be^4))
+LET Q|Cd*A2*v2
+LET v1|Q/(pi*(D/1000)^2/4)
+LET dp|rh*9.80665*dh/1000000
+LET k|Q/sqrt(dh)
+H Results
+FORMULA Q = Cd·A2·√(2gΔh/(1-β⁴))
+OUT Ratio β|be||4
+OUT Flow|Q*3600|m³/h
+OUT Flow|Q*1000|l/s
+OUT Pipe velocity|v1|m/s
+OUT Throat velocity|Q/A2|m/s
+OUT Pressure difference|dp|kPa
+OUT Throat pressure|p1-dp|kPa
+WARN ?p1-dp<-98|Pressure below vacuum: it would cavitate.
+PLOT Flow (m³/h) vs Δh|3600*k*sqrt(x)|0|2*dh|Δh (mm)
+MARK dh|Q*3600|
+#END-MODULE

@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Curva circular de carretera
+#CATEGORY: Infraestructura
+IMAGE img/curva.bmp
+TEXT Elementos de replanteo de una curva circular, radio mínimo por velocidad y distancia de parada.
+H Datos
+FIELD R|Radio R|m|250|1|100000
+FIELD de|Ángulo de giro Δ|°|45|0.1|179
+FIELD V|Velocidad|km/h|80|5|300
+FIELD pe|Peralte|%|6|-10|20
+FIELD ft|Rozamiento transversal||0.12|0.01|0.6
+FIELD fl|Rozamiento longitudinal||0.35|0.05|1
+FIELD tr|Tiempo de reacción|s|2|0.5|5
+FIELD i|Rampa (+) o pendiente (-)|%|0|-20|20
+FIELD ds|Distancia entre estacas|m|20|0.5|1000
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK fl+i/100>0.01|La pendiente supera el rozamiento
+LET al|de*pi/180
+LET T|R*tan(al/2)
+LET L|R*al
+LET Rm|V^2/(127*(ft+pe/100))
+LET Dp|V*tr/3.6+V^2/(254*(fl+i/100))
+H Replanteo
+OUT Tangente T|T|m
+OUT Desarrollo|L|m
+OUT Cuerda larga|2*R*sin(al/2)|m
+OUT Bisectriz (externa)|R*(1/cos(al/2)-1)|m
+OUT Flecha|R*(1-cos(al/2))|m
+OUT Deflexión por estaca|ds/(2*R)*180/pi|°
+H Velocidad
+FORMULA Rmín = V²/(127·(ft + p))
+OUT Radio mínimo|Rm|m
+OUT Velocidad máxima|sqrt(127*R*(ft+pe/100))|km/h
+OUT Distancia de parada|Dp|m
+OUT Despeje lateral necesario|R*(1-cos(min(Dp,L)/(2*R)))|m
+OK ?R>=Rm|El radio es suficiente para {V} km/h.
+WARN ?R<Rm|Radio insuficiente para {V} km/h.
+PLOT Radio mínimo (m) según la velocidad|x^2/(127*(ft+pe/100))|20|1.5*V|V (km/h)
+MARK V|Rm|
+TABLE Replanteo por deflexiones|arco (m)|0|L|9|deflexión (°)=x/(2*R)*180/pi;cuerda (m)=2*R*sin(x/(2*R))
+#END-MODULE

@@ -1,0 +1,34 @@
+#SCALAR-MODULE: 2
+#MODULE: Tiro parabólico
+#CATEGORY: Física
+IMAGE img/tiro.bmp
+TEXT Movimiento de un proyectil sin rozamiento, lanzado con un ángulo α desde una altura inicial.
+H Datos
+FIELD v0|Velocidad inicial|m/s|25|0.01|10000
+FIELD al|Ángulo de tiro α|°|50|1|89
+FIELD h0|Altura inicial|m|0|0|10000
+CHOICE g|Lugar|1|Tierra=9.80665|Luna=1.62|Marte=3.71|Júpiter=24.79
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET vx|v0*cos(al*pi/180)
+LET vy|v0*sin(al*pi/180)
+LET tv|(vy+sqrt(vy^2+2*g*h0))/g
+LET X|vx*tv
+LET H|h0+vy^2/(2*g)
+H Resultados
+OUT Alcance xmáx|X|m
+OUT Altura máxima H|H|m
+OUT Tiempo de vuelo|tv|s
+OUT Velocidad de impacto|sqrt(vx^2+vy^2+2*g*h0)|m/s
+OUT Ángulo de impacto|atan((g*tv-vy)/vx)*180/pi|°|5
+LET k|vy/vx
+LET c|g/(2*vx^2)
+FORMULA y = h0 + x·tan α - g·x²/(2·v0²·cos²α)
+PLOT Trayectoria y (m)|h0+k*x-c*x^2|0|X|x (m)
+MARK vx*vy/g|H|H
+TABLE Posición y velocidad|t (s)|0|tv|7|x (m)=vx*x;y (m)=h0+vy*x-g*x^2/2;v (m/s)=sqrt(vx^2+(vy-g*x)^2)
+H Comprobación simbólica
+CAS Derivada dy/dx|DERIV|a+b*x-c*x^2|x
+BOX La derivada se anula en x = {vx*vy/g:5} m: ahí está la altura máxima.
+#END-MODULE

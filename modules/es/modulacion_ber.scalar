@@ -1,0 +1,46 @@
+#SCALAR-MODULE: 2
+#MODULE: Modulación y tasa de error
+#CATEGORY: Comunicaciones
+IMAGE img/qam.bmp
+TEXT Probabilidad de error de bit en canal con ruido blanco, ancho de banda y Eb/N0 necesario. Q(x) aproximada (error menor del 1 %).
+H Datos
+CHOICE mo|Modulación|2|BPSK=1|QPSK=2|8-PSK=3|16-QAM=4|64-QAM=6|256-QAM=8
+FIELD eb|Eb/N0|dB|9|-10|60
+FIELD Rb|Velocidad|Mbit/s|10|0.000001|1M
+FIELD al|Factor de roll-off||0.25|0|1
+FIELD cr|Tasa del código||0.75|0.1|1
+FIELD bo|BER objetivo: exponente||-6|-15|-1
+FIELD Lp|Tamaño de paquete|bytes|1500|1|1M
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET M|2^mo
+LET ps|u(mo-2.5)*u(3.5-mo)
+LET qa|u(mo-3.5)
+LET k1|1-ps-qa+ps*2/mo+qa*4*(1-1/sqrt(M))/mo
+LET k2|(1-ps-qa)*2+ps*2*mo*sin(pi/M)^2+qa*3*mo/(M-1)
+LET g|10^(eb/10)
+LET z|sqrt(k2*g)
+LET Q|exp(-z^2/2)/sqrt(2*pi)/((1-1/pi)*z+sqrt(z^2+2*pi)/pi)
+LET P|min(k1*Q,0.5)
+LET B|Rb/cr/mo*(1+al)
+LET ka|ln(k1/2.5066)-bo*2.302585
+LET zo|BISECT(ka-x^2/2-ln(0.68169*x+sqrt(x^2+6.2832)/pi),0,12)
+LET eo|10*log(zo^2/k2)
+H Error
+OUT Puntos de la constelación|M||4
+OUT Probabilidad de error de bit|P||4
+OUT Paquetes con error|100*(1-exp(Lp*8*ln(1-P)))|%|4
+OUT Eb/N0 para BER 10^{bo}|eo|dB|4
+OUT Margen|eb-eo|dB|4
+H Ancho de banda
+OUT Velocidad de símbolo|Rb/cr/mo|MBd
+OUT Ancho de banda|B|MHz
+OUT Eficiencia espectral|Rb/B|bit/s/Hz|4
+OUT C/N necesaria|eo+10*log(Rb/B)|dB|4
+FN zx|sqrt(k2)*10^(x/20)
+FN Qx|-zx^2/4.60517-log(2.5066*(0.68169*zx+sqrt(zx^2+6.2832)/pi))
+PLOT log BER|max(log(k1)+Qx,-12)|0|eo+6|Eb/N0 (dB)
+MARK eb|max(log(P),-12)|actual
+MARK eo|bo|objetivo
+#END-MODULE

@@ -1,0 +1,39 @@
+#SCALAR-MODULE: 2
+#MODULE: Sound level and exposure
+#CATEGORY: Optics and acoustics
+IMAGE img/sonido.bmp
+TEXT Sum of sources, attenuation with distance and daily noise exposure.
+H Data
+FIELD L1|Source 1|dB|85|-20|250
+FIELD L2|Source 2|dB|82|-20|250
+FIELD L3|Source 3 (0 = none)|dB|0|-20|250
+FIELD r0|Measurement distance|m|1|0.001|100000
+FIELD r|Distance to listener|m|10|0.001|1M
+CHOICE pr|Propagation|1|Point=20|Line=10
+FIELD ai|Insulation|dB|0|0|150
+FIELD t|Exposure hours|h|6|0.01|24
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET s|10^(L1/10)+10^(L2/10)+u(L3-0.1)*10^(L3/10)
+LET Ls|10*log(s)
+LET Lr|Ls-pr*log(r/r0)-ai
+LET Le|Lr+10*log(t/8)
+LET Lt|Ls+10*log(t/8)
+H Levels
+FORMULA L = 10·log(Σ 10^(Li/10))
+OUT Sum of sources|Ls|dB
+OUT Level at listener|Lr|dB
+OUT Sound pressure|20*10^(Lr/20)/1000000|Pa
+OUT Intensity|10^(Lr/10-12)|W/m²
+BARS Levels (dB)|Source 1=L1;Source 2=L2;Sum=Ls;Listener=Lr
+H Equivalent daily exposure (8 h)
+OUT Next to the source|Lt|dB
+OUT At the listener|Le|dB
+OK ?Le<80|Below 80 dB.
+WARN ?u(Le-80)*u(84.9999-Le)>0.5|Between 80 and 85 dB: provide hearing protection.
+WARN ?Le>=85|85 dB or more: protection is mandatory.
+OUT Time to reach 85 dB equivalent|8*10^((85-Lr)/10)|h|4
+PLOT Level (dB) vs distance|Ls-pr*log(x/r0)-ai|r0|2*r+r0|r (m)
+MARK r|Lr|listener
+#END-MODULE

@@ -1,0 +1,44 @@
+#SCALAR-MODULE: 2
+#MODULE: Ensayo de tracción
+#CATEGORY: Materiales
+IMAGE img/probeta.bmp
+TEXT Propiedades a partir de las lecturas de un ensayo de tracción con probeta cilíndrica.
+H Datos
+FIELD d|Diámetro inicial|mm|10|0.1|1000
+FIELD L0|Longitud inicial|mm|50|0.1|10000
+FIELD Fe|Punto elástico: fuerza|kN|16|0.0001|100000
+FIELD de|Punto elástico: alarg.|mm|0.0485|0.000001|1000
+FIELD Fy|Fuerza en fluencia|kN|22|0.0001|100000
+FIELD Fm|Fuerza máxima|kN|34|0.0001|100000
+FIELD Lf|Longitud final|mm|61.5|0.1|10000
+FIELD df|Diámetro final|mm|6.8|0.01|1000
+FIELD sg|Coef. de seguridad||1.5|1|20
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK Lf>=L0|La longitud final debe ser mayor
+CHECK df<=d|El diámetro final debe ser menor
+LET A0|pi*d^2/4
+LET Em|Fe*L0/(A0*de)
+LET fy|Fy*1000/A0
+LET fu|Fm*1000/A0
+LET ef|100*(Lf-L0)/L0
+LET ey|fy/(Em*10)
+H Resultados
+FORMULA E = (F·L0)/(A0·ΔL)
+OUT Sección inicial|A0|mm²
+OUT Módulo de Young|Em|GPa
+OUT Límite de fluencia fy|fy|MPa
+OUT Resistencia fu|fu|MPa
+OUT Relación fu/fy|fu/fy||4
+OUT Alargamiento de rotura|ef|%
+OUT Estricción|100*(1-(df/d)^2)|%
+OUT Tensión admisible|fy/sg|MPa
+OUT Resiliencia|fy^2/(2*Em*1000)|MJ/m³
+OUT Tenacidad aproximada|(fy+2*fu)/3*ef/100|MJ/m³
+OK ?ef>=5|Material dúctil (más del 5 %).
+WARN ?ef<5|Material frágil (menos del 5 %).
+FN el|x/ey
+FN s2|fy+(fu-fy)*(1-(1-min((x-ey)/(0.7*ef),1))^2)
+PLOT Curva aproximada σ (MPa)|u(ey-x)*fy*el+u(x-ey)*s2|0|ef|ε (%)
+MARK ey|fy|fy
+#END-MODULE

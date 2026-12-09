@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Resorte helicoidal de compresión
+#CATEGORY: Mecánica
+IMAGE img/helicoidal.bmp
+TEXT Constante, tensión con el factor de Wahl y longitudes de un resorte de hilo redondo.
+H Datos
+FIELD d|Diámetro del hilo d|mm|2|0.05|200
+FIELD D|Diámetro medio D|mm|16|0.2|5000
+FIELD N|Espiras activas N||8|1|500
+FIELD L0|Longitud libre L0|mm|50|0.5|50000
+FIELD F|Fuerza|N|80|0|10M
+CHOICE G|Material|1|Acero cuerda=81.5|Inoxidable=71|Bronce=45
+FIELD ta|Tensión admisible|MPa|700|1|3000
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK D>1.5*d|El índice D/d es demasiado pequeño
+LET c|D/d
+LET k|G*1000*d^4/(8*D^3*N)
+LET kw|(4*c-1)/(4*c-4)+0.615/c
+LET t|8*kw*F*D/(pi*d^3)
+LET de|F/k
+LET Lb|(N+2)*d
+LET Fb|k*max(L0-Lb,0)
+H Resultados
+FORMULA k = G·d⁴/(8·D³·N)
+OUT Constante k|k|N/mm
+OUT Índice del resorte|c||4
+OUT Factor de Wahl|kw||5
+OUT Flecha|de|mm
+OUT Longitud con carga|L0-de|mm
+OUT Longitud a bloque|Lb|mm
+OUT Fuerza a bloque|Fb|N
+OUT Tensión máxima|t|MPa
+OUT Energía almacenada|F*de/2000|J
+OK ?max(t/ta,F/Fb)<=1|Trabaja dentro de la tensión admisible y sin llegar a bloque.
+WARN ?t>ta|Supera la tensión admisible.
+WARN ?F>Fb|Llega a bloque.
+WARN ?L0/D>4|Esbeltez alta (L0/D = {L0/D:3}): puede pandear.
+PLOT Fuerza (N) según la flecha|k*x|0|L0-Lb|flecha (mm)
+MARK de|F|trabajo
+#END-MODULE

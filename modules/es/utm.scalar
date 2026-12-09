@@ -1,0 +1,57 @@
+#SCALAR-MODULE: 2
+#MODULE: Coordenadas UTM (WGS84)
+#CATEGORY: Topografía y geodesia
+IMAGE img/huso.bmp
+TEXT De latitud y longitud a UTM con la serie de Krüger (precisión de milímetros), convergencia y factor de escala.
+H Datos (oeste y sur negativos)
+FIELD lg|Latitud: grados|°|40|-84|84
+FIELD lm|Latitud: minutos|'|25|0|59.9999
+FIELD ls|Latitud: segundos|"|0.5|0|59.9999
+FIELD og|Longitud: grados|°|-3|-180|180
+FIELD om|Longitud: minutos|'|42|0|59.9999
+FIELD os|Longitud: segundos|"|13.7|0|59.9999
+FIELD al|Altitud|m|667|-500|9000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET sg|2*u(lg)-1
+LET so|2*u(og)-1
+LET la|sg*(abs(lg)+lm/60+ls/3600)
+LET lo|so*(abs(og)+om/60+os/3600)
+LET hu|min(floor((lo+180)/6)+1,60)
+LET dl|(lo-(6*hu-183))*pi/180
+LET f|la*pi/180
+LET s|sin(f)
+LET ec|0.0818191908426215
+LET q|0.5*ln((1+s)/(1-s))-ec/2*ln((1+ec*s)/(1-ec*s))
+LET t|sinh(q)
+LET X|atan(t/cos(dl))
+LET yy|sin(dl)/sqrt(1+t^2)
+LET Y|0.5*ln((1+yy)/(1-yy))
+LET a1|0.0008377318206245
+LET a2|0.0000007608527773
+LET a3|0.0000000011976455
+LET e1|a1*cos(2*X)*sinh(2*Y)+a2*cos(4*X)*sinh(4*Y)
+LET e2|a3*cos(6*X)*sinh(6*Y)
+LET n1|a1*sin(2*X)*cosh(2*Y)+a2*sin(4*X)*cosh(4*Y)
+LET n2|a3*sin(6*X)*cosh(6*Y)
+LET kA|0.9996*6367449.14582342
+LET Es|500000+kA*(Y+e1+e2)
+LET No|kA*(X+n1+n2)+10000000*(1-u(la))
+LET cv|atan(tan(dl)*s)
+LET v|6378137/sqrt(1-(ec*s)^2)
+LET eq|(Es-500000)^2/(2*0.9996^2*v^2)
+H Resultado
+OUT Latitud decimal|la|°|9
+OUT Longitud decimal|lo|°|9
+OUT Huso|hu||3
+OUT Este|Es|m|10
+OUT Norte|No|m|11
+H Cuadrícula
+OUT Meridiano central|6*hu-183|°|4
+OUT Convergencia de meridianos|cv*180/pi|°|6
+OUT Factor de escala|0.9996*(1+eq)||8
+OUT Reducción por altitud|6371000/(6371000+al)||8
+OUT Factor combinado|0.9996*(1+eq)*6371000/(6371000+al)||8
+BOX 1000 m en el terreno son {1000*0.9996*(1+eq)*6371000/(6371000+al):8} m en la cuadrícula.
+#END-MODULE

@@ -1,0 +1,50 @@
+#SCALAR-MODULE: 2
+#MODULE: Brazo 2R: cinemática directa
+#CATEGORY: Robótica
+IMAGE img/brazo.bmp
+TEXT Posición y velocidad del extremo de un brazo plano de dos articulaciones, jacobiano y pares estáticos.
+H Datos
+FIELD L1|Eslabón L1|m|0.4|0.001|100
+FIELD L2|Eslabón L2|m|0.3|0.001|100
+FIELD a1|Ángulo θ1|°|48|-360|360
+FIELD a2|Ángulo θ2 (relativo)|°|-30|-360|360
+FIELD w1|Velocidad 1|°/s|20|-5000|5000
+FIELD w2|Velocidad 2|°/s|30|-5000|5000
+FIELD Fx|Fuerza en el extremo Fx|N|0|-1M|1M
+FIELD Fy|Fuerza en el extremo Fy|N|-20|-1M|1M
+BUTTON CALC|CALCULAR
+RESULTS
+LET k|pi/180
+LET c1|cos(a1*k)
+LET s1|sin(a1*k)
+LET ca|cos((a1+a2)*k)
+LET sa|sin((a1+a2)*k)
+LET px|L1*c1+L2*ca
+LET py|L1*s1+L2*sa
+LET Ja|-py
+LET Jb|-L2*sa
+LET Jc|px
+LET Jd|L2*ca
+LET vx|(Ja*w1+Jb*w2)*k
+LET vy|(Jc*w1+Jd*w2)*k
+LET dt|L1*L2*sin(a2*k)
+H Posición y velocidad
+OUT x|px|m
+OUT y|py|m
+OUT Orientación de la pinza|a1+a2|°
+OUT Velocidad vx|vx|m/s
+OUT Velocidad vy|vy|m/s
+OUT Rapidez|sqrt(vx^2+vy^2)|m/s
+H Jacobiano
+FORMULA det J = L1·L2·sin θ2
+OUT Determinante|dt|m²
+WARN ?abs(dt)<0.02*L1*L2|Cerca de una singularidad (brazo estirado o plegado).
+H Pares estáticos equivalentes
+OUT Par en la articulación 1|Ja*Fx+Jc*Fy|N·m
+OUT Par en la articulación 2|Jb*Fx+Jd*Fy|N·m
+FN e1|min(x,1)
+FN e2|max(x-1,0)
+PLOTXY Posición del brazo y (m)|L1*c1*e1+L2*ca*e2|L1*s1*e1+L2*sa*e2|0|2|x (m)
+MARK L1*c1|L1*s1|codo
+MARK px|py|pinza
+#END-MODULE

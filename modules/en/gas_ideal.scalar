@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Ideal gas and processes
+#CATEGORY: Chemistry
+IMAGE img/gas.bmp
+TEXT Initial state of an ideal gas and process up to a final volume.
+H Data
+FIELD n|Amount of gas|mol|1|1n|1M
+FIELD tc|Initial temperature|°C|25|-273|5000
+FIELD Va|Initial volume|l|24|0.0001|1G
+FIELD Vb|Final volume|l|48|0.0001|1G
+CHOICE ga|Gas type|2|Monatomic=1.6667|Diatomic=1.4|Polyatomic=1.3333
+CHOICE pr|Process|1|Isothermal=1|Adiabatic=2|Isobaric=3
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK abs(Va-Vb)>0.0000001|The volumes must be different
+LET R|8.314462618
+LET T1|tc+273.15
+LET p1|n*R*T1/Va
+LET s1|u(1.5-pr)
+LET s2|u(pr-1.5)*u(2.5-pr)
+LET s3|u(pr-2.5)
+LET po|s1+s2*ga
+LET p2|p1*(Va/Vb)^po
+LET T2|p2*Vb/(n*R)
+LET Cv|R/(ga-1)
+LET Wi|n*R*T1*ln(Vb/Va)
+LET W|s1*Wi+s2*n*Cv*(T1-T2)+s3*p1*(Vb-Va)
+LET dU|n*Cv*(T2-T1)
+H States
+FORMULA p·V = n·R·T
+OUT Initial pressure|p1|kPa
+OUT Final pressure|p2|kPa
+OUT Final temperature|T2-273.15|°C
+H Energy
+OUT Work done by gas W|W|J
+OUT Internal energy change ΔU|dU|J
+OUT Heat absorbed Q|dU+W|J
+PLOT p-V diagram (kPa)|p1*(Va/x)^po;p1*Va/x|min(Va,Vb)|max(Va,Vb)|V (l)|process;isotherm
+MARK Va|p1|1
+MARK Vb|p2|2
+#END-MODULE

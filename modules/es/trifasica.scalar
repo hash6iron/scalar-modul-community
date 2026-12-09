@@ -1,0 +1,35 @@
+#SCALAR-MODULE: 2
+#MODULE: Potencia trifásica y compensación
+#CATEGORY: Electricidad
+IMAGE img/trif.bmp
+TEXT Sistema trifásico equilibrado y batería de condensadores para corregir el factor de potencia.
+H Datos
+FIELD U|Tensión de línea|V|400|1|1M
+FIELD P|Potencia activa|kW|50|0.001|1M
+FIELD f1|Factor de potencia||0.75|0.05|1
+FIELD f2|Factor deseado||0.95|0.05|1
+FIELD fr|Frecuencia|Hz|50|1|1000
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK f2>=f1|El factor deseado debe ser mayor
+LET ta|tan(acos(f1))
+LET tb|tan(acos(f2))
+LET I1|P*1000/(sqrt(3)*U*f1)
+LET I2|P*1000/(sqrt(3)*U*f2)
+LET Qc|P*(ta-tb)
+LET Ct|Qc*1000/(3*U^2*2*pi*fr)
+H Antes
+OUT Corriente de línea|I1|A
+OUT Potencia reactiva|P*ta|kvar
+OUT Potencia aparente|P/f1|kVA
+H Compensación
+FORMULA Qc = P·(tan φ1 - tan φ2)
+OUT Batería necesaria Qc|Qc|kvar
+OUT Condensador en triángulo|Ct*1000000|µF
+OUT Condensador en estrella|3*Ct*1000000|µF
+OUT Corriente de línea nueva|I2|A
+OUT Reducción de pérdidas|100*(1-(f1/f2)^2)|%|4
+BARS Potencia aparente (kVA)|Antes=P/f1;Después=P/f2
+PLOT Batería (kvar) según el factor deseado|P*(ta-tan(acos(x)))|f1|1|cos φ
+MARK f2|Qc|Qc
+#END-MODULE

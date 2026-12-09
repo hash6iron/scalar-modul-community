@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Punto muerto y margen
+#CATEGORY: Economía y finanzas
+IMAGE img/equilibrio.bmp
+TEXT Unidades para cubrir costes o alcanzar un beneficio, apalancamiento y precio por margen.
+H Datos
+FIELD CF|Costes fijos|€|20000|0|1T
+FIELD p|Precio de venta|€|25|0.000001|1G
+FIELD cv|Coste variable unitario|€|15|0|1G
+FIELD q|Unidades vendidas||3000|0|1G
+FIELD B|Beneficio deseado|€|15000|-1T|1T
+FIELD ti|Impuesto|%|25|0|99
+FIELD mg|Margen sobre precio|%|45|0|99
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK p>cv|El precio debe superar el coste variable
+LET m|p-cv
+LET qe|CF/m
+LET Be|q*m-CF
+H Resultados
+FORMULA q* = CF/(p - cv)
+OUT Margen unitario|m|€
+OUT Margen sobre precio|100*m/p|%|4
+OUT Punto muerto|qe|unidades
+OUT Punto muerto en ventas|qe*p|€|7
+OUT Beneficio antes de impuestos|Be|€|7
+OUT Beneficio neto|Be-max(Be,0)*ti/100|€|7
+OUT Para el beneficio neto deseado|(CF+B/(1-ti/100))/m|unidades
+OUT Margen de seguridad|100*(q-qe)/max(q,0.000001)|%|4
+OUT Apalancamiento operativo|q*m/(Be+u(0.000001-abs(Be))*0.000001)||4
+OUT Precio para margen {mg} %|cv/(1-mg/100)|€
+OK ?Be>0|Hay beneficio.
+WARN ?Be<=0|No cubre costes: faltan {qe-q:5} unidades.
+PLOT Ingresos y costes (€)|p*x;CF+cv*x|0|2*max(qe,q*0.7)|unidades|ingresos;costes
+MARK qe|p*qe|punto muerto
+#END-MODULE

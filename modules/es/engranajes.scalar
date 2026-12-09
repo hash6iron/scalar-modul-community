@@ -1,0 +1,49 @@
+#SCALAR-MODULE: 2
+#MODULE: Engranajes rectos
+#CATEGORY: Mecánica
+IMAGE img/engrane.bmp
+TEXT Geometría, velocidades, fuerzas y tensión de flexión (Lewis) de un par de engranajes cilíndricos rectos de 20°.
+H Datos
+FIELD m|Módulo|mm|2|0.1|100
+FIELD za|Dientes del piñón z1||18|12|300
+FIELD zb|Dientes de la rueda z2||45|12|1000
+FIELD b|Ancho de diente|mm|20|0.5|2000
+FIELD P|Potencia|kW|1.5|0.0001|100000
+FIELD na|Velocidad del piñón|rpm|1450|0.01|100000
+FIELD re|Rendimiento|%|98|10|100
+FIELD sa|Tensión admisible|MPa|180|1|2000
+BUTTON CALC|CALCULAR
+RESULTS
+LET da|m*za
+LET db|m*zb
+LET i|zb/za
+LET Ta|P*1000*60/(2*pi*na)
+LET v|pi*da*na/60000
+LET Ft|2000*Ta/da
+LET Fr|Ft*tan(20*pi/180)
+LET Y|0.154-0.912/za
+LET Kv|(6+v)/6
+LET s|Ft*Kv/(b*m*pi*Y)
+H Geometría
+OUT Diámetros primitivos d1|da|mm
+OUT Diámetros primitivos d2|db|mm
+OUT Diámetro exterior del piñón|da+2*m|mm
+OUT Distancia entre ejes|(da+db)/2|mm
+OUT Relación de transmisión|i||5
+H Cinemática y fuerzas
+OUT Velocidad de la rueda|na/i|rpm
+OUT Par del piñón|Ta|N·m
+OUT Par de la rueda|Ta*i*re/100|N·m
+OUT Velocidad tangencial|v|m/s
+OUT Fuerza tangencial|Ft|N
+OUT Fuerza radial|Fr|N
+H Resistencia
+FORMULA σ = Ft·Kv/(b·m·π·y)
+OUT Factor de Lewis y|Y||4
+OUT Tensión de flexión|s|MPa
+OK ?s<=sa|Resiste: coeficiente {sa/s:3}.
+WARN ?s>sa|No resiste: aumenta el módulo o el ancho ({s/sa*b:3} mm).
+WARN ?za<17|Menos de 17 dientes: riesgo de socavado sin corrección.
+PLOT Tensión (MPa) según el ancho|Ft*Kv/(x*m*pi*Y);sa|b/2|2*b|b (mm)|tensión;admisible
+MARK b|s|
+#END-MODULE

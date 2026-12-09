@@ -1,0 +1,61 @@
+#SCALAR-MODULE: 2
+#MODULE: Subredes IPv4
+#CATEGORY: Redes
+IMAGE img/subred.bmp
+TEXT Red, difusión, intervalo de equipos y división en subredes a partir de una dirección y su prefijo.
+H Datos
+FIELD a|Octeto 1||192|0|255
+FIELD b|Octeto 2||168|0|255
+FIELD c|Octeto 3||20|0|255
+FIELD d|Octeto 4||77|0|255
+FIELD p|Prefijo||22|1|32
+FIELD ns|Dividir en subredes||4|1|65536
+FIELD nh|Equipos que necesito||100|1|1G
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET ip|((a*256+b)*256+c)*256+d
+LET ta|2^(32-p)
+LET re|floor(ip/ta)*ta
+LET br|re+ta-1
+LET mk|2^32-ta
+LET r1|floor(re/2^24)
+LET r2|floor(re/65536)-r1*256
+LET r3|floor(re/256)-r1*65536-r2*256
+LET r4|re-floor(re/256)*256
+LET b1|floor(br/2^24)
+LET b2|floor(br/65536)-b1*256
+LET b3|floor(br/256)-b1*65536-b2*256
+LET b4|br-floor(br/256)*256
+LET m1|floor(mk/2^24)
+LET m2|floor(mk/65536)-m1*256
+LET m3|floor(mk/256)-m1*65536-m2*256
+LET m4|mk-floor(mk/256)*256
+LET ho|max(ta-2,u(p-31)*(33-p))
+LET nb|ceil(log(ns)/log(2)-0.000000001)
+LET hb|ceil(log(nh+2)/log(2)-0.000000001)
+H Red {r1}.{r2}.{r3}.{r4}/{p}
+FORMULA Máscara {m1}.{m2}.{m3}.{m4}
+TEXT Red: {r1}.{r2}.{r3}.{r4}
+TEXT Difusión: {b1}.{b2}.{b3}.{b4}
+TEXT Primer equipo: {r1}.{r2}.{r3}.{r4+u(30.5-p)}
+TEXT Último equipo: {b1}.{b2}.{b3}.{b4-u(30.5-p)}
+OUT Direcciones|ta||10
+OUT Equipos utilizables|ho||10
+OUT Posición de la dirección|ip-re||10
+BOX ?a=10|Dirección privada (10.0.0.0/8).
+BOX ?a=127|Dirección de bucle local.
+BOX ?a*256+b=49320|Dirección privada (192.168.0.0/16).
+BOX ?u(a*256+b-44048)*u(44063.5-a*256-b)>0.5|Dirección privada (172.16.0.0/12).
+BOX ?u(a-224)*u(239.5-a)>0.5|Dirección de multidifusión.
+H Dividir en {ns} subredes
+OUT Nuevo prefijo|p+nb||4
+WARN ?p+nb>30|Las subredes quedan demasiado pequeñas.
+OUT Subredes que resultan|2^nb||8
+OUT Equipos en cada una|max(2^(32-p-nb)-2,0)||8
+OUT Salto entre subredes|2^(32-p-nb)|dir.|8
+H Para {nh} equipos
+OUT Prefijo mínimo|32-hb||4
+OUT Equipos disponibles|2^hb-2||10
+TABLE Prefijos|prefijo|max(p-3,1)|max(p-3,1)+7|8|equipos=max(2^(32-x)-2,1);redes 24=2^(24-x)
+#END-MODULE

@@ -1,0 +1,50 @@
+#SCALAR-MODULE: 2
+#MODULE: Radio link (Friis and Fresnel)
+#CATEGORY: Communications
+IMAGE img/radio.bmp
+TEXT Free-space link budget, Fresnel zone, Earth curvature and margin.
+H Data
+FIELD f|Frequency|MHz|2400|0.001|1M
+FIELD d|Distance|km|10|0.0001|1M
+FIELD Pt|Transmitter power|dBm|20|-50|100
+FIELD Gt|TX antenna gain|dBi|15|-30|80
+FIELD Gr|RX antenna gain|dBi|15|-30|80
+FIELD Lc|Cable losses|dB|2|0|100
+FIELD La|Other losses (rain...)|dB|3|0|200
+FIELD S|Sensitivity|dBm|-85|-200|50
+FIELD do|Obstacle at|km|4|0|1M
+FIELD hc|Clearance over obstacle|m|12|-1000|10000
+FIELD h1|Antenna 1 height|m|30|0|10000
+FIELD h2|Antenna 2 height|m|30|0|10000
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK do<d|The obstacle must be between the antennas
+LET la|299.792458/f
+LET FS|20*log(d)+20*log(f)+32.4478
+LET Pr|Pt+Gt+Gr-FS-Lc-La
+LET M|Pr-S
+LET rf|sqrt(la*do*(d-do)/d*1000)
+LET bu|do*(d-do)/12.75/1.3333
+LET ch|hc-bu
+H Budget
+FORMULA FSL = 32.45 + 20·log d + 20·log f
+OUT Wavelength|la*100|cm
+OUT Free-space loss|FS|dB
+OUT EIRP|Pt+Gt-Lc/2|dBm
+OUT Received power|Pr|dBm
+OUT Margin|M|dB|4
+OUT Range with 0 dB margin|d*10^(M/20)|km
+OK ?M>=10|Link with sufficient margin.
+WARN ?M<10|Margin below 10 dB.
+H Line of sight
+OUT Fresnel radius (obstacle)|rf|m
+OUT Earth bulge (k = 4/3)|bu|m
+OUT Net clearance|ch|m
+OUT Clear part of first zone|100*ch/rf|%|4
+OUT Radio horizon|4.12*(sqrt(h1)+sqrt(h2))|km
+OK ?ch>=0.6*rf|At least 60 % of the first zone is clear.
+WARN ?ch<0.6*rf|Fresnel zone obstructed: raise the antennas.
+PLOT Received power (dBm)|Pr+20*log(d/x);S|d/10|3*d|d (km)|signal;sensit.
+MARK d|Pr|
+#END-MODULE

@@ -1,0 +1,46 @@
+#SCALAR-MODULE: 2
+#MODULE: Dipolo y Yagi-Uda
+#CATEGORY: Antenas y RF
+IMAGE img/yagi.bmp
+TEXT Dimensiones de un dipolo y de una Yagi de 3 a 6 elementos (medidas de partida) y cálculo de la antena en un enlace.
+H Datos
+FIELD f|Frecuencia|MHz|144.5|0.1|100000
+FIELD vf|Factor de acortamiento||0.95|0.5|1
+CHOICE ne|Elementos de la Yagi|3|3=3|4=4|5=5|6=6
+FIELD P|Potencia|W|50|0.000001|1M
+FIELD d|Distancia|m|100|0.01|10M
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET la|299.792458/f
+LET di|la/2*vf
+LET G|(u(3.5-ne)*7.6+u(ne-3.5)*u(4.5-ne)*8.9+u(ne-4.5)*u(5.5-ne)*10)
+LET G|G+u(ne-5.5)*10.9
+LET bo|la*(0.2+0.19*(ne-2))
+LET Es|sqrt(30*P*10^(G/10))/d
+H Dipolo
+OUT Longitud de onda|la|m
+OUT Dipolo de media onda|di*100|cm
+OUT Cada brazo|di*50|cm
+OUT Monopolo de cuarto de onda|di*50|cm
+TEXT El dipolo presenta 73 Ω y 2.15 dBi en espacio libre.
+H Yagi de {ne} elementos
+OUT Reflector|la*49.5|cm
+OUT Excitado|la*47|cm
+OUT Primer director|la*44.5|cm
+OUT Último director|la*(44.5-0.7*(ne-3))|cm
+OUT Separación reflector-excitado|la*20|cm
+OUT Separación entre directores|la*19|cm
+OUT Longitud del soporte|bo*100|cm
+OUT Ganancia típica|G|dBi|4
+OUT Apertura efectiva|10^(G/10)*la^2/(4*pi)|m²
+OUT Haz a -3 dB (aprox.)|sqrt(32400/10^(G/10))|°
+H Campo a {d} m
+OUT Campo eléctrico|Es|V/m
+OUT Densidad de potencia|Es^2/377|W/m²
+WARN ?Es>28|Supera 28 V/m (referencia pública de 10 a 400 MHz).
+TEXT Medidas para elementos delgados y aislados del soporte; ajusta con un medidor de ROE.
+FN tr|x*pi/180
+FN dp|cos(pi/2*sin(tr))/max(abs(cos(tr)),0.001)
+PLOT Diagrama del dipolo|abs(dp)|-90|90|ángulo (°)
+#END-MODULE

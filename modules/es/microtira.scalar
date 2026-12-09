@@ -1,0 +1,47 @@
+#SCALAR-MODULE: 2
+#MODULE: Línea microstrip
+#CATEGORY: Antenas y RF
+IMAGE img/microtira.bmp
+TEXT Impedancia de una pista sobre plano de masa (Hammerstad) y anchura para una impedancia dada.
+H Datos
+FIELD er|Constante dieléctrica||4.4|1|20
+FIELD h|Altura del sustrato|mm|1.6|0.01|50
+FIELD W|Anchura de la pista|mm|3|0.01|500
+FIELD Zd|Impedancia deseada|Ω|50|10|200
+FIELD f|Frecuencia|MHz|2450|0.01|1M
+FIELD td|Tangente de pérdidas||0.02|0|1
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET r|W/h
+LET nw|u(1-r)
+LET F|1/sqrt(1+12/r)
+LET ee|(er+1)/2+(er-1)/2*(F+nw*0.04*(max(1-r,0))^2)
+LET z1|60/sqrt(ee)*ln(8/r+r/4)
+LET z2|120*pi/sqrt(ee)/(r+1.393+0.667*ln(r+1.444))
+LET Z|nw*z1+(1-nw)*z2
+LET A|Zd/60*sqrt((er+1)/2)+(er-1)/(er+1)*(0.23+0.11/er)
+LET wa|8*exp(A)/(exp(2*A)-2)
+LET B|377*pi/(2*Zd*sqrt(er))
+LET wb|2/pi*(B-1-ln(2*B-1)+(er-1)/(2*er)*(ln(B-1)+0.39-0.61/er))
+LET wd|u(2-wa)*wa+(1-u(2-wa))*wb
+LET la|299792.458/f/sqrt(ee)
+H Pista
+OUT Relación W/h|r||4
+OUT Constante efectiva|ee||5
+OUT Impedancia Z0|Z|Ω
+OUT Longitud de onda guiada|la|mm
+OUT Cuarto de onda|la/4|mm
+OUT Retardo|sqrt(ee)/0.299792458|ps/mm
+LET k|er/sqrt(ee)*(ee-1)/(er-1+0.000001)
+OUT Pérdida dieléctrica|2730*k*td*f/299792.458|dB/10cm|4
+H Diseño
+OUT Anchura para {Zd} Ω|wd*h|mm
+OK ?abs(Z-Zd)<0.05*Zd|La pista está a menos del 5 % de lo deseado.
+FN rr|x/h
+FN ex|(er+1)/2+(er-1)/2/sqrt(1+12/rr)
+FN za|60/sqrt(ex)*ln(8/rr+rr/4)
+FN zb|120*pi/sqrt(ex)/(rr+1.393+0.667*ln(rr+1.444))
+PLOT Impedancia (Ω)|u(1-rr)*za+(1-u(1-rr))*zb;Zd|0.2*h|5*h|W (mm)|Z0;deseada
+MARK W|Z|
+#END-MODULE

@@ -1,0 +1,54 @@
+#SCALAR-MODULE: 2
+#MODULE: Transferencia de Hohmann
+#CATEGORY: Astronomía
+IMAGE img/transfer.bmp
+TEXT Impulsos y duración para pasar entre dos órbitas circulares coplanarias, cambio de plano y combustible.
+H Datos
+CHOICE mu|Cuerpo central (GM)|1|Tierra=398600.4418|Sol=132712440018|Luna=4902.8|Marte=42828.37|Júpiter=126686534
+FIELD h1|Altura inicial|km|400|0|1T
+FIELD h2|Altura final|km|35786|0|1T
+FIELD di|Cambio de inclinación|°|0|0|180
+FIELD m|Masa inicial|kg|2000|0.001|1G
+FIELD Is|Impulso específico|s|320|1|100000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET RB|u(50000-mu)*u(mu-40000)*3389.5+u(4903-mu)*1737.4
+LET RB|RB+u(399000-mu)*u(mu-398000)*6378.137
+LET RB|RB+u(130000000-mu)*u(mu-120000000)*71492
+LET RB|RB+u(mu-1000000000)*696000
+LET r1|RB+h1
+LET r2|RB+h2
+LET v1|sqrt(mu/r1)
+LET v2|sqrt(mu/r2)
+LET a|(r1+r2)/2
+LET vp|sqrt(mu*(2/r1-1/a))
+LET va|sqrt(mu*(2/r2-1/a))
+LET d1|abs(vp-v1)
+LET dq|sqrt(v2^2+va^2-2*v2*va*cos(di*pi/180))
+LET dv|d1+dq
+LET tt|pi*sqrt(a^3/mu)
+LET mf|m*exp(-dv*1000/(Is*9.80665))
+LET w2|sqrt(mu/r2^3)
+H Órbitas
+OUT Velocidad inicial|v1|km/s
+OUT Velocidad final|v2|km/s
+OUT Periodo inicial|2*pi*r1/v1/3600|h
+OUT Periodo final|2*pi*r2/v2/3600|h
+H Transferencia
+OUT Primer impulso|d1|km/s
+OUT Segundo impulso (con plano)|dq|km/s
+OUT Total|dv|km/s
+OUT Duración|tt/3600|h
+OUT Ángulo de fase del objetivo|180-w2*tt*180/pi|°
+H Combustible
+OUT Masa final|mf|kg
+OUT Propelente|m-mf|kg
+OUT Relación de masas|m/mf||4
+FN rx|RB+x
+FN ea|sqrt(2*mu*max(1/r1-1/(r1+rx),0))
+FN eb|sqrt(2*mu*max(1/rx-1/(r1+rx),0))
+FN vx|sqrt(mu/rx)
+PLOT Impulso total sin cambio de plano (km/s)|abs(ea-v1)+abs(vx-eb)|0|1.5*max(h1,h2)+1|altura final (km)
+MARK h2|d1+abs(v2-va)|
+#END-MODULE

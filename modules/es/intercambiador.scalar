@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Intercambiador de calor
+#CATEGORY: Termotecnia
+IMAGE img/intercambiador.bmp
+TEXT Área de un intercambiador por la diferencia media logarítmica. El fluido frío se calcula por balance.
+H Datos
+FIELD mc|Caudal caliente|kg/s|1|0.000001|100000
+FIELD cc|Calor específico caliente|kJ/kg·K|4.18|0.1|20
+FIELD ta|Caliente: entrada|°C|80|-200|2000
+FIELD tb|Caliente: salida|°C|50|-200|2000
+FIELD mf|Caudal frío|kg/s|1.5|0.000001|100000
+FIELD cf|Calor específico frío|kJ/kg·K|4.18|0.1|20
+FIELD tc|Frío: entrada|°C|15|-200|2000
+FIELD U|Coeficiente global U|W/m²·K|900|0.1|100000
+CHOICE co|Circulación|1|Contracorriente=1|Paralelo=0
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK ta>tb|El caliente debe enfriarse
+LET Q|mc*cc*(ta-tb)
+LET td|tc+Q/(mf*cf)
+LET d1|co*(ta-td)+(1-co)*(ta-tc)
+LET db|co*(tb-tc)+(1-co)*(tb-td)
+CHECK min(d1,db)>0|Cruce de temperaturas imposible
+LET ig|u(0.0001-abs(d1-db))
+LET r|d1/db+ig*0.0002
+LET dm|(d1-db+ig*0.0002*db)/ln(r)
+LET A|Q*1000/(U*dm)
+LET Cm|min(mc*cc,mf*cf)
+H Resultados
+FORMULA A = Q/(U·ΔTml)
+OUT Potencia|Q|kW
+OUT Frío: salida|td|°C
+OUT Salto en un extremo|d1|°C
+OUT Salto en el otro|db|°C
+OUT Media logarítmica|dm|°C
+OUT Área necesaria|A|m²
+OUT NTU|U*A/(Cm*1000)||4
+OUT Eficiencia|100*Q/(Cm*(ta-tc))|%
+PLOT Temperaturas (°C), aprox. lineal|ta+(tb-ta)*x;co*td+(1-co)*tc+(2*co-1)*(tc-td)*x|0|1|recorrido|caliente;frío
+#END-MODULE

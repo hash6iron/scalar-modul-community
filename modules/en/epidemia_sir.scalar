@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: Epidemic (SIR model)
+#CATEGORY: Biomedicine
+IMAGE img/sir.bmp
+TEXT Course of an epidemic with prior vaccination and a measure that reduces contacts from a given day.
+H Data
+FIELD N|Population||100000|10|10G
+FIELD I0|Initial infected||10|1|1G
+FIELD R0|Reproduction number R0||2.5|0.1|30
+FIELD di|Infectious period|days|7|0.1|365
+FIELD va|Immune at start|%|10|0|99
+FIELD dm|Day of the measure|days|40|0|1000
+FIELD re|Contact reduction|%|0|0|99
+FIELD T|Simulated days|days|180|10|1500
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK I0<N|Too many initial infected
+LET ga|1/di
+LET be|R0*ga
+LET dt|T/ceil(T*2)
+LET i|I0/N
+LET s|max(1-va/100-i,0)
+LET s0|s
+LET mx|0
+LET dx|0
+STEP ni|s*(1-exp(-be*(1-re/100*u(x-dm))*i*dt))
+STEP s|s-ni
+STEP i|i+ni-i*(1-exp(-ga*dt))
+STEP dx|u(i-mx)*(x+dt)+(1-u(i-mx))*dx
+STEP mx|max(mx,i)
+SIM Population (%)|100*s;100*i;100*(1-s-i)|dt|ceil(T*2)|days|S;I;R
+H Results
+OUT Infected at peak|round(mx*N)||8
+OUT Peak day|dx|days|4
+OUT Total infected|round((s0-s)*N)||8
+OUT Attack rate|100*(s0-s)|%|4
+OUT Herd immunity|100*max(1-1/R0,0)|%|4
+OUT Initial effective R|R0*s0||4
+OUT Initial doubling time|ln(2)/max(be*s0-ga,0.000001)|days|4
+OK ?R0*s0<1|The epidemic does not grow.
+WARN ?R0*s0>=1|The epidemic grows: {100*max(1-1/R0,0):3} % would need to be immunized.
+#END-MODULE

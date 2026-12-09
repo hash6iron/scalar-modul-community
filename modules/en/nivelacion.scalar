@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Differential levelling
+#CATEGORY: Surveying and geodesy
+IMAGE img/nivela.bmp
+TEXT Four-station levelling run: elevations, misclosure, tolerance and adjustment.
+H Data
+FIELD ci|Starting elevation|m|100|-1000|10000
+FIELD cf|Known closing elevation|m|103.215|-1000|10000
+FIELD ea|Backsight 1|m|1.852|-10|10
+FIELD fa|Foresight 1|m|0.974|-10|10
+FIELD eb|Backsight 2|m|1.641|-10|10
+FIELD fb|Foresight 2|m|0.815|-10|10
+FIELD ec|Backsight 3|m|1.733|-10|10
+FIELD fc|Foresight 3|m|1.106|-10|10
+FIELD ed|Backsight 4|m|1.928|-10|10
+FIELD fd|Foresight 4|m|1.040|-10|10
+FIELD D|Total length|km|0.4|0.001|1000
+FIELD k|Tolerance (mm·√km)|mm|12|0.1|500
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET da|ea-fa
+LET db|eb-fb
+LET dc|ec-fc
+LET dd|ed-fd
+LET dt|da+db+dc+dd
+LET er|ci+dt-cf
+LET to|k*sqrt(D)
+LET cr|-er/4
+H Height differences
+BARS Height difference (m)|Leg 1=da;Leg 2=db;Leg 3=dc;Leg 4=dd
+OUT Measured difference|dt|m|6
+OUT Misclosure|er*1000|mm|4
+OUT Tolerance|to|mm|4
+OK ?abs(er)*1000<=to|Misclosure within tolerance.
+WARN ?abs(er)*1000>to|Out of tolerance: repeat the levelling.
+H Adjusted elevations
+OUT Correction per leg|cr*1000|mm|4
+OUT Point 1|ci+da+cr|m|7
+OUT Point 2|ci+da+db+2*cr|m|7
+OUT Point 3|ci+da+db+dc+3*cr|m|7
+OUT Point 4|ci+dt+4*cr|m|7
+FN ta|min(x,1)
+FN tb|min(max(x-1,0),1)
+FN tc|min(max(x-2,0),1)
+FN td|max(x-3,0)
+PLOT Profile (m)|ci+(da+cr)*ta+(db+cr)*tb+(dc+cr)*tc+(dd+cr)*td|0|4|station
+#END-MODULE

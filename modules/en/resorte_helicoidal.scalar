@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Helical compression spring
+#CATEGORY: Mechanics
+IMAGE img/helicoidal.bmp
+TEXT Rate, stress with the Wahl factor and lengths of a round-wire spring.
+H Data
+FIELD d|Wire diameter d|mm|2|0.05|200
+FIELD D|Mean diameter D|mm|16|0.2|5000
+FIELD N|Active coils N||8|1|500
+FIELD L0|Free length L0|mm|50|0.5|50000
+FIELD F|Force|N|80|0|10M
+CHOICE G|Material|1|Music wire=81.5|Stainless=71|Bronze=45
+FIELD ta|Allowable stress|MPa|700|1|3000
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK D>1.5*d|The index D/d is too small
+LET c|D/d
+LET k|G*1000*d^4/(8*D^3*N)
+LET kw|(4*c-1)/(4*c-4)+0.615/c
+LET t|8*kw*F*D/(pi*d^3)
+LET de|F/k
+LET Lb|(N+2)*d
+LET Fb|k*max(L0-Lb,0)
+H Results
+FORMULA k = G·d⁴/(8·D³·N)
+OUT Spring rate k|k|N/mm
+OUT Spring index|c||4
+OUT Wahl factor|kw||5
+OUT Deflection|de|mm
+OUT Loaded length|L0-de|mm
+OUT Solid length|Lb|mm
+OUT Force at solid|Fb|N
+OUT Maximum stress|t|MPa
+OUT Stored energy|F*de/2000|J
+OK ?max(t/ta,F/Fb)<=1|Works within the allowable stress without going solid.
+WARN ?t>ta|Exceeds the allowable stress.
+WARN ?F>Fb|The spring goes solid.
+WARN ?L0/D>4|High slenderness (L0/D = {L0/D:3}): it may buckle.
+PLOT Force (N) vs deflection|k*x|0|L0-Lb|deflection (mm)
+MARK de|F|working
+#END-MODULE

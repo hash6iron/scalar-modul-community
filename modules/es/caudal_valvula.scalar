@@ -1,0 +1,38 @@
+#SCALAR-MODULE: 2
+#MODULE: Caudal de una válvula neumática
+#CATEGORY: Neumática
+IMAGE img/valvula.bmp
+TEXT Caudal según ISO 6358 (conductancia C y relación crítica b) y tiempo de llenado de un cilindro.
+H Datos
+FIELD C|Conductancia C|l/s·bar|4|0.0001|10000
+FIELD b|Relación crítica b||0.3|0.05|0.6
+FIELD p1|Presión de entrada|bar|6|0.1|50
+FIELD p2|Presión de salida|bar|5|0|50
+FIELD tc|Temperatura del aire|°C|20|-40|150
+FIELD V|Volumen a llenar|l|0.5|0.0001|10000
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK p2<=p1|La salida debe tener menos presión
+LET P1|p1+1.01325
+LET P2|p2+1.01325
+LET r|P2/P1
+LET kt|sqrt(293.15/(tc+273.15))
+LET qm|C*P1*kt
+LET fr|max(r-b,0)/(1-b)
+LET q|qm*sqrt(max(1-fr^2,0))
+H Resultados
+FORMULA q = C·p1·√(1 - ((r - b)/(1 - b))²)
+OUT Relación de presiones r|r||4
+BOX ?r<=b|Flujo sónico: el caudal no depende de p2.
+BOX ?r>b|Flujo subsónico.
+OUT Caudal normal|q*60|Nl/min
+OUT Caudal máximo (sónico)|qm*60|Nl/min
+LET f6|(0.85741-b)/(1-b)
+OUT Caudal a 6 bar y Δp 1 bar|60*C*7.01325*sqrt(1-f6^2)|Nl/min
+OUT Llenado hasta 60 % (sónico)|V*0.6*p1/1.01325/qm|s
+OUT Diámetro efectivo|sqrt(C*5.02*4/pi)|mm
+FN rr|(x+1.01325)/P1
+FN ff|max(rr-b,0)/(1-b)
+PLOT Caudal (Nl/min) según p2|60*qm*sqrt(max(1-ff^2,0))|0|p1|p2 (bar)
+MARK p2|q*60|
+#END-MODULE

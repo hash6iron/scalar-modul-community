@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Atmósfera estándar (ISA)
+#CATEGORY: Navegación y aviación
+IMAGE img/atmos.bmp
+TEXT Temperatura, presión, densidad y velocidades hasta 20 km, con desviación de temperatura.
+H Datos
+FIELD h|Altitud|m|10000|-500|20000
+FIELD dT|Desviación ISA|°C|0|-60|60
+FIELD V|Velocidad verdadera|km/h|850|0|10000
+FIELD qn|QNH|hPa|1013.25|900|1080
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET ha|min(h,11000)
+LET Ti|288.15-0.0065*ha
+LET pa|101325*(Ti/288.15)^5.25588
+LET p|pa*exp(-max(h-11000,0)/6341.62)
+LET T|Ti+dT
+LET r|p/(287.053*T)
+LET a|sqrt(1.4*287.053*T)
+LET mu|0.000001458*T^1.5/(T+110.4)
+LET M|V/3.6/a
+LET qc|p*((1+0.2*M^2)^3.5-1)
+LET ci|sqrt(5*((qc/101325+1)^(2/7)-1))*340.294
+H Aire
+OUT Temperatura|T-273.15|°C
+OUT Presión|p/100|hPa
+OUT Densidad|r|kg/m³
+OUT Densidad relativa|r/1.225||4
+OUT Velocidad del sonido|a*3.6|km/h
+OUT Viscosidad dinámica|mu*1000000|µPa·s
+OUT Altitud de densidad|44330.8*(1-(r/1.225)^0.234969)|m
+H Vuelo
+OUT Número de Mach|M||4
+OUT Velocidad equivalente (EAS)|V*sqrt(r/1.225)|km/h
+OUT Velocidad calibrada (CAS)|ci*3.6|km/h
+OUT Presión dinámica|r*(V/3.6)^2/2|Pa
+OUT Temperatura de impacto|T*(1+0.2*M^2)-273.15|°C
+OUT Corrección por QNH|(qn-1013.25)*8.23|m
+WARN ?M>1|Vuelo supersónico: CAS no válida.
+FN hx|min(x,11)
+FN tx|288.15-6.5*hx
+FN px|1013.25*(tx/288.15)^5.25588*exp(-max(x-11,0)/6.34162)
+PLOT Presión (hPa)|px|0|20|h (km)
+MARK h/1000|p/100|
+PLOT Temperatura ISA (°C)|tx-273.15|0|20|h (km)
+MARK h/1000|Ti-273.15|
+#END-MODULE

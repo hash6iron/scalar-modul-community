@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Column buckling
+#CATEGORY: Materials
+IMAGE img/columna.bmp
+TEXT Euler critical load and resistance according to Eurocode 3 (curves a, b, c, d).
+H Data
+FIELD Em|Modulus E|GPa|210|0.1|1000
+FIELD fy|Yield strength|MPa|275|1|2000
+FIELD L|Length|m|3|0.01|1000
+CHOICE be|Supports|1|Pinned-pinned=1|Cantilever=2|Fixed-pinned=0.7|Fixed-fixed=0.5
+FIELD A|Cross-section|cm²|28.5|0.001|100000
+FIELD I|Minimum second moment|cm⁴|142|0.00001|100M
+CHOICE im|Buckling curve|2|a=0.21|b=0.34|c=0.49|d=0.76
+FIELD N|Applied load|kN|150|0|1M
+BUTTON CALC|CALCULATE
+RESULTS
+LET ir|sqrt(I/A)
+LET Lk|be*L
+LET es|Lk*100/ir
+LET Ne|pi^2*Em*I*0.01/Lk^2
+LET lb|sqrt(A*fy/10/Ne)
+LET ph|0.5*(1+im*(lb-0.2)+lb^2)
+LET ch|min(1/(ph+sqrt(max(ph^2-lb^2,0))),1)
+LET Nb|ch*A*fy/10/1.05
+H Results
+FORMULA Ncr = π²·E·I/(β·L)²
+OUT Radius of gyration|ir|cm
+OUT Buckling length|Lk|m
+OUT Slenderness|es||5
+OUT Euler critical load|Ne|kN
+OUT Non-dimensional slenderness|lb||4
+OUT Reduction factor χ|ch||4
+OUT Buckling resistance|Nb|kN
+OK ?N<=Nb|Complies: {100*N/Nb:3} % utilization.
+WARN ?N>Nb|Does not comply: {100*N/Nb:3} % utilization.
+FN l|max(x*be/Lk*lb,0.2)
+FN f|0.5*(1+im*(l-0.2)+l^2)
+FN cx|1/(f+sqrt(f^2-l^2))
+FN xe|pi^2*Em*I*0.01/(be*x)^2
+PLOT Resistance (kN) vs length|cx*A*fy/10/1.05;min(xe,A*fy/10)|L/10|2.5*L|L (m)|EC3;Euler
+MARK L|N|load
+#END-MODULE

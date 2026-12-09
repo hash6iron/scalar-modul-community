@@ -1,0 +1,32 @@
+#SCALAR-MODULE: 2
+#MODULE: Resistors in parallel and series
+#CATEGORY: Electricity
+IMAGE img/ohmpar.bmp
+TEXT Three resistors supplied in parallel, in series or mixed (R1 in series with R2 and R3 in parallel).
+H Data
+FIELD U|Voltage|V|12|0.000001|1M
+FIELD Ra|R1|Ω|100|0.000001|1G
+FIELD Rb|R2|Ω|220|0.000001|1G
+FIELD Rc|R3|Ω|470|0.000001|1G
+CHOICE mo|Connection|1|Parallel=1|Series=2|Mixed=3
+BUTTON CALC|CALCULATE
+RESULTS
+LET p1|u(1.5-mo)
+LET p2|u(mo-1.5)*u(2.5-mo)
+LET p3|u(mo-2.5)
+LET bc|Rb*Rc/(Rb+Rc)
+LET Rp|1/(1/Ra+1/Rb+1/Rc)
+LET Rt|p1*Rp+p2*(Ra+Rb+Rc)+p3*(Ra+bc)
+LET It|U/Rt
+LET U1|p1*U+(p2+p3)*It*Ra
+LET U2|p1*U+p2*It*Rb+p3*It*bc
+LET U3|p1*U+p2*It*Rc+p3*It*bc
+H Network
+OUT Equivalent resistance|Rt|Ω
+OUT Total current|It|A
+OUT Total power|U*It|W
+H Each resistor
+BARS Current (A)|R1=U1/Ra;R2=U2/Rb;R3=U3/Rc
+BARS Voltage (V)|R1=U1;R2=U2;R3=U3
+BARS Power (W)|R1=U1^2/Ra;R2=U2^2/Rb;R3=U3^2/Rc
+#END-MODULE

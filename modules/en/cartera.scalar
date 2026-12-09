@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Two-asset portfolio
+#CATEGORY: Economics and finance
+IMAGE img/frontera.bmp
+TEXT Efficient frontier, minimum variance, tangency portfolio (Sharpe) and CAPM.
+H Data
+FIELD ra|Return of A|%|9|-100|1000
+FIELD sa|Volatility of A|%|20|0.01|1000
+FIELD rb|Return of B|%|4|-100|1000
+FIELD sb|Volatility of B|%|7|0.01|1000
+FIELD co|Correlation||0.2|-0.99|0.99
+FIELD wa|Weight of A|%|40|-200|300
+FIELD rf|Risk-free asset|%|2|-50|100
+FIELD be|Asset beta||1.2|-10|10
+FIELD rm|Market return|%|7|-100|1000
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET w|wa/100
+LET cv|co*sa*sb
+LET R|w*ra+(1-w)*rb
+LET s|sqrt(w^2*sa^2+(1-w)^2*sb^2+2*w*(1-w)*cv)
+LET wm|(sb^2-cv)/(sa^2+sb^2-2*cv)
+LET sm|sqrt(wm^2*sa^2+(1-wm)^2*sb^2+2*wm*(1-wm)*cv)
+LET ea|ra-rf
+LET eb|rb-rf
+LET wt|(ea*sb^2-eb*cv)/(ea*sb^2+eb*sa^2-(ea+eb)*cv)
+LET Rt|wt*ra+(1-wt)*rb
+LET st|sqrt(wt^2*sa^2+(1-wt)^2*sb^2+2*wt*(1-wt)*cv)
+H Your portfolio
+OUT Expected return|R|%
+OUT Volatility|s|%
+OUT Sharpe ratio|(R-rf)/s||4
+OUT 95 % one-year VaR|1.645*s-R|%|4
+H Optimal portfolios
+OUT Minimum variance: weight of A|100*wm|%|4
+OUT Minimum variance: volatility|sm|%|4
+OUT Tangency: weight of A|100*wt|%|4
+OUT Tangency: Sharpe|(Rt-rf)/st||4
+H CAPM
+FORMULA E(r) = rf + β·(rm - rf)
+OUT Required return|rf+be*(rm-rf)|%
+FN a2|x^2*sa^2+(1-x)^2*sb^2+2*x*(1-x)*cv
+PLOTXY Frontier: return (%)|sqrt(a2)|x*ra+(1-x)*rb|-0.2|1.2|volatility (%)
+MARK s|R|your portfolio
+MARK st|Rt|
+TEXT Indicative, educational calculation: not financial advice.
+#END-MODULE

@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Normal distribution
+#CATEGORY: Statistics and quality
+IMAGE img/campana.bmp
+TEXT Probabilities between two values and percentiles of a normal variable.
+H Data
+FIELD m|Mean μ||100|-1G|1G
+FIELD s|Standard deviation σ||15|0.000001|1G
+FIELD a|Value a||85|-1G|1G
+FIELD b|Value b||120|-1G|1G
+FIELD p|Target percentile|%|95|0.001|99.999
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK a<=b|a must be less than or equal to b
+LET za|max(-8,min(8,(a-m)/s))
+LET zb|max(-8,min(8,(b-m)/s))
+LET k|0.3989422804
+LET Fa|0.5+k*INTEG(exp(-x^2/2),0,za)
+LET Fb|0.5+k*INTEG(exp(-x^2/2),0,zb)
+LET pp|min(p,100-p)/100
+LET t|sqrt(-2*ln(pp))
+LET nu|2.515517+0.802853*t+0.010328*t^2
+LET de|1+1.432788*t+0.189269*t^2+0.001308*t^3
+LET z0|t-nu/de
+LET q0|0.5-k*INTEG(exp(-x^2/2),0,z0)
+LET z1|z0+(q0-pp)/(k*exp(-z0^2/2))
+LET z|(2*u(p-50)-1)*z1
+H Probabilities
+OUT z of a|(a-m)/s||5
+OUT z of b|(b-m)/s||5
+OUT P(X < a)|100*Fa|%|5
+OUT P(a < X < b)|100*(Fb-Fa)|%|5
+OUT P(X > b)|100*(1-Fb)|%|5
+H Percentile {p}
+OUT z|z||6
+OUT Value|m+z*s||6
+TABLE Empirical rule|k·σ|1|3|3|from=m-x*s;to=m+x*s
+FN d|exp(-((x-m)/s)^2/2)*k/s
+PLOT Density|d;u(x-a)*u(b-x)*d|m-4*s|m+4*s|x|density;a to b
+MARK m+z*s|exp(-z^2/2)*k/s|percentile
+#END-MODULE

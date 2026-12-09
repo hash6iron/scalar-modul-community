@@ -1,0 +1,35 @@
+#SCALAR-MODULE: 2
+#MODULE: IPv6 addressing plan
+#CATEGORY: Networks
+IMAGE img/subred.bmp
+TEXT Splitting an IPv6 prefix: number of subnets, hierarchy levels and addresses.
+H Data
+FIELD p|Assigned prefix||48|1|127
+FIELD s|Subnet prefix||64|1|128
+FIELD n1|Sites||12|1|1G
+FIELD n2|Networks per site||40|1|1G
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK s>=p|The subnet must be longer than the prefix
+LET ni|s-p
+LET b1|4*ceil(log(n1)/log(2)/4-0.000000001)
+LET b2|4*ceil(log(n2)/log(2)/4-0.000000001)
+LET ub|ni-b1-b2
+H Result
+OUT Subnet bits|ni||4
+OUT /{s} subnets|2^ni||6
+OUT Addresses per subnet|2^(128-s)||4
+OUT Subnet hex digits|ni/4||4
+H Hierarchy (aligned to hex digits)
+OUT Bits for {n1} sites|b1||4
+OUT Possible sites|2^b1||6
+OUT Prefix of each site|p+b1||4
+OUT Bits for networks|b2||4
+OUT Possible networks per site|2^b2||6
+OUT Spare bits|ub||4
+OK ?ub>=0|The plan fits in the prefix.
+WARN ?ub<0|{-ub} bits short: request a shorter prefix.
+TEXT Use /64 on networks with hosts (SLAAC), /127 on point-to-point links and /128 on loopbacks.
+TABLE /64 subnets vs prefix|prefix|32|64|9|subnets=2^(64-x)
+#END-MODULE

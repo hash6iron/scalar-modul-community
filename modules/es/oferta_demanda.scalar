@@ -1,0 +1,38 @@
+#SCALAR-MODULE: 2
+#MODULE: Oferta y demanda
+#CATEGORY: Economía y finanzas
+IMAGE img/mercado.bmp
+TEXT Mercado lineal: equilibrio, excedentes, elasticidades y efecto de un impuesto por unidad.
+H Datos
+FIELD a|Demanda: precio máximo|€|100|0.0001|1G
+FIELD b|Demanda: pendiente|€/ud|0.5|0.000001|1M
+FIELD c|Oferta: precio mínimo|€|10|-1G|1G
+FIELD d|Oferta: pendiente|€/ud|0.4|0.000001|1M
+FIELD t|Impuesto por unidad|€|9|0|1G
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK a>c+t|No hay intercambio con esos datos
+LET q|(a-c)/(b+d)
+LET p|a-b*q
+LET qt|(a-c-t)/(b+d)
+LET pc|a-b*qt
+H Equilibrio
+FORMULA a - b·q = c + d·q
+OUT Cantidad|q|unidades
+OUT Precio|p|€
+OUT Excedente del consumidor|b*q^2/2|€
+OUT Excedente del productor|d*q^2/2|€
+OUT Elasticidad de la demanda|-p/(b*q)||4
+OUT Elasticidad de la oferta|p/(d*q)||4
+H Con el impuesto
+OUT Cantidad|qt|unidades
+OUT Precio que paga el comprador|pc|€
+OUT Precio que recibe el vendedor|pc-t|€
+OUT Recaudación|t*qt|€
+OUT Pérdida de eficiencia|t*(q-qt)/2|€
+OUT Parte que paga el comprador|100*b/(b+d)|%|4
+PLOT Precio (€)|a-b*x;c+d*x;c+t+d*x|0|1.3*q|cantidad|D;O;O+imp.
+MARK q|p|equilibrio
+MARK qt|pc|con impuesto
+#END-MODULE

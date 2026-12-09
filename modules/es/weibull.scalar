@@ -1,0 +1,59 @@
+#SCALAR-MODULE: 2
+#MODULE: Fiabilidad Weibull
+#CATEGORY: Estadística y calidad
+IMAGE img/banera.bmp
+TEXT Fiabilidad, tasa de fallo, vida media, sustitución preventiva y sistemas en serie o paralelo.
+H Datos
+FIELD be|Forma β||2|0.2|20
+FIELD et|Escala η|h|5000|0.000001|1T
+FIELD t|Tiempo|h|1000|0.000001|1T
+FIELD R0|Fiabilidad deseada|%|90|0.01|99.9999
+FIELD n|Componentes iguales||3|1|10000
+FIELD mt|Tiempo de reparación|h|24|0|1M
+FIELD Cp|Coste preventivo|€|100|0.0001|1G
+FIELD Cf|Coste de avería|€|800|0.0001|1G
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET R|exp(-(t/et)^be)
+LET h|be/et*(t/et)^(be-1)
+LET s|1/be
+LET z|s+6
+LET lg|(z-0.5)*ln(z)-z+0.91893853+1/(12*z)-1/(360*z^3)
+LET G|exp(lg)/((1+s)*(2+s)*(3+s)*(4+s)*(5+s))
+LET MT|et*G
+LET q|2*s
+LET zz|q+6
+LET l2|(zz-0.5)*ln(zz)-zz+0.91893853+1/(12*zz)-1/(360*zz^3)
+LET G2|exp(l2)/((1+q)*(2+q)*(3+q)*(4+q)*(5+q))
+H A las {t} h
+FORMULA R(t) = e^(-(t/η)^β)
+OUT Fiabilidad|100*R|%|5
+OUT Tasa de fallo|h*1000000|por Mh
+OUT Serie de {n}|100*R^n|%|5
+OUT Paralelo de {n}|100*(1-(1-R)^n)|%|6
+H Vida
+OUT Vida media (MTTF)|MT|h
+OUT Desviación|et*sqrt(max(G2-G^2,0))|h
+OUT Mediana|et*ln(2)^s|h
+OUT Vida con {R0} % de fiabilidad|et*(-ln(R0/100))^s|h
+OUT Disponibilidad|100*MT/(MT+mt)|%|6
+BOX ?be<0.95|Fallos infantiles: la tasa disminuye.
+BOX ?abs(be-1)<=0.05|Fallos aleatorios: tasa constante.
+BOX ?be>1.05|Desgaste: conviene la sustitución preventiva.
+LET dt|et*2.5/200
+LET T|dt
+LET I|0
+LET mn|1000000000000
+LET to|0
+STEP I|I+dt*exp(-((T-dt/2)/et)^be)
+STEP F|1-exp(-(T/et)^be)
+STEP c|(Cp*(1-F)+Cf*F)/I
+STEP to|u(mn-c)*T+(1-u(mn-c))*to
+STEP mn|min(mn,c)
+STEP T|T+dt
+SIM Fiabilidad (%)|100*(1-F)|dt|200|t (h)
+OUT Sustitución óptima|to|h|4
+OUT Coste mínimo por 1000 h|mn*1000|€
+OUT Coste sin prevenir por 1000 h|Cf/MT*1000|€
+#END-MODULE

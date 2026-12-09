@@ -1,0 +1,44 @@
+#SCALAR-MODULE: 2
+#MODULE: Préstamo e hipoteca
+#CATEGORY: Economía y finanzas
+IMAGE img/cuotas.bmp
+TEXT Préstamo de cuota constante (sistema francés), TAE con comisión y efecto de amortizar anticipadamente.
+H Datos
+FIELD C|Capital|€|150000|1|1G
+FIELD t|Interés nominal anual|%|3|0.01|100
+FIELD n|Plazo|años|25|0.1|100
+FIELD co|Comisión de apertura|%|0.5|0|20
+FIELD ex|Amortización anticipada|€|10000|0|1G
+FIELD m|Se hace tras|meses|36|0|1200
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK m<12*n|La amortización debe hacerse antes del final
+LET i|t/1200
+LET N|round(12*n)
+LET a|C*i/(1-(1+i)^(-N))
+LET S|C*(1+i)^m-a*((1+i)^m-1)/i
+CHECK ex<S|La amortización supera la deuda pendiente
+LET S2|S-ex
+LET n2|-ln(1-S2*i/a)/ln(1+i)
+LET c2|S2*i/(1-(1+i)^(m-N))
+LET Cf|C*(1-co/100)
+LET it|BISECT(a*(1-(1+x)^(-N))/x-Cf,0.0000001,0.5)
+H Préstamo
+FORMULA cuota = C·i/(1 - (1+i)^(-n))
+OUT Cuota mensual|a|€|7
+OUT Total de intereses|N*a-C|€|8
+OUT Total pagado|N*a+C*co/100|€|8
+OUT TAE|100*((1+it)^12-1)|%|4
+OUT Esfuerzo: renta para el 35 %|a/0.35|€/mes|6
+H Amortización anticipada
+OUT Deuda en el mes {m}|S|€|8
+OUT Si reduces plazo: meses menos|N-m-n2||5
+OUT Si reduces plazo: ahorro|(N-m)*a-n2*a-ex|€|7
+OUT Si reduces cuota: nueva cuota|c2|€|7
+OUT Si reduces cuota: ahorro|(N-m)*(a-c2)-ex|€|7
+PLOT Deuda pendiente (€)|C*(1+i)^(12*x)-a*((1+i)^(12*x)-1)/i|0|n|años
+MARK m/12|S|anticipo
+TABLE Cuadro anual|año|0|n|6|deuda=C*(1+i)^(12*x)-a*((1+i)^(12*x)-1)/i;pagado=12*x*a
+TEXT Cálculo orientativo y educativo: no es asesoramiento financiero.
+#END-MODULE

@@ -1,0 +1,47 @@
+#SCALAR-MODULE: 2
+#MODULE: Wind triangle
+#CATEGORY: Navigation and aviation
+IMAGE img/viento.bmp
+TEXT Heading to fly, ground speed, time and fuel with wind. Wind is given by the direction it blows from.
+H Data
+FIELD ru|Desired track|°|68|0|360
+FIELD ta|True airspeed (TAS)|kt|110|0.1|5000
+FIELD dw|Wind: from|°|320|0|360
+FIELD vw|Wind: speed|kt|22|0|1000
+FIELD de|Variation (east +)|°|1|-90|90
+FIELD di|Distance|NM|85|0.001|20000
+FIELD ga|Fuel flow|l/h|32|0|100000
+FIELD pi2|Runway: heading|°|40|0|360
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET k|pi/180
+LET an|(dw-ru)*k
+LET sx|vw*sin(an)/ta
+CHECK abs(sx)<1|The crosswind exceeds the airspeed
+LET wc|asin(sx)
+LET gs|ta*cos(wc)-vw*cos(an)
+CHECK gs>0|The headwind prevents any progress
+LET hv|ru+wc/k
+LET hd|hv-360*floor(hv/360)
+LET hm|hd-de
+LET hg|hm-360*floor(hm/360)
+LET t|di/gs
+LET ac|(dw-pi2)*k
+H Flight
+OUT Wind correction angle|wc/k|°
+OUT True heading|hd|°
+OUT Magnetic heading|hg|°
+OUT Ground speed|gs|kt
+OUT Headwind (+) or tailwind (-)|vw*cos(an)|kt
+OUT Time|t*60|min
+OUT Fuel|t*ga|l
+OUT Fuel + 45 min|(t+0.75)*ga|l
+H Runway
+OUT Headwind|vw*cos(ac)|kt
+OUT Crosswind|abs(vw*sin(ac))|kt
+FN q|(dw-x)*k
+FN sn|vw*sin(q)/ta
+PLOT Ground speed (kt)|ta*sqrt(max(1-sn^2,0))-vw*cos(q)|0|360|track (°)
+MARK ru|gs|current
+#END-MODULE

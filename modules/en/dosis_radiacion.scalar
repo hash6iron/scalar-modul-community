@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Radiation dose and shielding
+#CATEGORY: Biomedicine
+IMAGE img/blindaje.bmp
+TEXT Dose rate of a gamma point source with decay, distance and shielding. Educational estimate.
+H Data
+CHOICE G|Isotope (µSv·m²/h·MBq)|1|Co-60=0.351|Cs-137=0.0927|Ir-192=0.130|I-131=0.0595|Tc-99m=0.0195
+FIELD A0|Initial activity|MBq|1000|0.000001|1G
+FIELD th|Half-life|days|1925|0.0001|1G
+FIELD t|Elapsed time|days|365|0|1G
+FIELD d|Distance|m|2|0.01|10000
+FIELD hv|Half-value layer|cm|1.2|0.001|1000
+FIELD g|Shield thickness|cm|3|0|1000
+FIELD te|Exposure time|h|2|0|10000
+FIELD li|Target rate|µSv/h|2.5|0.000001|1M
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET A|A0*2^(-t/th)
+LET H0|G*A/d^2
+LET T|2^(-g/hv)
+LET H|H0*T
+H Source
+OUT Current activity|A|MBq
+OUT Activity|A/37000|Ci
+OUT Decay constant|ln(2)/(th*86400)|1/s
+H Dose
+FORMULA H = Γ·A/d² · 2^(-e/x½)
+OUT Unshielded rate|H0|µSv/h
+OUT Shield transmission|100*T|%|4
+OUT Shielded rate|H|µSv/h
+OUT Dose in {te} h|H*te|µSv
+OUT Share of annual limit (1 mSv)|H*te/10|%|4
+H For {li} µSv/h
+OUT Distance with this shield|sqrt(G*A*T/li)|m
+OUT Shield at this distance|max(hv*log(H0/li)/log(2),0)|cm
+OK ?H<=li|The rate is below the target.
+WARN ?H>li|The rate exceeds the target.
+PLOT Rate (µSv/h) vs distance|G*A*T/x^2;li|d/2|4*d|d (m)|rate;target
+MARK d|H|
+#END-MODULE

@@ -1,0 +1,49 @@
+#SCALAR-MODULE: 2
+#MODULE: Bono: precio y duración
+#CATEGORY: Economía y finanzas
+IMAGE img/bono.bmp
+TEXT Precio teórico, rentabilidad a partir del precio de mercado, duración y convexidad de un bono con cupón.
+H Datos
+FIELD N|Nominal|€|1000|0.01|1G
+FIELD c|Cupón anual|%|4|0|100
+FIELD m|Cupones por año||2|1|12
+FIELD n|Años al vencimiento||8|0.25|100
+FIELD y|Rentabilidad exigida|%|3.5|0.01|100
+FIELD Pm|Precio de mercado|€|980|0.01|1G
+FIELD dy|Cambio de tipos|puntos|1|-20|20
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET T|round(n*m)
+LET k|N*c/100/m
+LET i|y/100/m
+LET v|1/(1+i)
+LET af|(1-v^T)/i
+LET P|k*af+N*v^T
+LET ia|((1+i)*af-T*v^T)/i
+LET D|(k*ia+T*N*v^T)/P/m
+LET Dm|D/(1+i)
+LET j|BISECT(k*(1-(1+x)^(-T))/x+N*(1+x)^(-T)-Pm,0.0000001,1)
+LET hp|0.0001/m
+LET vu|1/(1+i+hp)
+LET vl|1/(1+i-hp)
+LET Pu|k*(1-vu^T)/(i+hp)+N*vu^T
+LET Pl|k*(1-vl^T)/(i-hp)+N*vl^T
+LET Cx|(Pu+Pl-2*P)/(P*0.0001^2)
+H Valoración
+OUT Precio teórico|P|€|7
+OUT Cupón por periodo|k|€
+OUT TIR a precio de mercado|100*((1+j)^m-1)|%|5
+OUT Rentabilidad corriente|100*k*m/Pm|%|4
+BOX ?Pm<P|Cotiza por debajo del precio teórico.
+BOX ?Pm>P|Cotiza por encima del precio teórico.
+H Sensibilidad
+OUT Duración de Macaulay|D|años|5
+OUT Duración modificada|Dm||5
+OUT Convexidad|Cx||5
+OUT Variación si cambia {dy} p.|100*(-Dm*dy/100+Cx/2*(dy/100)^2)|%|4
+FN w|x/100/m
+PLOT Precio (€) según la rentabilidad|k*(1-(1+w)^(-T))/w+N*(1+w)^(-T)|0.1|3*max(y,1)|rentabilidad (%)
+MARK y|P|
+TEXT Cálculo orientativo y educativo: no es asesoramiento financiero.
+#END-MODULE

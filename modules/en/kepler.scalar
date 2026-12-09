@@ -1,0 +1,51 @@
+#SCALAR-MODULE: 2
+#MODULE: Keplerian orbit
+#CATEGORY: Astronomy
+IMAGE img/elipse.bmp
+TEXT Elliptical orbit from its minimum and maximum distances to the centre: period, speeds and position over time.
+H Data
+CHOICE mu|Central body (GM)|1|Earth=398600.4418|Sun=132712440018|Moon=4902.8|Mars=42828.37|Jupiter=126686534
+FIELD rp|Periapsis (from centre)|km|7000|1|1T
+FIELD ra|Apoapsis (from centre)|km|42164|1|1T
+FIELD t|Time since periapsis|h|2|0|1G
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK ra>=rp|The apoapsis must be greater than the periapsis
+LET RB|u(50000-mu)*u(mu-40000)*3389.5+u(4903-mu)*1737.4
+LET RB|RB+u(399000-mu)*u(mu-398000)*6378.137
+LET RB|RB+u(130000000-mu)*u(mu-120000000)*71492
+LET RB|RB+u(mu-1000000000)*696000
+LET a|(rp+ra)/2
+LET ex|(ra-rp)/(ra+rp)
+LET b|a*sqrt(1-ex^2)
+LET n|sqrt(mu/a^3)
+LET T|2*pi/n
+LET M0|n*t*3600/(2*pi)
+LET M|2*pi*(M0-floor(M0))
+LET Ec|BISECT(x-ex*sin(x)-M,-0.1,6.4)
+LET r|a*(1-ex*cos(Ec))
+LET ke|sqrt((1+ex)/(1-ex))
+LET th|2*atan(ke*sin(Ec/2)/(cos(Ec/2)+0.0000000000001))
+LET tg|th*180/pi+360*u(-th-0.0000001)
+H Orbit
+OUT Semi-major axis|a|km|7
+OUT Eccentricity|ex||6
+OUT Period|T/3600|h|6
+OUT Speed at periapsis|sqrt(mu*(2/rp-1/a))|km/s
+OUT Speed at apoapsis|sqrt(mu*(2/ra-1/a))|km/s
+OUT Escape velocity (periapsis)|sqrt(2*mu/rp)|km/s
+OUT Specific energy|-mu/(2*a)|km²/s²
+WARN ?rp<RB|The periapsis lies inside the central body.
+H At {t} h
+FORMULA E - e·sin E = M
+OUT Mean anomaly|M*180/pi|°
+OUT Eccentric anomaly|Ec*180/pi|°
+OUT True anomaly|tg|°
+OUT Distance|r|km|7
+OUT Altitude|r-RB|km|7
+OUT Speed|sqrt(mu*(2/r-1/a))|km/s
+PLOTXY Orbit (km)|a*(cos(x)-ex)|b*sin(x)|0|2*pi|x (km)
+MARK a*(cos(Ec)-ex)|b*sin(Ec)|satellite
+MARK 0|0|focus
+#END-MODULE

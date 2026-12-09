@@ -1,0 +1,33 @@
+#SCALAR-MODULE: 2
+#MODULE: Amortización de un activo
+#CATEGORY: Economía y finanzas
+IMAGE img/deprec.bmp
+TEXT Depreciación lineal, degresiva por porcentaje constante y por suma de dígitos.
+H Datos
+FIELD C|Coste|€|30000|0.01|1T
+FIELD R|Valor residual|€|3000|0.01|1T
+FIELD n|Vida útil|años|6|1|60
+FIELD k|Año a consultar||3|1|60
+FIELD ti|Impuesto de sociedades|%|25|0|100
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK R<C|El residual debe ser menor que el coste
+CHECK k<=n|El año debe estar dentro de la vida útil
+LET a|(C-R)/n
+LET q|1-(R/C)^(1/n)
+LET sd|n*(n+1)/2
+LET d2a|C*(1-q)^(k-1)*q
+LET d3|(C-R)*(n-k+1)/sd
+H Año {k}
+BARS Cuota de amortización (€)|Lineal=a;Degresiva=d2a;Suma dígitos=d3
+OUT Cuota lineal|a|€|7
+OUT Porcentaje degresivo|100*q|%|5
+OUT Cuota degresiva|d2a|€|7
+OUT Cuota por suma de dígitos|d3|€|7
+OUT Valor neto lineal|C-a*k|€|7
+OUT Valor neto degresivo|C*(1-q)^k|€|7
+OUT Ahorro fiscal (lineal)|a*ti/100|€|7
+PLOT Valor neto (€)|C-a*x;C*(1-q)^x|0|n|años|lineal;degresiva
+TABLE Valor neto|año|0|n|7|lineal=C-a*x;degresiva=C*(1-q)^x
+#END-MODULE

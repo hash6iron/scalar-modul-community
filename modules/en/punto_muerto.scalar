@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Break-even and margin
+#CATEGORY: Economics and finance
+IMAGE img/equilibrio.bmp
+TEXT Units needed to cover costs or reach a profit, operating leverage and price from a margin.
+H Data
+FIELD CF|Fixed costs|€|20000|0|1T
+FIELD p|Selling price|€|25|0.000001|1G
+FIELD cv|Unit variable cost|€|15|0|1G
+FIELD q|Units sold||3000|0|1G
+FIELD B|Target profit|€|15000|-1T|1T
+FIELD ti|Tax|%|25|0|99
+FIELD mg|Margin on price|%|45|0|99
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK p>cv|The price must exceed the variable cost
+LET m|p-cv
+LET qe|CF/m
+LET Be|q*m-CF
+H Results
+FORMULA q* = FC/(p - vc)
+OUT Unit margin|m|€
+OUT Margin on price|100*m/p|%|4
+OUT Break-even point|qe|units
+OUT Break-even sales|qe*p|€|7
+OUT Profit before tax|Be|€|7
+OUT Net profit|Be-max(Be,0)*ti/100|€|7
+OUT For the target net profit|(CF+B/(1-ti/100))/m|units
+OUT Margin of safety|100*(q-qe)/max(q,0.000001)|%|4
+OUT Operating leverage|q*m/(Be+u(0.000001-abs(Be))*0.000001)||4
+OUT Price for {mg} % margin|cv/(1-mg/100)|€
+OK ?Be>0|There is a profit.
+WARN ?Be<=0|Costs not covered: {qe-q:5} units short.
+PLOT Revenue and costs (€)|p*x;CF+cv*x|0|2*max(qe,q*0.7)|units|revenue;costs
+MARK qe|p*qe|break-even
+#END-MODULE

@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Instalación fotovoltaica
+#CATEGORY: Energía
+IMAGE img/solar.bmp
+TEXT Dimensionado de una instalación aislada: paneles, baterías, regulador y potencia según la temperatura.
+H Datos
+FIELD Ec|Consumo diario|Wh|3000|1|100M
+FIELD hs|Horas de sol pico|h|4|0.1|12
+FIELD Pp|Potencia del panel|Wp|450|1|2000
+FIELD PR|Rendimiento global|%|75|10|100
+FIELD Vb|Tensión de baterías|V|48|6|1000
+FIELD da|Días de autonomía||2|0.1|30
+FIELD pd|Profundidad de descarga|%|80|10|100
+FIELD ct|Coef. temperatura|%/°C|-0.35|-1|0
+FIELD ta|Temperatura ambiente|°C|35|-40|60
+FIELD NO|NOCT del panel|°C|45|20|80
+BUTTON CALC|CALCULAR
+RESULTS
+LET Pn|Ec/(hs*PR/100)
+LET n|ceil(Pn/Pp)
+LET Cb|Ec*da/(pd/100*Vb)
+LET Tc|ta+(NO-20)/800*1000
+LET Pt|Pp*(1+ct/100*(Tc-25))
+LET Ed|n*Pp*hs*PR/100
+H Generador
+OUT Potencia necesaria|Pn|Wp
+OUT Número de paneles|n||4
+OUT Potencia instalada|n*Pp|Wp
+OUT Energía diaria producida|Ed|Wh
+OUT Energía anual|Ed*0.365|kWh
+H Baterías y regulador
+OUT Capacidad|Cb|Ah
+OUT Energía almacenada|Cb*Vb/1000|kWh
+OUT Corriente del regulador (x1.25)|1.25*n*Pp/Vb|A
+H Temperatura
+OUT Célula a 1000 W/m²|Tc|°C
+OUT Potencia real del panel|Pt|W
+OK ?Ed>=Ec|La producción cubre el consumo ({100*Ed/Ec:3} %).
+PLOT Potencia del panel (W) según irradiancia|Pp*x/1000*(1+ct/100*(ta+(NO-20)/800*x-25))|0|1200|G (W/m²)
+MARK 1000|Pt|
+#END-MODULE

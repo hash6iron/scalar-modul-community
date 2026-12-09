@@ -1,0 +1,58 @@
+#SCALAR-MODULE: 2
+#MODULE: Farmacocinética oral
+#CATEGORY: Biomedicina
+IMAGE img/dosis.bmp
+TEXT Modelo de un compartimento con absorción de primer orden y dosis repetidas. Uso educativo: no sirve para prescribir.
+H Datos
+FIELD D|Dosis|mg|500|0.0001|1M
+FIELD F|Biodisponibilidad|%|90|1|100
+FIELD Vd|Volumen de distribución|l/kg|0.7|0.01|100
+FIELD pe|Peso|kg|70|0.5|300
+FIELD th|Semivida|h|6|0.01|10000
+FIELD ka|Absorción ka|1/h|1.2|0.01|100
+FIELD ta|Intervalo entre dosis|h|8|0.1|1000
+FIELD n|Dosis simuladas||7|1|60
+FIELD Ce|Concentración eficaz|mg/l|6|0|1M
+FIELD Ct|Concentración tóxica|mg/l|25|0|1M
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET V|Vd*pe
+LET ke|ln(2)/th
+CHECK abs(ka-ke)>0.000001|ka debe ser distinta de la eliminación
+LET tm|ln(ka/ke)/(ka-ke)
+LET k|F/100*D*ka/(V*(ka-ke))
+LET Cm|k*(exp(-ke*tm)-exp(-ka*tm))
+LET Cs|F/100*D/(V*ke*ta)
+LET M|min(ceil(n*ta*12),3600)
+LET dt|n*ta/M
+LET g|0
+LET c|0
+LET mx|0
+LET te|0
+LET nx|0
+STEP ds|u(x-nx+0.0000001)
+STEP g|g+ds*F/100*D
+STEP nx|nx+ds*ta
+STEP ga|g*(1-exp(-ka*dt))
+STEP g|g-ga
+STEP c|c*exp(-ke*dt)+ga/V
+STEP mx|max(mx,c)
+STEP te|te+u(c-Ce)*u(Ct-c)*dt
+SIM Concentración (mg/l)|c;Ce;Ct|dt|M|t (h)|C;eficaz;tóxica
+H Dosis única
+OUT Volumen de distribución|V|l
+OUT Aclaramiento|ke*V|l/h
+OUT Tiempo del máximo|tm|h|4
+OUT Concentración máxima|Cm|mg/l
+OUT Área bajo la curva|F/100*D/(ke*V)|mg·h/l
+H Dosis repetidas
+OUT Concentración media estable|Cs|mg/l
+OUT Máximo simulado|mx|mg/l
+OUT Factor de acumulación|1/(1-exp(-ke*ta))||4
+OUT Tiempo hasta el 95 %|4.32*th|h
+OUT Tiempo dentro de la ventana|100*te/(n*ta)|%|4
+OUT Dosis de carga orientativa|Cs*V*100/F|mg
+WARN ?mx>Ct|Se supera la concentración tóxica.
+WARN ?Cs<Ce|La media estable no alcanza la eficaz.
+#END-MODULE

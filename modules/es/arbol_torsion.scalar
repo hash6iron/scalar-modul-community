@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Árbol a torsión
+#CATEGORY: Mecánica
+IMAGE img/torsion.bmp
+TEXT Tensión y giro de un árbol macizo o hueco y diámetro mínimo.
+H Datos
+FIELD P|Potencia|kW|10|0.0001|1M
+FIELD n|Velocidad|rpm|600|0.01|1M
+FIELD d|Diámetro exterior|mm|35|0.1|5000
+FIELD di|Diámetro interior|mm|0|0|5000
+FIELD L|Longitud|m|1|0.001|1000
+CHOICE G|Material|1|Acero=80|Aluminio=26|Latón=37|Titanio=44
+FIELD ta|Tensión admisible|MPa|40|0.1|2000
+FIELD gm|Giro admisible|°/m|1|0.001|100
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK di<d|El interior debe ser menor que el exterior
+LET T|P*1000*60/(2*pi*n)
+LET Ip|pi*(d^4-di^4)/32
+LET t|T*1000*(d/2)/Ip
+LET fm|T*1000000/(G*1000*Ip)*180/pi
+LET dr|(16*T*1000/(pi*ta))^(1/3)
+LET dg|(32*T*1000000*180/(pi^2*G*1000*gm))^0.25
+H Resultados
+FORMULA τ = T·r/Ip     φ = T·L/(G·Ip)
+OUT Par transmitido|T|N·m
+OUT Tensión máxima|t|MPa
+OUT Giro por metro|fm|°/m
+OUT Giro total|fm*L|°
+OUT Rigidez|T/(max(fm*L,0.000000001)*pi/180)|N·m/rad
+H Diámetro macizo mínimo
+OUT Por resistencia|dr|mm
+OUT Por rigidez|dg|mm
+OK ?max(t/ta,fm/gm)<=1|Cumple resistencia y rigidez.
+WARN ?max(t/ta,fm/gm)>1|No cumple: usa al menos {max(dr,dg):4} mm macizo.
+PLOT Tensión (MPa) según el diámetro|16*T*1000/(pi*x^3);ta|0.6*dr|2*max(dr,dg)|d (mm)|macizo;admisible
+#END-MODULE

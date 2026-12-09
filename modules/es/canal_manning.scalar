@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Canal abierto (Manning)
+#CATEGORY: Hidráulica
+IMAGE img/canal.bmp
+TEXT Calado normal y crítico de un canal trapezoidal (z = 0 rectangular; b = 0 triangular).
+H Datos
+FIELD Q|Caudal|m³/s|3|0.00001|100000
+FIELD b|Ancho de solera b|m|1.5|0|1000
+FIELD z|Talud z (horiz./vert.)||1|0|10
+FIELD i|Pendiente|m/m|0.001|0.000001|1
+CHOICE n|Revestimiento|1|Hormigón=0.014|Ladrillo=0.016|Tierra=0.025|Grava=0.03|PVC=0.01
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK b+z>0|El ancho y el talud no pueden ser ambos cero
+LET s|2*sqrt(1+z^2)
+LET k|(Q*n/sqrt(i))^0.6
+LET y|BISECT((b*x+z*x*x)/(b+s*x)^0.4-k,0.000001,100)
+LET A|b*y+z*y^2
+LET P|b+s*y
+LET T|b+2*z*y
+LET v|Q/A
+LET Fr|v/sqrt(9.80665*A/T)
+LET q|Q^2/9.80665
+LET yc|BISECT((b*x+z*x^2)^3-q*(b+2*z*x),0.000001,100)
+H Calado normal
+FORMULA Q = A·R^(2/3)·√i / n
+OUT Calado normal y|y|m
+OUT Sección mojada|A|m²
+OUT Radio hidráulico|A/P|m
+OUT Ancho de superficie T|T|m
+OUT Velocidad|v|m/s
+H Régimen
+OUT Número de Froude|Fr||4
+OUT Calado crítico|yc|m
+OK ?Fr<0.9|Régimen lento (subcrítico).
+WARN ?Fr>1.1|Régimen rápido (supercrítico).
+WARN ?abs(Fr-1)<=0.1|Casi crítico: superficie inestable.
+OUT Energía específica|y+v^2/19.6133|m
+FN Ax|b*x+z*x*x
+PLOT Caudal (m³/s) según el calado|Ax*(Ax/(b+s*x))^(2/3)*sqrt(i)/n|0.001|2*y|y (m)
+MARK y|Q|normal
+#END-MODULE

@@ -1,0 +1,62 @@
+#SCALAR-MODULE: 2
+#MODULE: Cohete (Tsiolkovsky)
+#CATEGORY: Astronomía
+IMAGE img/cohete.bmp
+TEXT Incremento de velocidad de un cohete de dos etapas y vuelo vertical simulado con gravedad variable y resistencia del aire.
+H Primera etapa
+FIELD ma|Propelente|kg|400|0.001|1G
+FIELD sa|Estructura|kg|60|0.001|1G
+FIELD Ia|Impulso específico|s|260|1|10000
+FIELD Fa|Empuje|kN|18|0.00001|1M
+H Segunda etapa
+FIELD mb|Propelente|kg|100|0.001|1G
+FIELD sb|Estructura|kg|20|0.001|1G
+FIELD Ib|Impulso específico|s|300|1|10000
+FIELD Fb|Empuje|kN|5|0.00001|1M
+H Carga y aerodinámica
+FIELD mc|Carga útil|kg|20|0|1G
+FIELD d|Diámetro|m|0.5|0.001|30
+FIELD Cd|Coeficiente Cd||0.4|0|3
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET g|9.80665
+LET m0|ma+sa+mb+sb+mc
+LET m1|m0-ma
+LET m2|mb+sb+mc
+LET m3|sb+mc
+LET da|Ia*g*ln(m0/m1)
+LET db|Ib*g*ln(m2/m3)
+LET qa|Fa*1000/(Ia*g)
+LET qb|Fb*1000/(Ib*g)
+LET ta|ma/qa
+LET tb|mb/qb
+H Ecuación del cohete
+FORMULA Δv = Isp·g0·ln(m0/mf)
+OUT Masa al despegue|m0|kg
+OUT Δv primera etapa|da|m/s
+OUT Δv segunda etapa|db|m/s
+OUT Δv total ideal|da+db|m/s
+OUT Empuje/peso al despegue|Fa*1000/(m0*g)||4
+OUT Tiempo de combustión 1|ta|s
+OUT Tiempo de combustión 2|tb|s
+WARN ?Fa*1000<=m0*g|No despega: falta empuje.
+OK ?da+db>9300|Suficiente para órbita baja (unos 9300 m/s con pérdidas).
+LET T|2*(ta+tb)+60
+LET dt|T/800
+LET v|0
+LET h|0
+LET mm|m0
+LET mx|0
+STEP ea|u(ta-x)
+STEP eb|u(x-ta-0.000001)*u(ta+tb-x)
+STEP mm|max(m0-qa*min(x,ta)-sa*(1-ea)-qb*max(min(x-ta,tb),0),m3)
+STEP D|0.6125*exp(-h/8435)*Cd*pi*d^2/4*v*abs(v)
+STEP ac|(1000*(Fa*ea+Fb*eb)-D)/mm-g*(6371000/(6371000+h))^2
+STEP v|(v+ac*dt)*(1-u(-h)*u(-v-ac*dt))
+STEP h|max(h+v*dt,0)
+STEP mx|max(mx,v)
+SIM Altura (km)|h/1000|dt|800|t (s)
+OUT Velocidad máxima|mx|m/s
+OUT Altura al final de la gráfica|h/1000|km
+#END-MODULE

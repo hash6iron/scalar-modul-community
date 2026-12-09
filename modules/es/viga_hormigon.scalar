@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Viga de hormigón armado
+#CATEGORY: Infraestructura
+IMAGE img/hormigon.bmp
+TEXT Flexión simple de una sección rectangular con bloque rectangular (Eurocódigo 2, hasta C50/60): armadura necesaria y momento resistente.
+H Datos
+FIELD b|Ancho b|mm|300|50|5000
+FIELD h|Canto total h|mm|500|80|5000
+FIELD r|Recubrimiento mecánico|mm|50|10|500
+CHOICE fk|Hormigón|2|C20=20|C25=25|C30=30|C35=35|C40=40|C50=50
+CHOICE fy|Acero|2|B400=400|B500=500
+FIELD Md|Momento de cálculo|kN·m|150|0.01|100000
+FIELD n|Número de barras||5|1|100
+FIELD ph|Diámetro de barra|mm|16|5|50
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK r<h/2|El recubrimiento es demasiado grande
+LET d|h-r
+LET fc|fk/1.5
+LET fd|fy/1.15
+LET mu|Md*1000000/(b*d^2*fc)
+LET As|n*pi*ph^2/4
+CHECK mu<0.48|Sección insuficiente: aumenta el canto
+LET w|1-sqrt(1-2*mu)
+LET An|w*b*d*fc/fd
+LET xn|w*d/0.8
+LET am|max(0.26*0.3*fk^(2/3)/fy,0.0013)*b*d
+LET xr|As*fd/(0.8*b*fc)
+LET MR|As*fd*(d-0.4*xr)/1000000
+H Armadura necesaria
+FORMULA μ = Md/(b·d²·fcd)   ω = 1 - √(1 - 2μ)
+OUT Canto útil|d|mm
+OUT Momento reducido μ|mu||4
+OUT Profundidad de la fibra neutra|xn|mm
+OUT Armadura necesaria|An|mm²
+OUT Armadura mínima|am|mm²
+WARN ?xn>0.45*d|Fibra neutra profunda (x/d mayor que 0.45): poca ductilidad.
+H Con las barras elegidas
+OUT Armadura dispuesta|As|mm²
+OUT Momento resistente|MR|kN·m
+OK ?As>=max(An,am)|La armadura es suficiente.
+WARN ?As<max(An,am)|Falta armadura.
+OUT Separación libre entre barras|(b-2*r-(n-1)*ph)/max(n-1,1)|mm
+FN xx|x*fd/(0.8*b*fc)
+PLOT Momento resistente (kN·m)|x*fd*(d-0.4*xx)/1000000|0|2*max(An,As)|As (mm²)
+MARK As|MR|actual
+MARK An|Md|necesaria
+#END-MODULE

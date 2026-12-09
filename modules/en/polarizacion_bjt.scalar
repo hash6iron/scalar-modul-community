@@ -1,0 +1,39 @@
+#SCALAR-MODULE: 2
+#MODULE: BJT biasing
+#CATEGORY: Electronics
+IMAGE img/bjt.bmp
+TEXT NPN transistor with base voltage divider and emitter resistor. Constant VBE model.
+H Data
+FIELD Vc|Supply Vcc|V|12|0.5|1000
+FIELD Ra|R1|Ω|47k|1|1G
+FIELD Rb|R2|Ω|10k|1|1G
+FIELD Rc|RC|Ω|2.2k|0.1|1G
+FIELD Re|RE|Ω|1k|0.1|1G
+FIELD be|Gain β||150|5|5000
+FIELD Vb|VBE|V|0.65|0.1|1
+BUTTON CALC|CALCULATE
+RESULTS
+LET Vt|Vc*Rb/(Ra+Rb)
+LET Rt|Ra*Rb/(Ra+Rb)
+LET Ib|max(0,(Vt-Vb)/(Rt+(be+1)*Re))
+LET Ia|be*Ib
+LET Ve|Vc-Ia*Rc-(be+1)*Ib*Re
+LET sat|u(0.2-Ve)
+LET gm|Ia/0.02585
+H Operating point
+OUT Thévenin voltage|Vt|V
+OUT Base current|Ib*1000000|µA
+OUT Collector current|Ia*1000|mA
+OUT Voltage VCE|Ve|V
+OUT Transistor power|Ve*Ia*1000|mW
+WARN ?sat>0.5|Saturated: actual VCE about 0.2 V; lower RC or IB.
+WARN ?Ib<=0|Cut off: the base does not reach VBE.
+OK ?Ve>0.2|Active region.
+H Small signal
+OUT Transconductance gm|gm*1000|mS
+OUT rπ|be/max(gm,0.000000001)|Ω
+OUT Gain with RE not bypassed|-Rc*gm/(1+gm*Re)||4
+OUT Gain with RE bypassed|-gm*Rc||4
+PLOT Load line (mA)|1000*(Vc-x)/(Rc+Re)|0|Vc|VCE (V)
+MARK max(Ve,0.2)|1000*(Vc-max(Ve,0.2))/(Rc+Re)|Q
+#END-MODULE

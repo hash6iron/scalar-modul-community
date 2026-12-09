@@ -1,0 +1,61 @@
+#SCALAR-MODULE: 2
+#MODULE: Options: Black-Scholes
+#CATEGORY: Economics and finance
+IMAGE img/opcion.bmp
+TEXT Value and Greeks of a European option with continuous dividend, and implied volatility from the price.
+H Data
+FIELD S|Underlying price|€|100|0.0001|1G
+FIELD K|Strike price|€|105|0.0001|1G
+FIELD T|Time|years|0.5|0.0001|50
+FIELD r|Risk-free rate|%|3|-20|100
+FIELD d|Dividend|%|1|0|100
+FIELD s|Volatility|%|25|0.1|500
+CHOICE ti|Type|1|Call=1|Put=-1
+FIELD pm|Market price|€|6|0.000001|1G
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET q|s/100*sqrt(T)
+LET F|S*exp((r-d)/100*T)
+LET Df|exp(-r/100*T)
+LET da|ln(F/K)/q+q/2
+LET db|da-q
+LET k0|0.3989422804
+LET Na|0.5+k0*INTEG(exp(-x^2/2),0,da)
+LET Nb|0.5+k0*INTEG(exp(-x^2/2),0,db)
+LET c|Df*(F*Na-K*Nb)
+LET p|c-Df*(F-K)
+LET t2|u(ti)
+LET V|t2*c+(1-t2)*p
+LET fa|k0*exp(-da^2/2)
+LET De|Df*F/S*(Na-(1-t2))
+LET Ga|Df*F*fa/(S^2*q)
+LET Ve|Df*F*fa*sqrt(T)/100
+LET th|-Df*F*fa*s/200/sqrt(T)-ti*r/100*K*Df*(ti*Nb+(1-t2))
+H Value
+OUT Call|c|€
+OUT Put|p|€
+OUT Intrinsic value|max(ti*(S-K),0)|€
+OUT Exercise probability|100*(t2*Nb+(1-t2)*(1-Nb))|%|4
+H Greeks (selected option)
+OUT Delta|De||4
+OUT Gamma|Ga||4
+OUT Vega (per point)|Ve||4
+OUT Daily theta (no dividend)|th/365||4
+OUT Rho (per point)|ti*K*T*Df*(t2*Nb+(1-t2)*(1-Nb))/100||4
+H Implied volatility (approx.)
+LET X|K*Df
+LET Sx|S*exp(-d/100*T)
+LET cm|t2*pm+(1-t2)*(pm+Sx-X)
+LET w|cm-(Sx-X)/2
+LET rr|w+sqrt(max(w^2-(Sx-X)^2/pi,0))
+OUT Corrado-Miller|100*sqrt(2*pi/T)/(Sx+X)*rr|%|4
+FN y1|ln(x/K*F/S)/q+q/2
+FN y2|y1-q
+FN n1|1/(1+exp(-1.5976*y1-0.07056*y1^3))
+FN n2|1/(1+exp(-1.5976*y2-0.07056*y2^3))
+FN cc|Df*(x*F/S*n1-K*n2)
+PLOT Value (€) and payoff at expiry|cc-(1-t2)*Df*(x*F/S-K);max(ti*(x-K),0)|S*0.6|S*1.5|S (€)|today;expiry
+MARK S|V|
+TEXT Indicative, educational calculation: not financial advice.
+#END-MODULE

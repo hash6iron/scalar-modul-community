@@ -1,0 +1,46 @@
+#SCALAR-MODULE: 2
+#MODULE: Reverberación de una sala
+#CATEGORY: Óptica y acústica
+IMAGE img/sala.bmp
+TEXT Tiempo de reverberación (Sabine y Eyring), distancia crítica, modos y absorción necesaria.
+H Datos
+FIELD a|Largo|m|8|0.1|1000
+FIELD b|Ancho|m|6|0.1|1000
+FIELD c|Alto|m|3|0.1|200
+FIELD ap|Absorción paredes||0.05|0.001|0.999
+FIELD as2|Absorción suelo||0.1|0.001|0.999
+FIELD at|Absorción techo||0.3|0.001|0.999
+FIELD np|Personas (0.45 m²/persona)||10|0|100000
+FIELD To|Reverberación deseada|s|0.6|0.05|20
+FIELD t|Temperatura|°C|20|-40|60
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET V|a*b*c
+LET Sp|2*(a+b)*c
+LET S|Sp+2*a*b
+LET A|Sp*ap+a*b*(as2+at)+0.45*np
+LET am|min(A/S,0.999)
+LET T1|0.161*V/A
+LET T2|-0.161*V/(S*ln(1-am))
+LET v|331.3*sqrt(1+t/273.15)
+LET Am|0.161*V/To-A
+H Sala
+OUT Volumen|V|m³
+OUT Superficie|S|m²
+OUT Absorción total|A|m²
+OUT Absorción media|am||4
+H Reverberación
+FORMULA T60 = 0.161·V/A
+OUT Sabine|T1|s|4
+OUT Eyring|T2|s|4
+OUT Distancia crítica|0.057*sqrt(V/T1)|m|4
+OUT Frecuencia de Schroeder|2000*sqrt(T1/V)|Hz
+BOX ?Am>0|Añade {Am:4} m² de absorción para llegar a {To} s.
+OK ?Am<=0|Ya es menor o igual que la deseada.
+H Primeros modos
+OUT Largo|v/(2*a)|Hz
+OUT Ancho|v/(2*b)|Hz
+OUT Alto|v/(2*c)|Hz
+PLOT T60 (s) según la absorción añadida|0.161*V/(A+x);To|0|max(2*abs(Am),A)|m²|T60;deseado
+#END-MODULE

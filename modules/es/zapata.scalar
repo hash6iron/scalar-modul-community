@@ -1,0 +1,44 @@
+#SCALAR-MODULE: 2
+#MODULE: Zapata aislada
+#CATEGORY: Infraestructura
+IMAGE img/zapata.bmp
+TEXT Tensiones bajo una zapata cuadrada con axil y momento, lado necesario y armadura aproximada a flexión.
+H Datos
+FIELD N|Axil N|kN|600|0.1|1M
+FIELD M|Momento M|kN·m|40|0|1M
+FIELD B|Lado B|m|2|0.1|50
+FIELD h|Canto h|m|0.5|0.1|10
+FIELD D|Profundidad del apoyo|m|1.2|0|50
+FIELD bc|Lado del pilar|m|0.3|0.05|5
+FIELD sa|Tensión admisible|kN/m²|200|1|10000
+CHOICE fk|Acero|2|B400=400|B500=500
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK bc<B|El pilar debe ser menor que la zapata
+LET Pz|25*B^2*h+18*B^2*max(D-h,0)
+LET Nt|N+Pz
+LET ex|M/Nt
+LET nu|u(B/6-ex)
+LET s1|nu*Nt/B^2*(1+6*ex/B)+(1-nu)*2*Nt/(3*B*max(B/2-ex,0.001))
+LET s2|nu*Nt/B^2*(1-6*ex/B)
+LET Bm|BISECT((N+Pz/B^2*x^2)/x^2+6*M/x^3-sa,0.1,50)
+LET v|(B-bc)/2+0.15*bc
+LET qn|N/B^2+6*M/B^3
+LET Md|1.5*qn*B*v^2/2
+LET As|Md*1150000/(0.9*(h-0.06)*1000*fk)
+H Terreno
+OUT Peso de zapata y tierras|Pz|kN
+OUT Excentricidad|ex|m
+OUT Tensión máxima|s1|kN/m²
+OUT Tensión mínima|s2|kN/m²
+OK ?s1<=1.25*sa|Cumple en el borde (1.25·σadm).
+WARN ?s1>1.25*sa|Supera 1.25 veces la tensión admisible.
+WARN ?nu<0.5|Hay despegue: la excentricidad supera B/6.
+OUT Lado para no pasar de σadm|Bm|m
+H Armadura (cálculo aproximado)
+OUT Momento de cálculo|Md|kN·m
+OUT Acero por resistencia|As|mm²
+OUT Mínimo geométrico (0.9 por mil)|0.0009*B*h*1000000|mm²
+BOX ?(B-bc)/2<=2*h|Zapata rígida (vuelo menor que 2h): confirma con bielas y tirantes.
+PLOT Tensión (kN/m²) bajo la base|max(s2+(s1-s2)*x/B,0)|0|B|x (m)
+#END-MODULE

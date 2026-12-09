@@ -1,0 +1,39 @@
+#SCALAR-MODULE: 2
+#MODULE: Polarización de un BJT
+#CATEGORY: Electrónica
+IMAGE img/bjt.bmp
+TEXT Transistor NPN con divisor de tensión en la base y resistencia de emisor. Modelo con VBE constante.
+H Datos
+FIELD Vc|Alimentación Vcc|V|12|0.5|1000
+FIELD Ra|R1|Ω|47k|1|1G
+FIELD Rb|R2|Ω|10k|1|1G
+FIELD Rc|RC|Ω|2.2k|0.1|1G
+FIELD Re|RE|Ω|1k|0.1|1G
+FIELD be|Ganancia β||150|5|5000
+FIELD Vb|VBE|V|0.65|0.1|1
+BUTTON CALC|CALCULAR
+RESULTS
+LET Vt|Vc*Rb/(Ra+Rb)
+LET Rt|Ra*Rb/(Ra+Rb)
+LET Ib|max(0,(Vt-Vb)/(Rt+(be+1)*Re))
+LET Ia|be*Ib
+LET Ve|Vc-Ia*Rc-(be+1)*Ib*Re
+LET sat|u(0.2-Ve)
+LET gm|Ia/0.02585
+H Punto de trabajo
+OUT Tensión de Thévenin|Vt|V
+OUT Corriente de base|Ib*1000000|µA
+OUT Corriente de colector|Ia*1000|mA
+OUT Tensión VCE|Ve|V
+OUT Potencia en el transistor|Ve*Ia*1000|mW
+WARN ?sat>0.5|Saturado: VCE real de unos 0.2 V; baja RC o IB.
+WARN ?Ib<=0|En corte: la base no llega a VBE.
+OK ?Ve>0.2|Zona activa.
+H Pequeña señal
+OUT Transconductancia gm|gm*1000|mS
+OUT rπ|be/max(gm,0.000000001)|Ω
+OUT Ganancia sin desacoplar RE|-Rc*gm/(1+gm*Re)||4
+OUT Ganancia con RE desacoplada|-gm*Rc||4
+PLOT Recta de carga (mA)|1000*(Vc-x)/(Rc+Re)|0|Vc|VCE (V)
+MARK max(Ve,0.2)|1000*(Vc-max(Ve,0.2))/(Rc+Re)|Q
+#END-MODULE

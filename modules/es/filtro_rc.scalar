@@ -1,0 +1,34 @@
+#SCALAR-MODULE: 2
+#MODULE: Filtro RC (Bode y escalón)
+#CATEGORY: Electrónica
+IMAGE img/filtrorc.bmp
+TEXT Filtro RC de primer orden. Paso bajo con la salida en C (figura) o paso alto con la salida en R.
+H Datos
+CHOICE ti|Tipo|1|Paso bajo=1|Paso alto=2
+FIELD R|Resistencia R|Ω|1k|0.001|1G
+FIELD C|Capacidad C|F|100n|1f|10
+FIELD fs|Frecuencia de la señal|Hz|10k|1u|1T
+FIELD Vi|Amplitud de entrada|V|5|0|100k
+BUTTON CALC|CALCULAR
+RESULTS
+LET hp|u(ti-1.5)
+LET ta|R*C
+LET fc|1/(2*pi*ta)
+LET r|fs/fc
+LET H|((1-hp)+hp*r)/sqrt(1+r^2)
+LET fi|hp*90-atan(r)*180/pi
+H Resultados
+FORMULA fc = 1/(2π·R·C)
+OUT Frecuencia de corte|fc|Hz
+OUT Constante de tiempo|ta*1000|ms
+OUT Ganancia a {fs} Hz|20*log(H)|dB
+OUT Amplitud de salida|H*Vi|V
+OUT Desfase|fi|°
+OUT Impedancia|sqrt(R^2+1/(2*pi*fs*C)^2)|Ω
+LET l0|log(fc)
+FN q|10^(x-l0)
+PLOT Ganancia (dB)|20*log(((1-hp)+hp*q)/sqrt(1+q^2))|l0-2|l0+2|log f (Hz)
+MARK l0|-3.0103|corte
+MARK log(fs)|20*log(H)|señal
+PLOT Respuesta al escalón (V)|Vi*((1-hp)*(1-exp(-x/ta))+hp*exp(-x/ta))|0|5*ta|t (s)
+#END-MODULE

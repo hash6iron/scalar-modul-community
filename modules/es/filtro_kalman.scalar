@@ -1,0 +1,50 @@
+#SCALAR-MODULE: 2
+#MODULE: Filtro de Kalman
+#CATEGORY: Automática
+IMAGE img/filtro.bmp
+TEXT Estimación de una magnitud que sigue un primer orden, con medida ruidosa. El ruido es seudoaleatorio y repetible.
+H Datos
+FIELD vf|Valor final real||10|-1M|1M
+FIELD ta|Constante de tiempo|s|20|0.001|1M
+FIELD Ts|Periodo de muestreo|s|0.5|0.0001|1M
+FIELD sr|Desviación de la medida||1.5|0.000001|1M
+FIELD sq|Desviación del proceso||0.05|0.000001|1M
+FIELD p0|Varianza inicial||25|0.000001|1G
+FIELD se|Semilla del ruido||1|1|100000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET a|exp(-Ts/ta)
+LET Q|sq^2
+LET R|sr^2
+LET M|min(ceil(5*ta/Ts),1500)
+LET v|0
+LET h|0
+LET P|p0
+LET j|0
+LET s1|0
+LET s2|0
+STEP j|j+1
+STEP v|a*v+(1-a)*vf
+STEP r1|sin((j+se*7.31)*12.9898)*43758.5453
+STEP r2|sin((j+se*3.17)*78.233)*12543.1234
+STEP r1|r1-floor(r1)
+STEP r2|r2-floor(r2)
+STEP z|v+sr*sqrt(-2*ln(r1+0.000001))*cos(2*pi*r2)
+STEP hm|a*h+(1-a)*vf
+STEP Pm|a^2*P+Q
+STEP kg|Pm/(Pm+R)
+STEP h|hm+kg*(z-hm)
+STEP P|(1-kg)*Pm
+STEP s1|s1+(z-v)^2
+STEP s2|s2+(h-v)^2
+SIM Medida, estimación y valor real|z;h;v|Ts|M|t (s)|med.;est.;real
+H Resultados
+FORMULA K = P/(P + R)
+OUT Ganancia final K|kg||4
+OUT Varianza final|P|
+OUT Error eficaz de la medida|sqrt(s1/M)|
+OUT Error eficaz del filtro|sqrt(s2/M)|
+OUT Mejora|sqrt(s1/max(s2,0.000000000001))||4
+OK ?s2<s1|El filtro reduce el error {sqrt(s1/max(s2,0.000000000001)):3} veces.
+#END-MODULE

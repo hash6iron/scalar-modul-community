@@ -1,0 +1,45 @@
+#SCALAR-MODULE: 2
+#MODULE: Economic order quantity
+#CATEGORY: Economics and finance
+IMAGE img/lote.bmp
+TEXT Optimal order quantity (Wilson), reorder point and safety stock.
+H Data
+FIELD D|Annual demand|units|12000|0.01|1G
+FIELD S|Cost per order|€|60|0.0001|1M
+FIELD c|Unit cost|€|8|0.0001|1M
+FIELD h|Annual holding cost|%|20|0.01|1000
+FIELD L|Lead time|days|10|0|1000
+FIELD sd|Daily std. deviation||8|0|1M
+CHOICE z|Service level|2|90 %=1.2816|95 %=1.6449|98 %=2.0537|99 %=2.3263
+FIELD dq|Discount from|units|2000|1|1G
+FIELD de|Discount|%|2|0|90
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET H|c*h/100
+LET Q|sqrt(2*D*S/H)
+LET ct|sqrt(2*D*S*H)
+LET ss|z*sd*sqrt(L)
+LET dd|D/365
+LET c0|D*c+ct
+LET cd|c*(1-de/100)
+LET Qd|max(dq,sqrt(2*D*S/(cd*h/100)))
+LET c1|D*cd+D/Qd*S+Qd/2*cd*h/100
+H Optimal order
+FORMULA Q* = √(2·D·S/H)
+OUT Economic order quantity|Q|units
+OUT Orders per year|D/Q||4
+OUT Days between orders|365*Q/D|days|4
+OUT Annual management cost|ct|€
+H Replenishment
+OUT Safety stock|ss|units
+OUT Reorder point|dd*L+ss|units
+OUT Average stock|Q/2+ss|units
+H Quantity discount
+OUT Total cost without discount|c0|€|7
+OUT Total cost ordering {Qd:5}|c1|€|7
+OK ?c1<c0|The discount pays: saves {c0-c1:5} € per year.
+BOX ?c1>=c0|Ordering more for the discount does not pay.
+PLOT Annual cost (€)|D/x*S+x/2*H;x/2*H;D/x*S|Q/4|3*Q|lot size|total;holding;ordering
+MARK Q|ct|optimum
+#END-MODULE

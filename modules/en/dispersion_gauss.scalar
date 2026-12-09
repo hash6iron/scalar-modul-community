@@ -1,0 +1,59 @@
+#SCALAR-MODULE: 2
+#MODULE: Atmospheric dispersion
+#CATEGORY: Environment
+IMAGE img/penacho.bmp
+TEXT Gaussian plume from a stack (Pasquill-Gifford, Briggs rural coefficients) with ground reflection. Educational estimate.
+H Data
+FIELD Q|Emission|g/s|10|0.000001|1M
+FIELD h|Stack height|m|40|0|500
+FIELD d|Outlet diameter|m|1.5|0.01|50
+FIELD vs|Exit velocity|m/s|12|0|100
+FIELD Ts|Gas temperature|°C|150|-50|1500
+FIELD Ta|Ambient temperature|°C|15|-50|50
+FIELD v|Wind|m/s|4|0.5|50
+CHOICE es|Stability|3|A-B unstable=1|C slightly unstable=2|D neutral=3|E-F stable=4
+FIELD X|Distance|km|2|0.05|50
+FIELD Y|Crosswind offset|m|0|-100000|100000
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET s1|u(1.5-es)
+LET s2|u(es-1.5)*u(2.5-es)
+LET s3|u(es-2.5)*u(3.5-es)
+LET s4|u(es-3.5)
+LET dh|vs*d/v*(1.5+2.68*max(Ts-Ta,0)/(Ts+273.15)*d)
+LET H|h+dh
+LET ky|s1*0.18+s2*0.11+s3*0.08+s4*0.05
+LET kz|s1*0.14+s2*0.08+s3*0.06+s4*0.02
+LET kr|s2*0.0002+s3*0.0015
+LET km|s4*0.0003
+LET xm|X*1000
+LET sy|ky*xm/sqrt(1+0.0001*xm)
+LET sz|kz*xm/sqrt(1+kr*xm)/(1+km*xm)
+LET C0|Q*1000000/(pi*v*sy*sz)
+LET C|C0*exp(-Y^2/(2*sy^2)-H^2/(2*sz^2))
+H Plume
+OUT Plume rise (Holland)|dh|m
+OUT Effective height|H|m
+OUT σy at {X} km|sy|m
+OUT σz at {X} km|sz|m
+OUT Ground-level concentration|C|µg/m³
+FN xx|10^x*1000
+FN yy|ky*xx/sqrt(1+0.0001*xx)
+FN zz|kz*xx/sqrt(1+kr*xx)/(1+km*xx)
+PLOT Centreline concentration (µg/m³)|Q*1000000/(pi*v*yy*zz)*exp(-H^2/(2*zz^2))|-1|1.5|log km
+MARK log(X)|C0*exp(-H^2/(2*sz^2))|
+LET mx|0
+LET wx|0
+LET dx|100
+STEP dx|dx*1.02
+STEP sv|ky*dx/sqrt(1+0.0001*dx)
+STEP sw|kz*dx/sqrt(1+kr*dx)/(1+km*dx)
+STEP c|Q*1000000/(pi*v*sv*sw)*exp(-H^2/(2*sw^2))
+STEP wx|u(c-mx)*dx+(1-u(c-mx))*wx
+STEP mx|max(mx,c)
+SIM Search for the maximum (µg/m³)|mx|1|300|iteration
+H Ground-level maximum
+OUT Maximum concentration|mx|µg/m³
+OUT Distance of the maximum|wx/1000|km|4
+#END-MODULE

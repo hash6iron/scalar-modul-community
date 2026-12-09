@@ -1,0 +1,36 @@
+#SCALAR-MODULE: 2
+#MODULE: Refracción de la luz
+#CATEGORY: Física
+IMAGE img/snell.bmp
+TEXT Ley de Snell, ángulo límite y reparto de energía (ecuaciones de Fresnel) en una superficie plana.
+H Datos
+FIELD na|Índice n1||1|0.5|5
+FIELD nb|Índice n2||1.333|0.5|5
+FIELD t1|Ángulo de incidencia|°|45|0|89.9
+BUTTON CALC|CALCULAR
+RESULTS
+LET ar|t1*pi/180
+LET q|na*sin(ar)/nb
+LET tot|u(q-1)
+LET br|asin(min(q,1))
+LET ca|cos(ar)
+LET cb|cos(br)
+LET rs|((na*ca-nb*cb)/(na*ca+nb*cb))^2
+LET rp|((na*cb-nb*ca)/(na*cb+nb*ca))^2
+H Resultados
+FORMULA n1·sin θ1 = n2·sin θ2
+WARN ?tot>0.5|Reflexión total: no hay rayo refractado.
+OK ?tot<0.5|Rayo refractado a {br*180/pi:4}° de la normal.
+OUT Ángulo de Brewster|atan(nb/na)*180/pi|°
+OUT Ángulo límite (n mayor a menor)|asin(min(na,nb)/max(na,nb))*180/pi|°
+BARS Energía reflejada (%)|Polariz. s=rs*100;Polariz. p=rp*100;Luz natural=50*(rs+rp)
+LET tm|89.9*pi/180
+FN ax|x*pi/180
+FN qx|min(na*sin(ax)/nb,1)
+FN bx|asin(qx)
+FN Ap|na*cos(ax)
+FN Bp|nb*cos(bx)
+FN Cp|na*cos(bx)
+FN Dp|nb*cos(ax)
+PLOT Reflejado (%)|100*((Ap-Bp)/(Ap+Bp))^2;100*((Cp-Dp)/(Cp+Dp))^2|0|89|θ1 (°)|s;p
+#END-MODULE

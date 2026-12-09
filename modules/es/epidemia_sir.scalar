@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: Epidemia (modelo SIR)
+#CATEGORY: Biomedicina
+IMAGE img/sir.bmp
+TEXT Evolución de una epidemia con vacunación previa y una medida que reduce los contactos desde un día dado.
+H Datos
+FIELD N|Población||100000|10|10G
+FIELD I0|Infectados iniciales||10|1|1G
+FIELD R0|Número reproductivo R0||2.5|0.1|30
+FIELD di|Días de contagio|días|7|0.1|365
+FIELD va|Inmunes al inicio|%|10|0|99
+FIELD dm|Día de la medida|días|40|0|1000
+FIELD re|Reducción de contactos|%|0|0|99
+FIELD T|Días simulados|días|180|10|1500
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK I0<N|Demasiados infectados iniciales
+LET ga|1/di
+LET be|R0*ga
+LET dt|T/ceil(T*2)
+LET i|I0/N
+LET s|max(1-va/100-i,0)
+LET s0|s
+LET mx|0
+LET dx|0
+STEP ni|s*(1-exp(-be*(1-re/100*u(x-dm))*i*dt))
+STEP s|s-ni
+STEP i|i+ni-i*(1-exp(-ga*dt))
+STEP dx|u(i-mx)*(x+dt)+(1-u(i-mx))*dx
+STEP mx|max(mx,i)
+SIM Población (%)|100*s;100*i;100*(1-s-i)|dt|ceil(T*2)|días|S;I;R
+H Resultados
+OUT Infectados en el pico|round(mx*N)||8
+OUT Día del pico|dx|días|4
+OUT Total de contagiados|round((s0-s)*N)||8
+OUT Tasa de ataque|100*(s0-s)|%|4
+OUT Inmunidad de grupo|100*max(1-1/R0,0)|%|4
+OUT R efectivo inicial|R0*s0||4
+OUT Tiempo de duplicación inicial|ln(2)/max(be*s0-ga,0.000001)|días|4
+OK ?R0*s0<1|La epidemia no crece.
+WARN ?R0*s0>=1|La epidemia crece: haría falta inmunizar al {100*max(1-1/R0,0):3} %.
+#END-MODULE

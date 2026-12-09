@@ -1,0 +1,33 @@
+#SCALAR-MODULE: 2
+#MODULE: Asset depreciation
+#CATEGORY: Economics and finance
+IMAGE img/deprec.bmp
+TEXT Straight-line, declining-balance (constant rate) and sum-of-years'-digits depreciation.
+H Data
+FIELD C|Cost|€|30000|0.01|1T
+FIELD R|Residual value|€|3000|0.01|1T
+FIELD n|Useful life|years|6|1|60
+FIELD k|Year to check||3|1|60
+FIELD ti|Corporate tax|%|25|0|100
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK R<C|The residual value must be lower than the cost
+CHECK k<=n|The year must be within the useful life
+LET a|(C-R)/n
+LET q|1-(R/C)^(1/n)
+LET sd|n*(n+1)/2
+LET d2a|C*(1-q)^(k-1)*q
+LET d3|(C-R)*(n-k+1)/sd
+H Year {k}
+BARS Depreciation charge (€)|Straight=a;Declining=d2a;Sum of digits=d3
+OUT Straight-line charge|a|€|7
+OUT Declining rate|100*q|%|5
+OUT Declining-balance charge|d2a|€|7
+OUT Sum-of-digits charge|d3|€|7
+OUT Net book value (straight)|C-a*k|€|7
+OUT Net book value (declining)|C*(1-q)^k|€|7
+OUT Tax saving (straight)|a*ti/100|€|7
+PLOT Net book value (€)|C-a*x;C*(1-q)^x|0|n|years|straight;declining
+TABLE Net book value|year|0|n|7|straight=C-a*x;declining=C*(1-q)^x
+#END-MODULE

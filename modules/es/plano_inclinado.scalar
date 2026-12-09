@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Plano inclinado con rozamiento
+#CATEGORY: Física
+IMAGE img/plano.bmp
+TEXT Bloque sobre un plano inclinado con una fuerza F paralela al plano. Indica si se mueve, hacia dónde y con qué aceleración.
+H Datos
+FIELD m|Masa|kg|10|0.001|1M
+FIELD al|Inclinación α|°|30|0|89
+FIELD F|Fuerza F (cuesta arriba)|N|80|-1M|1M
+FIELD me|Rozamiento estático||0.35|0|5
+FIELD mc|Rozamiento cinético||0.25|0|5
+FIELD L|Recorrido|m|2|0.001|10000
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK me>=mc|El estático debe ser mayor que el cinético
+LET g|9.80665
+LET ar|al*pi/180
+LET W|m*g*sin(ar)
+LET N1|m*g*cos(ar)
+LET R|F-W
+LET mov|u(abs(R)-me*N1)
+LET sg|2*u(R)-1
+LET a|mov*(R-sg*mc*N1)/m
+H Fuerzas
+BARS Fuerzas (N)|Peso tang.=W;Normal=N1;F aplicada=F;Roz. máx.=me*N1
+OUT Componente del peso|W|N
+OUT Normal|N1|N
+OUT Rozamiento real|mov*mc*N1+(1-mov)*abs(R)|N
+H Movimiento
+OK ?mov<0.5|El bloque no se mueve: el rozamiento estático equilibra.
+BOX ?a>0|Sube con {a:4} m/s².
+BOX ?a<0|Baja con {abs(a):4} m/s².
+OUT Aceleración|a|m/s²
+OUT Tiempo en recorrer {L} m|mov*sqrt(2*L/max(abs(a),0.000000001))|s
+OUT Velocidad final|mov*sqrt(2*L*abs(a))|m/s
+OUT Ángulo de deslizamiento|atan(me)*180/pi|°
+FN tx|x*pi/180
+PLOT Fuerza para subir a velocidad constante (N)|m*g*(sin(tx)+mc*cos(tx))|0|89|α (°)
+MARK al|W+mc*N1|actual
+#END-MODULE

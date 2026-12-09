@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Rendijas y red de difracción
+#CATEGORY: Óptica y acústica
+IMAGE img/rendija.bmp
+TEXT Patrón de interferencia y difracción de N rendijas iguales en una pantalla lejana.
+H Datos
+FIELD la|Longitud de onda|nm|632.8|1|1M
+FIELD N|Número de rendijas||2|1|10000
+FIELD d|Separación|µm|100|0.1|1M
+FIELD a|Anchura de rendija|µm|25|0.01|1M
+FIELD L|Distancia a la pantalla|m|2|0.001|10000
+FIELD m|Orden||1|0|1000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK a<=d|La anchura no puede superar la separación
+LET l|la/1000
+LET s|m*l/d
+CHECK s<1|Ese orden no existe
+LET th|asin(s)
+LET mx|floor(d/l)
+H Resultados
+FORMULA d·sin θ = m·λ
+OUT Ángulo del orden {m}|th*180/pi|°
+OUT Posición en la pantalla|L*tan(th)*1000|mm
+OUT Interfranja|1000*L*l/d|mm
+OUT Órdenes posibles|2*mx+1||6
+OUT Primer mínimo de difracción|1000*L*l/a|mm
+OUT Poder de resolución|max(m,0.000001)*N||6
+OUT Separación espectral mínima|la/(max(m,0.000001)*N)|nm
+OUT Rendijas por milímetro|1000/d||5
+LET xm|1600*L*l/a
+FN si|x/(L*1000)
+FN b|pi*a*si/l+0.0000001
+FN g|pi*d*si/l+0.0000001
+PLOT Intensidad relativa|(sin(b)/b)^2*(sin(N*g)/(N*sin(g)))^2;(sin(b)/b)^2|-xm|xm|x (mm)|I;difracción
+#END-MODULE

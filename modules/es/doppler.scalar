@@ -1,0 +1,38 @@
+#SCALAR-MODULE: 2
+#MODULE: Efecto Doppler
+#CATEGORY: Óptica y acústica
+IMAGE img/doppler.bmp
+TEXT Frecuencia percibida con fuente y observador en movimiento, número de Mach y radar.
+H Datos
+FIELD f|Frecuencia emitida|Hz|1000|0.000001|1T
+FIELD vs|Fuente se acerca (+)|m/s|25|-10000|10000
+FIELD vo|Observador se acerca (+)|m/s|0|-10000|10000
+FIELD t|Temperatura del aire|°C|20|-100|100
+FIELD fr|Radar: frecuencia|GHz|24.125|0.001|1000
+FIELD an|Radar: ángulo|°|20|0|89
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET c|331.3*sqrt(1+t/273.15)
+CHECK abs(vs)<c|La fuente es supersónica
+LET f1|f*(c+vo)/(c-vs)
+LET f2|f*(c-vo)/(c+vs)
+LET vr|abs(vs)*cos(an*pi/180)
+H Sonido
+FORMULA f' = f·(c + vo)/(c - vs)
+OUT Velocidad del sonido|c|m/s
+OUT Frecuencia al acercarse|f1|Hz
+OUT Frecuencia al alejarse|f2|Hz
+OUT Salto al pasar|f1-f2|Hz
+OUT Intervalo musical|12*log(f1/f2)/log(2)|semit.|4
+OUT Longitud de onda delante|(c-vs)/f*100|cm
+OUT Número de Mach|abs(vs)/c||4
+H Radar (objeto a la velocidad de la fuente)
+OUT Velocidad radial|vr|m/s
+OUT Desplazamiento Doppler|2*vr*fr*1000000000/299792458|Hz
+OUT Velocidad del objeto|abs(vs)*3.6|km/h
+LET h|10
+LET T|4*h/max(abs(vs),0.1)
+FN vx|vs*vs*x/sqrt((vs*x)^2+h^2)
+PLOT Frecuencia al pasar a 10 m (Hz)|f*(c+vo)/(c+vx)|-T|T|t (s)
+#END-MODULE

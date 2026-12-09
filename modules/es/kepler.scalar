@@ -1,0 +1,51 @@
+#SCALAR-MODULE: 2
+#MODULE: Órbita kepleriana
+#CATEGORY: Astronomía
+IMAGE img/elipse.bmp
+TEXT Órbita elíptica por sus distancias mínima y máxima al centro: periodo, velocidades y posición en el tiempo.
+H Datos
+CHOICE mu|Cuerpo central (GM)|1|Tierra=398600.4418|Sol=132712440018|Luna=4902.8|Marte=42828.37|Júpiter=126686534
+FIELD rp|Periapsis (al centro)|km|7000|1|1T
+FIELD ra|Apoapsis (al centro)|km|42164|1|1T
+FIELD t|Tiempo desde periapsis|h|2|0|1G
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK ra>=rp|El apoapsis debe ser mayor que el periapsis
+LET RB|u(50000-mu)*u(mu-40000)*3389.5+u(4903-mu)*1737.4
+LET RB|RB+u(399000-mu)*u(mu-398000)*6378.137
+LET RB|RB+u(130000000-mu)*u(mu-120000000)*71492
+LET RB|RB+u(mu-1000000000)*696000
+LET a|(rp+ra)/2
+LET ex|(ra-rp)/(ra+rp)
+LET b|a*sqrt(1-ex^2)
+LET n|sqrt(mu/a^3)
+LET T|2*pi/n
+LET M0|n*t*3600/(2*pi)
+LET M|2*pi*(M0-floor(M0))
+LET Ec|BISECT(x-ex*sin(x)-M,-0.1,6.4)
+LET r|a*(1-ex*cos(Ec))
+LET ke|sqrt((1+ex)/(1-ex))
+LET th|2*atan(ke*sin(Ec/2)/(cos(Ec/2)+0.0000000000001))
+LET tg|th*180/pi+360*u(-th-0.0000001)
+H Órbita
+OUT Semieje mayor|a|km|7
+OUT Excentricidad|ex||6
+OUT Periodo|T/3600|h|6
+OUT Velocidad en periapsis|sqrt(mu*(2/rp-1/a))|km/s
+OUT Velocidad en apoapsis|sqrt(mu*(2/ra-1/a))|km/s
+OUT Velocidad de escape (periapsis)|sqrt(2*mu/rp)|km/s
+OUT Energía específica|-mu/(2*a)|km²/s²
+WARN ?rp<RB|El periapsis queda dentro del cuerpo central.
+H A las {t} h
+FORMULA E - e·sin E = M
+OUT Anomalía media|M*180/pi|°
+OUT Anomalía excéntrica|Ec*180/pi|°
+OUT Anomalía verdadera|tg|°
+OUT Distancia|r|km|7
+OUT Altura|r-RB|km|7
+OUT Velocidad|sqrt(mu*(2/r-1/a))|km/s
+PLOTXY Órbita (km)|a*(cos(x)-ex)|b*sin(x)|0|2*pi|x (km)
+MARK a*(cos(Ec)-ex)|b*sin(Ec)|satélite
+MARK 0|0|foco
+#END-MODULE

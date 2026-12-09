@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Transmisión por correa
+#CATEGORY: Mecánica
+IMAGE img/correa.bmp
+TEXT Longitud, arco de contacto y tensiones de una correa abierta (plana o trapezoidal).
+H Datos
+FIELD da|Polea motriz d1|mm|100|1|10000
+FIELD db|Polea conducida d2|mm|200|1|10000
+FIELD a|Distancia entre ejes|mm|500|1|100000
+FIELD n|Velocidad motriz|rpm|1450|0.01|100000
+FIELD P|Potencia|kW|3|0.0001|10000
+CHOICE ty|Tipo de correa|2|Plana=180|Trapezoidal 38°=38
+FIELD mu|Rozamiento||0.3|0.01|1
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK a>(da+db)/2|Las poleas se solapan
+LET be|asin(abs(db-da)/(2*a))
+LET te|pi-2*be
+LET L|2*a*cos(be)+pi*(da+db)/2+be*abs(db-da)
+LET v|pi*da*n/60000
+LET me|mu/sin(ty/2*pi/180)
+LET q|exp(me*te)
+LET Fu|P*1000/v
+LET F1|Fu*q/(q-1)
+LET F2|Fu/(q-1)
+H Geometría
+OUT Relación de transmisión|db/da||5
+OUT Velocidad de salida|n*da/db|rpm
+OUT Longitud de la correa|L|mm
+OUT Arco en la polea pequeña|te*180/pi|°
+H Fuerzas
+FORMULA F1/F2 = e^(μ·θ)
+OUT Velocidad lineal|v|m/s
+OUT Fuerza útil|Fu|N
+OUT Ramal tenso F1|F1|N
+OUT Ramal flojo F2|F2|N
+OUT Carga sobre el eje|sqrt(F1^2+F2^2+2*F1*F2*cos(2*be))|N
+WARN ?v>25|Velocidad alta: más de 25 m/s en correa trapezoidal.
+WARN ?te<2.09|Arco menor de 120°: separa ejes o usa rodillo tensor.
+PLOT Arco de contacto (°) según los ejes|180-2*asin(abs(db-da)/(2*x))*180/pi|0.6*(da+db)|4*(da+db)|a (mm)
+MARK a|te*180/pi|
+#END-MODULE

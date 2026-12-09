@@ -1,0 +1,27 @@
+#SCALAR-MODULE: 2
+#MODULE: Lente delgada
+#CATEGORY: Física
+IMAGE img/lente.bmp
+TEXT Formación de imágenes con una lente delgada. Distancias positivas: objeto a la izquierda, imagen real a la derecha.
+H Datos
+CHOICE ti|Tipo de lente|1|Convergente=1|Divergente=-1
+FIELD fa|Distancia focal|cm|10|0.01|10000
+FIELD s|Distancia del objeto s|cm|25|0.01|100000
+FIELD y0|Altura del objeto|cm|3|0.001|10000
+BUTTON CALC|CALCULAR
+RESULTS
+LET f|ti*fa
+CHECK abs(s-f)>0.000001|Objeto en el foco: imagen en el infinito
+LET si|f*s/(s-f)
+LET M|-si/s
+H Imagen
+FORMULA 1/s + 1/s' = 1/f
+OUT Distancia de la imagen s'|si|cm
+OUT Aumento lateral|M||4
+OUT Potencia de la lente|100/f|D
+BOX ?si>0|Imagen real e invertida.
+BOX ?si<0|Imagen virtual y derecha.
+OUT Altura de la imagen|M*y0|cm
+PLOTXY Imagen según la distancia del objeto (cm)|x|abs(f*x/(x-f))|fa*1.15|fa*5|s (cm)
+TABLE Al mover el objeto|s (cm)|fa*1.5|fa*4|6|s' (cm)=f*x/(x-f);aumento=-f/(x-f)
+#END-MODULE

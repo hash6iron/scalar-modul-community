@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Compresor y depósito de aire
+#CATEGORY: Neumática
+IMAGE img/compresor.bmp
+TEXT Tiempo de llenado, potencia de compresión y arranques por hora de una instalación de aire comprimido.
+H Datos
+FIELD q|Caudal del compresor|Nl/min|600|0.1|1M
+FIELD V|Volumen del depósito|l|300|0.1|1M
+FIELD pa|Presión de arranque|bar|6|0|100
+FIELD pb|Presión de paro|bar|8|0.01|100
+FIELD c|Consumo|Nl/min|250|0|1M
+FIELD n|Exponente politrópico||1.3|1.01|1.5
+FIELD et|Rendimiento total|%|65|10|100
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK pb>pa|La presión de paro debe ser mayor
+CHECK q>c|El compresor no cubre el consumo
+LET p0|1.01325
+LET Va|V*(pb-pa)/p0
+LET t0|V*pb/p0/q
+LET tm|Va/(q-c)
+LET tp|Va/max(c,0.000001)
+LET rc|(pb+p0)/p0
+LET W|q/60000*p0*100000*n/(n-1)*(rc^((n-1)/n)-1)/1000
+H Depósito
+OUT Aire útil entre presiones|Va|Nl
+OUT Primer llenado sin consumo|t0|min
+OUT Tiempo en marcha|tm|min
+OUT Tiempo parado|min(tp,1000000)|min
+OUT Arranques por hora|60/(tm+tp)||4
+WARN ?60/(tm+tp)>15|Demasiados arranques (más de 15 por hora): aumenta el depósito.
+H Compresión
+OUT Relación de compresión|rc||4
+OUT Potencia teórica|W|kW
+OUT Potencia eléctrica|W*100/et|kW
+OUT Energía por Nm³|W*100/et/(q*0.06)|kWh
+OUT Temperatura de salida (20 °C)|293.15*rc^((n-1)/n)-273.15|°C
+PLOT Presión en el primer llenado (bar)|min(x*q*p0/V,pb)|0|1.2*t0|t (min)
+MARK t0|pb|paro
+#END-MODULE

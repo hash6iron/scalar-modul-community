@@ -1,0 +1,67 @@
+#SCALAR-MODULE: 2
+#MODULE: Control predictivo (MPC)
+#CATEGORY: Automática
+IMAGE img/mpc.bmp
+TEXT Control predictivo de una planta de primer orden: en cada periodo minimiza el error previsto en N pasos más el coste del cambio de la acción, respetando límites. Horizonte de control 1.
+H Planta real
+FIELD K|Ganancia K||2|-1M|1M
+FIELD ta|Constante de tiempo|s|10|0.0001|1M
+H Controlador
+FIELD Ts|Periodo Ts|s|1|0.0001|1M
+FIELD N|Horizonte N||8|1|200
+FIELD la|Penalización λ||2|0|1G
+FIELD er|Error del modelo en K|%|20|-90|500
+FIELD um|Acción máxima ±||1.5|0.000001|1G
+FIELD du|Cambio máximo por periodo||0.5|0.000001|1G
+H Ensayo
+FIELD r|Consigna||2|-1M|1M
+FIELD p|Perturbación a mitad||-0.5|-1M|1M
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK abs(K)>0|La ganancia no puede ser cero
+LET a|exp(-Ts/ta)
+LET Km|K*(1+er/100)
+LET S1|a*(1-a^N)/(1-a)
+LET S2|a^2*(1-a^(2*N))/(1-a^2)
+LET A1|Km*(N-S1)
+LET A2|Km^2*(N-2*S1+S2)
+LET A3|Km*(S1-S2)
+LET G|A2+la
+H Ley de control
+FORMULA Δu = [(r-d)·A1 - ym·A3 - u·A2]/(A2+λ)
+OUT Polo discreto a|a||5
+OUT Suma A1|A1|
+OUT Suma A2|A2|
+OUT Suma A3|A3|
+OUT Ganancia de la consigna|A1/G||5
+TEXT El término d (medida menos modelo) elimina el error permanente aunque el modelo esté equivocado.
+LET M|ceil(max(10*ta/Ts,4*N))
+CHECK M<=2000|Periodo demasiado corto para la planta
+LET y|0
+LET ym|0
+LET c|0
+LET ie|0
+STEP d|y-ym
+STEP dc|((r-d)*A1-ym*A3-c*A2)/G
+STEP dc|max(-du,min(du,dc))
+STEP c|max(-um,min(um,c+dc))
+STEP ym|a*ym+Km*(1-a)*c
+STEP y|a*y+(1-a)*(K*c+p*u(x-M*Ts/2))
+STEP ie|ie+abs(r-y)*Ts
+SIM Salida y|y;r|Ts|M|t (s)|salida;consigna
+OUT Error al final|r-y|
+OUT Error absoluto acumulado|ie|
+OUT Acción final|c|
+WARN ?abs(abs(c)-um)<0.000001|La acción termina saturada: no puede anular el error.
+LET y|0
+LET ym|0
+LET c|0
+STEP d|y-ym
+STEP dc|((r-d)*A1-ym*A3-c*A2)/G
+STEP dc|max(-du,min(du,dc))
+STEP c|max(-um,min(um,c+dc))
+STEP ym|a*ym+Km*(1-a)*c
+STEP y|a*y+(1-a)*(K*c+p*u(x-M*Ts/2))
+SIM Acción de control u|c;um;-um|Ts|M|t (s)|u;límites
+#END-MODULE

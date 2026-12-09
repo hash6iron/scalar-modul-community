@@ -1,0 +1,51 @@
+#SCALAR-MODULE: 2
+#MODULE: Muro de contención
+#CATEGORY: Infraestructura
+IMAGE img/muro.bmp
+TEXT Empuje activo de Rankine y comprobación de vuelco, deslizamiento y terreno de un muro en L invertida de hormigón.
+H Datos
+FIELD H|Altura del alzado H|m|4|0.1|30
+FIELD g|Peso específico terreno|kN/m³|18|5|30
+FIELD fi|Rozamiento interno φ|°|30|5|45
+FIELD q|Sobrecarga|kN/m²|10|0|1000
+FIELD ea|Espesor del alzado|m|0.3|0.05|5
+FIELD ez|Espesor de la zapata|m|0.4|0.05|5
+FIELD bp|Puntera|m|0.6|0|20
+FIELD bt|Talón|m|1.6|0|20
+FIELD sa|Tensión admisible|kN/m²|200|1|10000
+FIELD mu|Rozamiento en la base||0.5|0.05|1
+BUTTON CALC|CALCULAR
+RESULTS
+LET Ka|tan(pi/4-fi*pi/360)^2
+LET Ht|H+ez
+LET E1|Ka*g*Ht^2/2
+LET E2|Ka*q*Ht
+LET E0|E1+E2
+LET Mv|E1*Ht/3+E2*Ht/2
+LET B|bp+ea+bt
+LET W1|25*ea*H
+LET W2|25*ez*B
+LET W3|(g*H+q)*bt
+LET W|W1+W2+W3
+LET Me|W1*(bp+ea/2)+W2*B/2+W3*(B-bt/2)
+LET xr|(Me-Mv)/W
+LET ex|B/2-xr
+LET nu|u(B/6-ex)
+LET s1|nu*W/B*(1+6*ex/B)+(1-nu)*2*W/(3*max(xr,0.001))
+H Empujes por metro
+FORMULA Ka = tan²(45° - φ/2)
+OUT Coeficiente Ka|Ka||4
+OUT Empuje del terreno|E1|kN
+OUT Empuje de la sobrecarga|E2|kN
+OUT Momento de vuelco|Mv|kN·m
+H Seguridad
+OUT Vuelco|Me/Mv||4
+OUT Deslizamiento|mu*W/E0||4
+OUT Excentricidad|ex|m
+OUT Tensión máxima en el terreno|s1|kN/m²
+OK ?min(Me/Mv/1.8,mu*W/E0/1.5)>=1|Vuelco (1.8) y deslizamiento (1.5) correctos.
+WARN ?Me/Mv<1.8|Vuelco insuficiente: aumenta el talón.
+WARN ?mu*W/E0<1.5|Deslizamiento insuficiente: aumenta la base o añade tacón.
+WARN ?s1>sa|Supera la tensión admisible del terreno.
+PLOT Empuje (kN/m²) según la profundidad|Ka*(g*x+q)|0|Ht|z (m)
+#END-MODULE

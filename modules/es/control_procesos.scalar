@@ -1,0 +1,57 @@
+#SCALAR-MODULE: 2
+#MODULE: Control de procesos (Cp y cartas)
+#CATEGORY: Estadística y calidad
+IMAGE img/carta.bmp
+TEXT Capacidad del proceso, piezas defectuosas y límites de las cartas de medias y recorridos.
+H Datos
+FIELD LS|Límite superior|mm|10.06|-1G|1G
+FIELD LI|Límite inferior|mm|9.94|-1G|1G
+FIELD m|Media del proceso|mm|10.008|-1G|1G
+FIELD R|Recorrido medio|mm|0.036|0.0000001|1G
+CHOICE n|Tamaño de subgrupo|4|2=2|3=3|4=4|5=5|6=6|8=8|10=10
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK LS>LI|El límite superior debe ser mayor
+LET ua|u(2.5-n)
+LET ub|u(n-2.5)*u(3.5-n)
+LET uc|u(n-3.5)*u(4.5-n)
+LET ud|u(n-4.5)*u(5.5-n)
+LET ue|u(n-5.5)*u(6.5-n)
+LET uf|u(n-6.5)*u(8.5-n)
+LET ug|u(n-8.5)
+LET d2q|ua*1.128+ub*1.693+uc*2.059+ud*2.326
+LET d2q|d2q+ue*2.534+uf*2.847+ug*3.078
+LET d3q|ua*0.853+ub*0.888+uc*0.880+ud*0.864
+LET d3q|d3q+ue*0.848+uf*0.820+ug*0.797
+LET s|R/d2q
+LET Cp|(LS-LI)/(6*s)
+LET cs|(LS-m)/(3*s)
+LET ci|(m-LI)/(3*s)
+LET Ck|min(cs,ci)
+LET zs|max(-8,min(8,3*cs))
+LET zi|max(-8,min(8,3*ci))
+LET k|0.3989422804
+LET ds|0.5-k*INTEG(exp(-x^2/2),0,zs)
+LET di|0.5-k*INTEG(exp(-x^2/2),0,zi)
+LET pp|max(ds+di,0)*1000000
+H Capacidad
+FORMULA Cpk = min(LS - μ, μ - LI)/(3σ)
+OUT Sigma del proceso|s|mm
+OUT Cp|Cp||4
+OUT Cpk|Ck||4
+OUT Cpm (objetivo centrado)|Cp/sqrt(1+((m-(LS+LI)/2)/s)^2)||4
+OUT Defectuosas|pp|ppm|4
+OUT Nivel sigma a corto plazo|3*Ck||4
+OK ?Ck>=1.33|Proceso capaz.
+WARN ?u(Ck-1)*u(1.3299-Ck)>0.5|Justo: vigila el centrado.
+WARN ?Ck<1|No capaz.
+H Cartas de control
+OUT Medias: LCS|m+3*s/sqrt(n)|mm|6
+OUT Medias: LCI|m-3*s/sqrt(n)|mm|6
+OUT Recorridos: LCS|R*(1+3*d3q/d2q)|mm
+OUT Recorridos: LCI|max(R*(1-3*d3q/d2q),0)|mm
+FN q|(x-m)/s
+FN d|exp(-q^2/2)
+PLOT Distribución y tolerancias|d;u(x-LI)*u(LS-x)|min(LI,m-4*s)-s|max(LS,m+4*s)+s|mm|piezas;tolerancia
+#END-MODULE

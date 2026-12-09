@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Gas ideal y transformaciones
+#CATEGORY: Química
+IMAGE img/gas.bmp
+TEXT Estado inicial de un gas ideal y transformación hasta un volumen final.
+H Datos
+FIELD n|Cantidad de gas|mol|1|1n|1M
+FIELD tc|Temperatura inicial|°C|25|-273|5000
+FIELD Va|Volumen inicial|l|24|0.0001|1G
+FIELD Vb|Volumen final|l|48|0.0001|1G
+CHOICE ga|Tipo de gas|2|Monoatómico=1.6667|Diatómico=1.4|Poliatómico=1.3333
+CHOICE pr|Transformación|1|Isoterma=1|Adiabática=2|Isobara=3
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK abs(Va-Vb)>0.0000001|Los volúmenes deben ser distintos
+LET R|8.314462618
+LET T1|tc+273.15
+LET p1|n*R*T1/Va
+LET s1|u(1.5-pr)
+LET s2|u(pr-1.5)*u(2.5-pr)
+LET s3|u(pr-2.5)
+LET po|s1+s2*ga
+LET p2|p1*(Va/Vb)^po
+LET T2|p2*Vb/(n*R)
+LET Cv|R/(ga-1)
+LET Wi|n*R*T1*ln(Vb/Va)
+LET W|s1*Wi+s2*n*Cv*(T1-T2)+s3*p1*(Vb-Va)
+LET dU|n*Cv*(T2-T1)
+H Estados
+FORMULA p·V = n·R·T
+OUT Presión inicial|p1|kPa
+OUT Presión final|p2|kPa
+OUT Temperatura final|T2-273.15|°C
+H Energía
+OUT Trabajo del gas W|W|J
+OUT Variación de energía ΔU|dU|J
+OUT Calor absorbido Q|dU+W|J
+PLOT Diagrama p-V (kPa)|p1*(Va/x)^po;p1*Va/x|min(Va,Vb)|max(Va,Vb)|V (l)|proceso;isoterma
+MARK Va|p1|1
+MARK Vb|p2|2
+#END-MODULE

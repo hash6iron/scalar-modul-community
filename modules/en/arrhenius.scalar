@@ -1,0 +1,35 @@
+#SCALAR-MODULE: 2
+#MODULE: Kinetics and Arrhenius
+#CATEGORY: Chemistry
+IMAGE img/arrh.bmp
+TEXT Activation energy from two rate constants, and progress of a first or second order reaction.
+H Data
+FIELD ta|Temperature 1|°C|25|-270|3000
+FIELD ka|Constant k1|1/s|1m|1f|1T
+FIELD tb|Temperature 2|°C|35|-270|3000
+FIELD kb|Constant k2|1/s|2.1m|1f|1T
+FIELD tc|Working temperature|°C|50|-270|3000
+FIELD c0|Initial concentration|mol/l|1|1u|1000
+CHOICE od|Order|1|First=1|Second=2
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK abs(ta-tb)>0.0001|The two temperatures must be different
+LET R|8.314462618
+LET T1|ta+273.15
+LET T2|tb+273.15
+LET T3|tc+273.15
+LET Ea|R*ln(kb/ka)/(1/T1-1/T2)
+LET k|ka*exp(Ea/R*(1/T1-1/T3))
+LET th|(2-od)*ln(2)/k+(od-1)/(k*c0)
+H Results
+FORMULA k = A·e^(-Ea/RT)
+OUT Activation energy|Ea/1000|kJ/mol
+OUT ln(A)|ln(ka)+Ea/(R*T1)||5
+OUT Constant at {tc} °C|k|
+OUT Half-life|th|s
+OUT Time to 99 %|(2-od)*ln(100)/k+(od-1)*99/(k*c0)|s
+BOX Every 10 °C above {tc} °C the rate is multiplied by {exp(Ea/R*(1/T3-1/(T3+10))):3}.
+PLOT Concentration (mol/l)|(2-od)*c0*exp(-k*x)+(od-1)*c0/(1+k*c0*x)|0|5*th|t (s)
+MARK th|c0/2|half-life
+TABLE Constant vs temperature|T (°C)|ta|tc|6|k=ka*exp(Ea/R*(1/T1-1/(x+273.15)))
+#END-MODULE

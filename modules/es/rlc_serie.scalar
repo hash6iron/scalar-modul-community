@@ -1,0 +1,45 @@
+#SCALAR-MODULE: 2
+#MODULE: Circuito RLC serie
+#CATEGORY: Electricidad
+IMAGE img/rlc.bmp
+TEXT Régimen permanente senoidal. Calcula la impedancia, la corriente, las tensiones, la potencia y la resonancia.
+H Datos
+FIELD V|Tensión eficaz|V|230|0.001|1M
+FIELD f|Frecuencia|Hz|50|0.01|1G
+FIELD R|Resistencia R|Ω|100|0.001|1G
+FIELD L|Inductancia L|H|200m|1p|1k
+FIELD C|Capacidad C|F|22u|1f|10
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET w|2*pi*f
+LET XL|w*L
+LET XC|1/(w*C)
+LET X|XL-XC
+LET Z|sqrt(R^2+X^2)
+LET I|V/Z
+LET fi|atan(X/R)*180/pi
+H Impedancia
+IMAGE img/fasores.bmp
+FORMULA Z = √(R² + (XL - XC)²)
+OUT Reactancia inductiva XL|XL|Ω
+OUT Reactancia capacitiva XC|XC|Ω
+OUT Impedancia Z|Z|Ω
+OUT Desfase φ|fi|°|5
+H Corriente y potencia
+OUT Corriente eficaz|I|A
+OUT Factor de potencia|R/Z||4
+OUT Potencia activa|V*I*R/Z|W
+OUT Potencia reactiva|V*I*X/Z|var
+OUT Potencia aparente|V*I|VA
+BARS Tensiones (V)|UR=R*I;UL=XL*I;UC=XC*I
+WARN ?X>0|Circuito inductivo: la corriente se retrasa {abs(fi):4}° respecto a la tensión.
+BOX ?X<0|Circuito capacitivo: la corriente se adelanta {abs(fi):4}° a la tensión.
+H Resonancia
+FORMULA f0 = 1/(2π√(L·C))
+LET f0|1/(2*pi*sqrt(L*C))
+OUT Frecuencia de resonancia|f0|Hz
+OUT Factor de calidad Q|sqrt(L/C)/R||4
+PLOT Corriente frente a la frecuencia|V/sqrt(R^2+(2*pi*x*L-1/(2*pi*x*C))^2)|f0/10|3*f0|f (Hz)|I (A)
+MARK f0|V/R|f0
+#END-MODULE

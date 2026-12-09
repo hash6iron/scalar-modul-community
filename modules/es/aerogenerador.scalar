@@ -1,0 +1,47 @@
+#SCALAR-MODULE: 2
+#MODULE: Aerogenerador
+#CATEGORY: Energía
+IMAGE img/eolica.bmp
+TEXT Potencia, velocidad de giro y energía anual con distribución de viento de Rayleigh (arranque a 3 m/s, fórmula de Powell).
+H Datos
+FIELD D|Diámetro del rotor|m|80|0.1|300
+FIELD v|Velocidad del viento|m/s|9|0.1|40
+FIELD vm|Velocidad media anual|m/s|7|0.5|20
+FIELD Cp|Coeficiente Cp||0.42|0.01|0.593
+FIELD la|Velocidad específica λ||7|0.5|15
+FIELD Pn|Potencia nominal|kW|2000|0.01|20000
+FIELD vs|Velocidad de corte|m/s|25|5|50
+FIELD al|Altitud|m|300|0|5000
+FIELD t|Temperatura|°C|15|-50|50
+BUTTON CALC|CALCULAR
+RESULTS
+LET rh|1.225*exp(-al/8435)*288.15/(t+273.15)
+LET A|pi*D^2/4
+LET k|rh*A*Cp/2000
+LET P|min(k*v^3,Pn)*u(vs-v)
+LET vr|(Pn/k)^(1/3)
+LET n|la*v*60/(pi*D)
+LET s|2*vm/sqrt(pi)
+LET a0|exp(-(3/s)^2)
+LET ar|exp(-(vr/s)^2)
+LET ac|exp(-(vs/s)^2)
+LET cf|(a0-ar)/((vr/s)^2-(3/s)^2)-ac
+LET Ea|8760*Pn*max(cf,0)/1000
+H Con viento de {v} m/s
+FORMULA P = ½·ρ·A·v³·Cp
+OUT Densidad del aire|rh|kg/m³
+OUT Área barrida|A|m²
+OUT Potencia del viento|k/Cp*v^3|kW
+OUT Potencia del aerogenerador|P|kW
+OUT Límite de Betz|16/27*k/Cp*v^3|kW
+OUT Velocidad de giro|n|rpm
+OUT Viento para potencia nominal|vr|m/s
+H Energía anual
+OUT Factor de capacidad|100*cf|%|4
+OUT Energía anual|Ea|MWh
+OUT Horas equivalentes|8760*cf|h
+PLOT Curva de potencia (kW)|min(k*x^3,Pn)*u(vs-x)*u(x-3)|0|1.1*vs|v (m/s)
+MARK v|P|
+PLOT Probabilidad del viento (%/(m/s))|200*x/s^2*exp(-(x/s)^2)|0|25|v (m/s)
+MARK vm|200*vm/s^2*exp(-(vm/s)^2)|media
+#END-MODULE

@@ -1,0 +1,48 @@
+#SCALAR-MODULE: 2
+#MODULE: Cartera de dos activos
+#CATEGORY: Economía y finanzas
+IMAGE img/frontera.bmp
+TEXT Frontera eficiente, mínima varianza, cartera tangente (Sharpe) y CAPM.
+H Datos
+FIELD ra|Rentabilidad de A|%|9|-100|1000
+FIELD sa|Volatilidad de A|%|20|0.01|1000
+FIELD rb|Rentabilidad de B|%|4|-100|1000
+FIELD sb|Volatilidad de B|%|7|0.01|1000
+FIELD co|Correlación||0.2|-0.99|0.99
+FIELD wa|Peso de A|%|40|-200|300
+FIELD rf|Activo sin riesgo|%|2|-50|100
+FIELD be|Beta del activo||1.2|-10|10
+FIELD rm|Rentabilidad del mercado|%|7|-100|1000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET w|wa/100
+LET cv|co*sa*sb
+LET R|w*ra+(1-w)*rb
+LET s|sqrt(w^2*sa^2+(1-w)^2*sb^2+2*w*(1-w)*cv)
+LET wm|(sb^2-cv)/(sa^2+sb^2-2*cv)
+LET sm|sqrt(wm^2*sa^2+(1-wm)^2*sb^2+2*wm*(1-wm)*cv)
+LET ea|ra-rf
+LET eb|rb-rf
+LET wt|(ea*sb^2-eb*cv)/(ea*sb^2+eb*sa^2-(ea+eb)*cv)
+LET Rt|wt*ra+(1-wt)*rb
+LET st|sqrt(wt^2*sa^2+(1-wt)^2*sb^2+2*wt*(1-wt)*cv)
+H Tu cartera
+OUT Rentabilidad esperada|R|%
+OUT Volatilidad|s|%
+OUT Ratio de Sharpe|(R-rf)/s||4
+OUT VaR 95 % a un año|1.645*s-R|%|4
+H Óptimas
+OUT Mínima varianza: peso de A|100*wm|%|4
+OUT Mínima varianza: volatilidad|sm|%|4
+OUT Tangente: peso de A|100*wt|%|4
+OUT Tangente: Sharpe|(Rt-rf)/st||4
+H CAPM
+FORMULA E(r) = rf + β·(rm - rf)
+OUT Rentabilidad exigida|rf+be*(rm-rf)|%
+FN a2|x^2*sa^2+(1-x)^2*sb^2+2*x*(1-x)*cv
+PLOTXY Frontera: rentabilidad (%)|sqrt(a2)|x*ra+(1-x)*rb|-0.2|1.2|volatilidad (%)
+MARK s|R|tu cartera
+MARK st|Rt|
+TEXT Cálculo orientativo y educativo: no es asesoramiento financiero.
+#END-MODULE

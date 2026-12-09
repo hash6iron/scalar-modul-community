@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Three-phase induction motor
+#CATEGORY: Electricity
+IMAGE img/motor.bmp
+TEXT Current, slip, torque and torque-speed curve (Kloss formula) of an induction motor.
+H Data
+FIELD P|Output power|kW|7.5|0.01|100000
+FIELD U|Line voltage|V|400|1|100k
+FIELD fr|Frequency|Hz|50|1|1000
+FIELD pp|Pole pairs||2|1|50
+FIELD nn|Rated speed|rpm|1450|1|100000
+FIELD re|Efficiency|%|88|10|100
+FIELD fp|Power factor||0.84|0.1|1
+FIELD mm|Max / rated torque||2.6|1.05|6
+FIELD ia|Starting Ia/In||6.5|1|12
+BUTTON CALC|CALCULATE
+RESULTS
+LET ns|60*fr/pp
+CHECK nn<ns|The speed must be below synchronous speed
+LET s|(ns-nn)/ns
+LET T|P*1000*60/(2*pi*nn)
+LET I|P*100000/(sqrt(3)*U*fp*re)
+LET sm|s*(mm+sqrt(mm^2-1))
+LET Tm|mm*T
+LET Ta|2*Tm/(1/sm+sm)
+H Results
+OUT Synchronous speed|ns|rpm
+OUT Slip|100*s|%|4
+OUT Rated current|I|A
+OUT Input power|P*100/re|kW
+OUT Rated torque|T|N·m
+OUT Maximum torque|Tm|N·m
+OUT Starting torque (Kloss)|Ta|N·m
+OUT Direct-on-line starting current|ia*I|A
+OUT Star-delta starting|ia*I/3|A
+FN sl|max(1-x/ns,0.0001)
+PLOT Torque (N·m) vs speed|2*Tm/(sl/sm+sm/sl);T|0|ns|n (rpm)|motor;rated
+MARK nn|T|rated
+MARK ns*(1-sm)|Tm|maximum
+#END-MODULE

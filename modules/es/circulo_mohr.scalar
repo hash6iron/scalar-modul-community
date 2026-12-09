@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: Círculo de Mohr
+#CATEGORY: Materiales
+IMAGE img/mohr.bmp
+TEXT Tensiones principales, cortante máximo y criterios de fallo en un estado plano.
+H Datos
+FIELD sx|Tensión σx|MPa|80|-100000|100000
+FIELD sy|Tensión σy|MPa|-20|-100000|100000
+FIELD txy|Cortante τxy|MPa|40|-100000|100000
+FIELD an|Ángulo de la sección|°|30|-180|180
+FIELD fy|Límite elástico|MPa|275|0.1|10000
+BUTTON CALC|CALCULAR
+RESULTS
+LET c|(sx+sy)/2
+LET r|sqrt(((sx-sy)/2)^2+txy^2)
+LET s1|c+r
+LET s2|c-r
+LET dd|(sx-sy)/2
+LET tp|atan(txy/(dd+r+0.000000000001))*180/pi
+LET t2|2*an*pi/180
+LET vm|sqrt(sx^2-sx*sy+sy^2+3*txy^2)
+LET tr|max(max(abs(s1),abs(s2)),2*r)
+H Principales
+FORMULA σ1,2 = c ± √(((σx-σy)/2)² + τ²)
+OUT Tensión σ1|s1|MPa
+OUT Tensión σ2|s2|MPa
+OUT Cortante máximo en el plano|r|MPa
+OUT Dirección de σ1|tp|°
+H En la sección a {an}°
+OUT Tensión normal|c+dd*cos(t2)+txy*sin(t2)|MPa
+OUT Tensión cortante|txy*cos(t2)-dd*sin(t2)|MPa
+H Fallo
+OUT Von Mises|vm|MPa
+OUT Tresca|tr|MPa
+OUT Seguridad (Von Mises)|fy/max(vm,0.000001)||4
+OK ?vm<=fy|No hay plastificación.
+WARN ?vm>fy|Supera el límite elástico.
+FN q|x*pi/180
+PLOTXY Círculo de Mohr τ (MPa)|c+r*cos(q)|r*sin(q)|0|360|σ (MPa)
+MARK s1|0|σ1
+MARK s2|0|σ2
+MARK sx|-txy|X
+#END-MODULE

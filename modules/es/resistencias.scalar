@@ -1,0 +1,32 @@
+#SCALAR-MODULE: 2
+#MODULE: Resistencias en paralelo y serie
+#CATEGORY: Electricidad
+IMAGE img/ohmpar.bmp
+TEXT Tres resistencias alimentadas en paralelo, en serie o mixto (R1 en serie con R2 y R3 en paralelo).
+H Datos
+FIELD U|Tensión|V|12|0.000001|1M
+FIELD Ra|R1|Ω|100|0.000001|1G
+FIELD Rb|R2|Ω|220|0.000001|1G
+FIELD Rc|R3|Ω|470|0.000001|1G
+CHOICE mo|Conexión|1|Paralelo=1|Serie=2|Mixto=3
+BUTTON CALC|CALCULAR
+RESULTS
+LET p1|u(1.5-mo)
+LET p2|u(mo-1.5)*u(2.5-mo)
+LET p3|u(mo-2.5)
+LET bc|Rb*Rc/(Rb+Rc)
+LET Rp|1/(1/Ra+1/Rb+1/Rc)
+LET Rt|p1*Rp+p2*(Ra+Rb+Rc)+p3*(Ra+bc)
+LET It|U/Rt
+LET U1|p1*U+(p2+p3)*It*Ra
+LET U2|p1*U+p2*It*Rb+p3*It*bc
+LET U3|p1*U+p2*It*Rc+p3*It*bc
+H Conjunto
+OUT Resistencia equivalente|Rt|Ω
+OUT Corriente total|It|A
+OUT Potencia total|U*It|W
+H Cada resistencia
+BARS Corriente (A)|R1=U1/Ra;R2=U2/Rb;R3=U3/Rc
+BARS Tensión (V)|R1=U1;R2=U2;R3=U3
+BARS Potencia (W)|R1=U1^2/Ra;R2=U2^2/Rb;R3=U3^2/Rc
+#END-MODULE

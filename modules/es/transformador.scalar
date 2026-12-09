@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Transformador monofásico
+#CATEGORY: Electricidad
+IMAGE img/trafo.bmp
+TEXT Relaciones, rendimiento y caída de tensión de un transformador a partir de sus ensayos.
+H Datos
+FIELD Sn|Potencia nominal|kVA|10|0.001|1M
+FIELD Ua|Tensión primaria|V|2300|1|1M
+FIELD Ub|Tensión secundaria|V|230|1|1M
+FIELD Na|Espiras del primario||1000|1|1M
+FIELD P0|Pérdidas en vacío|W|60|0|1M
+FIELD Pc|Pérdidas en cortocircuito|W|180|0|1M
+FIELD uc|Tensión de cortocircuito|%|4|0.1|30
+FIELD be|Índice de carga||0.8|0.01|1.5
+FIELD fp|Factor de potencia||0.85|0.05|1
+BUTTON CALC|CALCULAR
+RESULTS
+LET rt|Ua/Ub
+LET I1|Sn*1000/Ua
+LET I2|Sn*1000/Ub
+LET ur|Pc/(Sn*10)
+CHECK uc>=ur|ucc es incoherente con las pérdidas
+LET ux|sqrt(uc^2-ur^2)
+LET du|be*(ur*fp+ux*sin(acos(fp)))
+LET Pu|be*Sn*1000*fp
+LET et|100*Pu/(Pu+P0+be^2*Pc)
+LET bo|sqrt(P0/max(Pc,0.000001))
+H Relaciones
+OUT Relación de transformación|rt||5
+OUT Espiras del secundario|Na/rt||5
+OUT Corriente primaria nominal|I1|A
+OUT Corriente secundaria nominal|I2|A
+OUT Corriente de cortocircuito|I2*100/uc|A
+H Con la carga indicada
+OUT Rendimiento|et|%
+OUT Caída de tensión|du|%|4
+OUT Tensión en el secundario|Ub*(1-du/100)|V
+OUT Carga de máximo rendimiento|100*bo|%|4
+PLOT Rendimiento (%)|100*x*Sn*1000*fp/(x*Sn*1000*fp+P0+x^2*Pc)|0.05|1.2|índice de carga
+MARK be|et|carga
+#END-MODULE

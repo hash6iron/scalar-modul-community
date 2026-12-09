@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Motor and gearbox selection
+#CATEGORY: Robotics
+IMAGE img/servo.bmp
+TEXT Motor torque and speed to move a load with a trapezoidal profile (1/3 accelerate, 1/3 constant, 1/3 brake).
+H Data
+FIELD an|Load rotation|°|90|0.01|100000
+FIELD t|Move time|s|0.6|0.001|10000
+FIELD JL|Load inertia|kg·m²|0.05|1n|1M
+FIELD TL|Resisting torque|N·m|2|0|1M
+FIELD i|Gear ratio||50|0.01|10000
+FIELD et|Gearbox efficiency|%|80|10|100
+FIELD Jm|Motor inertia|g·cm²|60|0|1M
+BUTTON CALC|CALCULATE
+RESULTS
+LET gr|an*pi/180
+LET wm|1.5*gr/t
+LET al|4.5*gr/t^2
+LET Tc|JL*al+TL
+LET Jr|Jm*0.0000001
+LET Tp|Tc*100/(i*et)+Jr*al*i
+LET T2|TL*100/(i*et)
+LET T3|(JL*al-TL)*et/(100*i)+Jr*al*i
+LET Tr|sqrt((Tp^2+T2^2+T3^2)/3)
+H At the load
+OUT Maximum speed|wm*30/pi|rpm
+OUT Acceleration|al|rad/s²
+OUT Peak torque|Tc|N·m
+H At the motor
+OUT Speed|wm*i*30/pi|rpm
+OUT Peak torque|Tp*1000|mN·m
+OUT RMS torque|Tr*1000|mN·m
+OUT Peak power|Tp*wm*i|W
+OUT Inertia ratio|JL/(i^2*max(Jr,0.000000000001))||4
+OK ?JL/i^2<10*Jr|Inertia ratio below 10: good dynamics.
+WARN ?JL/i^2>=10*Jr|High inertia ratio: increase the gear ratio.
+FN tk|min(x,t/3)
+FN tf|max(x-2*t/3,0)
+PLOT Load speed (rad/s)|al*tk-al*tf|0|t|t (s)
+#END-MODULE

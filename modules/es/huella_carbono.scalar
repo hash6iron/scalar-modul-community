@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: Huella de carbono personal
+#CATEGORY: Medio ambiente
+IMAGE img/huella.bmp
+TEXT Estimación anual de emisiones por hábitos. Los factores son medias orientativas que puedes cambiar.
+H Energía en casa
+FIELD el|Electricidad|kWh/mes|250|0|1M
+FIELD fe|Factor eléctrico|kg/kWh|0.15|0|2
+FIELD gn|Gas natural|kWh/mes|400|0|1M
+FIELD pe|Personas en casa||2|1|50
+H Transporte
+FIELD ko|Coche|km/año|12000|0|1M
+CHOICE fc|Tipo de coche|1|Gasolina=0.17|Diésel=0.16|Híbrido=0.11|Eléctrico=0.03
+FIELD oc|Ocupantes||1.3|1|9
+FIELD tr|Tren y autobús|km/año|2000|0|1M
+FIELD av|Avión|km/año|3000|0|1M
+H Consumo
+CHOICE di|Dieta (t/año)|2|Mucha carne=2.6|Media=2|Poca carne=1.7|Vegetariana=1.3|Vegana=1
+FIELD co|Otras compras|€/mes|300|0|1M
+FIELD fo|Factor de compras|kg/€|0.35|0|10
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET a|el*12*fe/pe/1000
+LET b|gn*12*0.182/pe/1000
+LET c|ko*fc/oc/1000
+LET d|tr*0.04/1000
+LET f|av*0.18/1000
+LET g|co*12*fo/1000
+LET T|a+b+c+d+f+di+g
+H Emisiones (t CO2e/año)
+BARS Reparto|Electricidad=a;Gas=b;Coche=c;Tren y bus=d;Avión=f;Dieta=di;Compras=g
+OUT Total|T|t/año|4
+OUT Por día|T*1000/365|kg|4
+OUT Árboles (25 kg/año cada uno)|T*40||4
+H Ahorros posibles
+OUT Coche eléctrico|max(c-ko*0.03/oc/1000,0)|t/año|3
+OUT Mitad de vuelos|f/2|t/año|3
+OUT Calefacción un 20 % menor|b*0.2|t/año|3
+OUT Dieta vegetariana|max(di-1.3,0)|t/año|3
+OK ?T<=2.5|Compatible con objetivos climáticos (unas 2.5 t en 2030).
+WARN ?T>2.5|Por encima de 2.5 t: revisa la mayor barra.
+#END-MODULE

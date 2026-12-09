@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Photovoltaic installation
+#CATEGORY: Energy
+IMAGE img/solar.bmp
+TEXT Sizing an off-grid system: panels, batteries, charge controller and power as a function of temperature.
+H Data
+FIELD Ec|Daily consumption|Wh|3000|1|100M
+FIELD hs|Peak sun hours|h|4|0.1|12
+FIELD Pp|Panel power|Wp|450|1|2000
+FIELD PR|Performance ratio|%|75|10|100
+FIELD Vb|Battery voltage|V|48|6|1000
+FIELD da|Days of autonomy||2|0.1|30
+FIELD pd|Depth of discharge|%|80|10|100
+FIELD ct|Temperature coeff.|%/°C|-0.35|-1|0
+FIELD ta|Ambient temperature|°C|35|-40|60
+FIELD NO|Panel NOCT|°C|45|20|80
+BUTTON CALC|CALCULATE
+RESULTS
+LET Pn|Ec/(hs*PR/100)
+LET n|ceil(Pn/Pp)
+LET Cb|Ec*da/(pd/100*Vb)
+LET Tc|ta+(NO-20)/800*1000
+LET Pt|Pp*(1+ct/100*(Tc-25))
+LET Ed|n*Pp*hs*PR/100
+H Array
+OUT Required power|Pn|Wp
+OUT Number of panels|n||4
+OUT Installed power|n*Pp|Wp
+OUT Daily energy produced|Ed|Wh
+OUT Annual energy|Ed*0.365|kWh
+H Batteries and controller
+OUT Capacity|Cb|Ah
+OUT Stored energy|Cb*Vb/1000|kWh
+OUT Controller current (x1.25)|1.25*n*Pp/Vb|A
+H Temperature
+OUT Cell at 1000 W/m²|Tc|°C
+OUT Actual panel power|Pt|W
+OK ?Ed>=Ec|Production covers consumption ({100*Ed/Ec:3} %).
+PLOT Panel power (W) vs irradiance|Pp*x/1000*(1+ct/100*(ta+(NO-20)/800*x-25))|0|1200|G (W/m²)
+MARK 1000|Pt|
+#END-MODULE

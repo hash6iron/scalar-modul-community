@@ -1,0 +1,36 @@
+#SCALAR-MODULE: 2
+#MODULE: Refraction of light
+#CATEGORY: Physics
+IMAGE img/snell.bmp
+TEXT Snell's law, critical angle and energy split (Fresnel equations) at a flat surface.
+H Data
+FIELD na|Index n1||1|0.5|5
+FIELD nb|Index n2||1.333|0.5|5
+FIELD t1|Angle of incidence|°|45|0|89.9
+BUTTON CALC|CALCULATE
+RESULTS
+LET ar|t1*pi/180
+LET q|na*sin(ar)/nb
+LET tot|u(q-1)
+LET br|asin(min(q,1))
+LET ca|cos(ar)
+LET cb|cos(br)
+LET rs|((na*ca-nb*cb)/(na*ca+nb*cb))^2
+LET rp|((na*cb-nb*ca)/(na*cb+nb*ca))^2
+H Results
+FORMULA n1·sin θ1 = n2·sin θ2
+WARN ?tot>0.5|Total internal reflection: no refracted ray.
+OK ?tot<0.5|Refracted ray at {br*180/pi:4}° from the normal.
+OUT Brewster angle|atan(nb/na)*180/pi|°
+OUT Critical angle (high to low n)|asin(min(na,nb)/max(na,nb))*180/pi|°
+BARS Reflected energy (%)|s-polar.=rs*100;p-polar.=rp*100;Natural light=50*(rs+rp)
+LET tm|89.9*pi/180
+FN ax|x*pi/180
+FN qx|min(na*sin(ax)/nb,1)
+FN bx|asin(qx)
+FN Ap|na*cos(ax)
+FN Bp|nb*cos(bx)
+FN Cp|na*cos(bx)
+FN Dp|nb*cos(ax)
+PLOT Reflected (%)|100*((Ap-Bp)/(Ap+Bp))^2;100*((Cp-Dp)/(Cp+Dp))^2|0|89|θ1 (°)|s;p
+#END-MODULE

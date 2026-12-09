@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Convertidor reductor (buck)
+#CATEGORY: Electrónica
+IMAGE img/buck.bmp
+TEXT Fuente conmutada reductora en conducción continua: ciclo de trabajo, bobina, condensador y rizado.
+H Datos
+FIELD Vi|Tensión de entrada|V|24|1|2000
+FIELD Vo|Tensión de salida|V|5|0.1|2000
+FIELD Io|Corriente de salida|A|2|0.001|1000
+FIELD f|Frecuencia|Hz|100k|100|10M
+FIELD ri|Rizado de corriente|%|30|1|200
+FIELD rv|Rizado de tensión|mV|50|0.1|10000
+FIELD Vd|Caída del diodo|V|0.5|0|2
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK Vo<Vi|La salida debe ser menor que la entrada
+LET D|(Vo+Vd)/(Vi+Vd)
+LET dI|Io*ri/100
+LET L|(Vi-Vo)*D/(f*dI)
+LET C|dI/(8*f*rv/1000)
+LET T|1/f
+H Resultados
+FORMULA D = (Vo + VD)/(Vi + VD)
+OUT Ciclo de trabajo|100*D|%|4
+OUT Rizado de corriente|dI|A
+OUT Bobina L|L*1000000|µH
+OUT Condensador mínimo|C*1000000|µF
+OUT Corriente de pico|Io+dI/2|A
+OUT Corriente media del diodo|Io*(1-D)|A
+OUT Potencia en el diodo|Vd*Io*(1-D)|W
+OUT Límite de conducción continua|dI/2|A
+FN m|x-T*floor(x/T)
+FN up|u(D*T-m)
+FN ia|Io-dI/2+dI*m/(D*T)
+FN ib|Io+dI/2-dI*(m-D*T)/((1-D)*T)
+PLOT Corriente de la bobina (A)|up*ia+(1-up)*ib;Io|0|3*T|t (s)|iL;media
+#END-MODULE

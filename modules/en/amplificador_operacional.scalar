@@ -1,0 +1,36 @@
+#SCALAR-MODULE: 2
+#MODULE: Operational amplifier
+#CATEGORY: Electronics
+IMAGE img/opamp.bmp
+TEXT Op-amp stage. The diagram shows the inverting configuration; in the non-inverting one the signal enters at + and R1 goes to ground.
+H Data
+CHOICE ti|Configuration|1|Inverting=1|Non-inverting=2
+FIELD Ra|R1|Ω|10k|0.1|1G
+FIELD Rb|R2|Ω|100k|0|1G
+FIELD Vi|Input (peak)|V|0.5|-1000|1000
+FIELD Vs|Supply ±|V|15|1|100
+FIELD gb|GBW product|Hz|1M|1|100G
+FIELD sr|Slew rate|V/µs|0.5|0.001|100000
+BUTTON CALC|CALCULATE
+RESULTS
+LET t2|u(ti-1.5)
+LET Av|t2*(1+Rb/Ra)-(1-t2)*Rb/Ra
+LET Vo|Av*Vi
+LET Vm|Vs-1.5
+LET Vr|max(-Vm,min(Vm,Vo))
+LET ng|1+Rb/Ra
+LET fc|gb/ng
+H Results
+FORMULA Av = -R2/R1   or   1 + R2/R1
+OUT Gain|Av||5
+OUT Gain|20*log(max(abs(Av),0.000000001))|dB
+OUT Ideal output|Vo|V
+WARN ?abs(Vo)>Vm|Saturates: the output stays at about {Vr:4} V.
+OUT Input impedance|(1-t2)*Ra+t2*1000000000|Ω
+OUT Bandwidth|fc/1000|kHz
+OUT Max. full-power frequency|sr*1000/(2*pi*max(abs(Vr),0.000001))|kHz
+LET ld|log(fc)
+PLOT Gain (dB)|20*log(max(abs(Av),0.0001)/sqrt(1+(10^(x-ld))^2))|ld-3|ld+2|log f (Hz)
+MARK ld|20*log(max(abs(Av),0.0001))-3.01|-3 dB
+PLOT Output vs input (V)|max(-Vm,min(Vm,Av*x))|-2*Vs/ng|2*Vs/ng|Vi (V)
+#END-MODULE

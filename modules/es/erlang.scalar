@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Tráfico: Erlang B y C
+#CATEGORY: Redes
+IMAGE img/colas.bmp
+TEXT Dimensionado de líneas o agentes: probabilidad de bloqueo (Erlang B) y de espera (Erlang C).
+H Datos
+FIELD la|Llamadas por hora||120|0.0001|1M
+FIELD du|Duración media|s|180|0.01|1M
+FIELD n|Líneas o agentes||9|1|200
+FIELD pb|Bloqueo objetivo|%|1|0.0001|50
+FIELD to|Espera objetivo|s|20|0|100000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET A|la*du/3600
+LET b|1
+LET k|0
+LET Bn|1
+LET nn|0
+STEP k|k+1
+STEP b|A*b/(k+A*b)
+STEP Bn|u(n-k)*b+(1-u(n-k))*Bn
+STEP nn|nn+u(b-pb/100)
+SIM Bloqueo (%) según el número de líneas|100*b;pb|1|max(ceil(2*A),10)|líneas|Erlang B;objetivo
+LET ro|A/n
+LET es|u(0.999999-ro)
+LET C|es*Bn/(1-ro*(1-Bn)+1-es)+1-es
+LET W|es*C*du/(max(n-A,0.000001))
+H Erlang B (sin cola)
+OUT Tráfico ofrecido|A|Erlang
+OUT Probabilidad de bloqueo|100*Bn|%|4
+OUT Tráfico cursado|A*(1-Bn)|Erlang
+OUT Ocupación por línea|100*A*(1-Bn)/n|%|4
+OUT Líneas para el {pb} %|nn+1||4
+H Erlang C (con cola)
+WARN ?es<0.5|Menos agentes que tráfico: la cola crece sin límite.
+OUT Probabilidad de esperar|100*C|%|4
+OUT Espera media|W|s
+OUT Atendidas antes de {to} s|100*(1-C*exp(-max(n-A,0)*to/du))|%|4
+OUT Longitud media de la cola|la/3600*W||4
+OUT Ocupación de los agentes|100*min(ro,1)|%|4
+#END-MODULE

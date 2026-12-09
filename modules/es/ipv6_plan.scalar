@@ -1,0 +1,35 @@
+#SCALAR-MODULE: 2
+#MODULE: Plan de direcciones IPv6
+#CATEGORY: Redes
+IMAGE img/subred.bmp
+TEXT Reparto de un prefijo IPv6: número de subredes, niveles jerárquicos y direcciones.
+H Datos
+FIELD p|Prefijo asignado||48|1|127
+FIELD s|Prefijo de subred||64|1|128
+FIELD n1|Sedes||12|1|1G
+FIELD n2|Redes por sede||40|1|1G
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK s>=p|La subred debe ser más larga que el prefijo
+LET ni|s-p
+LET b1|4*ceil(log(n1)/log(2)/4-0.000000001)
+LET b2|4*ceil(log(n2)/log(2)/4-0.000000001)
+LET ub|ni-b1-b2
+H Resultado
+OUT Bits para subredes|ni||4
+OUT Subredes /{s}|2^ni||6
+OUT Direcciones por subred|2^(128-s)||4
+OUT Dígitos hexadecimales de subred|ni/4||4
+H Jerarquía (ajustada a dígitos hexadecimales)
+OUT Bits para {n1} sedes|b1||4
+OUT Sedes posibles|2^b1||6
+OUT Prefijo de cada sede|p+b1||4
+OUT Bits para redes|b2||4
+OUT Redes posibles por sede|2^b2||6
+OUT Bits de reserva|ub||4
+OK ?ub>=0|El plan cabe en el prefijo.
+WARN ?ub<0|Faltan {-ub} bits: pide un prefijo más corto.
+TEXT Usa /64 en redes con equipos (SLAAC), /127 en enlaces punto a punto y /128 en bucles locales.
+TABLE Subredes /64 según el prefijo|prefijo|32|64|9|subredes=2^(64-x)
+#END-MODULE

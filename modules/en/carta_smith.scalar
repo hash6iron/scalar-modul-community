@@ -1,0 +1,53 @@
+#SCALAR-MODULE: 2
+#MODULE: Smith chart and L network
+#CATEGORY: Antennas and RF
+IMAGE img/smith.bmp
+TEXT Normalized impedance, admittance, reflection and L network to match an R + jX load to a line.
+H Data
+FIELD Z0|Impedance Z0|Ω|50|0.1|10000
+FIELD R|Resistance|Ω|20|0.001|1M
+FIELD X|Reactance|Ω|-30|-1M|1M
+FIELD f|Frequency|MHz|100|0.001|1M
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET m2|R^2+X^2
+LET de|(R+Z0)^2+X^2
+LET gr|(m2-Z0^2)/de
+LET gi|2*X*Z0/de
+LET g|sqrt(gr^2+gi^2)
+LET w|2*pi*f*1000000
+LET ser|u(Z0-R)
+LET Xs|sqrt(max(R*(Z0-R),0))-X
+LET Bp|sqrt(max(Z0-R,0)/R)/Z0
+LET Rp|m2/R
+LET alt|u(Rp-Z0)
+LET G|R/m2
+LET Bl|-X/m2
+LET Bs|sqrt(max(G/Z0-G^2,0))-Bl
+LET Bt|Bl+Bs
+LET Xq|Bt/(G^2+Bt^2)
+H Position on the chart
+OUT Normalized resistance r|R/Z0||5
+OUT Normalized reactance x|X/Z0||5
+OUT Normalized conductance|Z0*G||5
+OUT Normalized susceptance|Z0*Bl||5
+OUT Re Γ|gr||4
+OUT Im Γ|gi||4
+OUT SWR|(1+g)/(1-min(g,0.999999))||4
+H L network (first solution)
+BOX ?ser>0.5|R lower than Z0: reactance in series with the load, then shunt across the line.
+OUT Series reactance|ser*Xs|Ω
+BOX ?ser*u(Xs)>0.5|Series: {max(Xs,0)/w*1000000000:4} nH inductor.
+BOX ?ser*u(-Xs)>0.5|Series: {1000000000000/(w*max(-Xs,0.000001)):4} pF capacitor.
+BOX ?ser>0.5|Shunt on the line side: {Bp/w*1000000000000:4} pF capacitor.
+H L network (shunt at the load)
+BOX ?alt>0.5|Rp greater than Z0: shunt across the load, then series.
+OUT Shunt susceptance|alt*Bs*1000|mS
+OUT Series reactance|alt*Xq|Ω
+WARN ?max(ser,alt)<0.5|This load cannot be matched directly with these L network topologies.
+FN q|x*pi/180
+PLOTXY Γ plane|cos(q)|sin(q)|0|360|Re Γ
+MARK gr|gi|load
+MARK 0|0|matched
+#END-MODULE

@@ -1,0 +1,47 @@
+#SCALAR-MODULE: 2
+#MODULE: Latencia y rendimiento de red
+#CATEGORY: Redes
+IMAGE img/latencia.bmp
+TEXT Retardos de un enlace, producto ancho de banda-retardo y caudal TCP limitado por ventana o pérdidas (Mathis).
+H Datos
+FIELD C|Capacidad|Mbit/s|100|0.0001|10M
+FIELD d|Distancia|km|1500|0|1M
+FIELD v|Velocidad del medio|km/ms|200|1|300
+FIELD L|Tamaño de paquete|bytes|1500|1|65535
+FIELD hd|Cabeceras|bytes|40|0|1000
+FIELD ns|Saltos||8|1|100
+FIELD tp|Proceso por salto|µs|50|0|1M
+FIELD W|Ventana TCP|KB|64|1|10M
+FIELD pl|Pérdida de paquetes|%|0.01|0.000001|50
+FIELD F|Fichero|MB|100|0.0001|1T
+FIELD ro|Uso del enlace|%|50|0|99
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET tx|L*8/C/1000
+LET pr|d/v
+LET qu|ro/(100-ro)*tx
+LET ow|ns*(tx+tp/1000+qu)+pr
+LET RT|2*pr+ns*(tx+tp/500+qu)+ns*hd*8/C/1000
+LET bd|C*RT/8
+LET Cw|W*8.192/RT
+LET Cm|(L-hd)*8/1000/RT*1.22/sqrt(pl/100)
+LET Cr|min(min(Cw,Cm),C*(L-hd)/L)
+H Retardos
+OUT Transmisión|tx|ms
+OUT Propagación|pr|ms
+OUT Cola por salto (M/M/1)|qu|ms
+OUT Retardo en un sentido|ow|ms
+OUT RTT|RT|ms
+H Caudal
+OUT Producto ancho de banda-retardo|bd|KB
+OUT Límite por ventana|Cw|Mbit/s
+OUT Límite por pérdidas (Mathis)|Cm|Mbit/s
+OUT Caudal útil estimado|Cr|Mbit/s
+OUT Aprovechamiento|100*Cr/C|%|4
+OUT Tiempo de transferencia|F*8/Cr|s
+BOX ?Cw<min(Cm,C)|Limita la ventana: usa al menos {bd:4} KB.
+BOX ?Cm<min(Cw,C)|Limitan las pérdidas.
+PLOT Caudal (Mbit/s) según el RTT|min(min(W*8.192/x,Cm*RT/x),C)|1|max(4*RT,20)|RTT (ms)
+MARK RT|Cr|
+#END-MODULE

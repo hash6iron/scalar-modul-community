@@ -1,0 +1,50 @@
+#SCALAR-MODULE: 2
+#MODULE: Radioenlace (Friis y Fresnel)
+#CATEGORY: Comunicaciones
+IMAGE img/radio.bmp
+TEXT Balance de enlace en espacio libre, zona de Fresnel, curvatura terrestre y margen.
+H Datos
+FIELD f|Frecuencia|MHz|2400|0.001|1M
+FIELD d|Distancia|km|10|0.0001|1M
+FIELD Pt|Potencia del transmisor|dBm|20|-50|100
+FIELD Gt|Ganancia antena TX|dBi|15|-30|80
+FIELD Gr|Ganancia antena RX|dBi|15|-30|80
+FIELD Lc|Pérdidas de cables|dB|2|0|100
+FIELD La|Otras pérdidas (lluvia...)|dB|3|0|200
+FIELD S|Sensibilidad|dBm|-85|-200|50
+FIELD do|Obstáculo a|km|4|0|1M
+FIELD hc|Despeje sobre obstáculo|m|12|-1000|10000
+FIELD h1|Altura antena 1|m|30|0|10000
+FIELD h2|Altura antena 2|m|30|0|10000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+CHECK do<d|El obstáculo debe estar entre las antenas
+LET la|299.792458/f
+LET FS|20*log(d)+20*log(f)+32.4478
+LET Pr|Pt+Gt+Gr-FS-Lc-La
+LET M|Pr-S
+LET rf|sqrt(la*do*(d-do)/d*1000)
+LET bu|do*(d-do)/12.75/1.3333
+LET ch|hc-bu
+H Balance
+FORMULA FSL = 32.45 + 20·log d + 20·log f
+OUT Longitud de onda|la*100|cm
+OUT Pérdida en espacio libre|FS|dB
+OUT PIRE|Pt+Gt-Lc/2|dBm
+OUT Potencia recibida|Pr|dBm
+OUT Margen|M|dB|4
+OUT Alcance con margen 0 dB|d*10^(M/20)|km
+OK ?M>=10|Enlace con margen suficiente.
+WARN ?M<10|Margen inferior a 10 dB.
+H Visibilidad
+OUT Radio de Fresnel (obstáculo)|rf|m
+OUT Curvatura terrestre (k = 4/3)|bu|m
+OUT Despeje neto|ch|m
+OUT Parte libre de la primera zona|100*ch/rf|%|4
+OUT Horizonte radio|4.12*(sqrt(h1)+sqrt(h2))|km
+OK ?ch>=0.6*rf|Despeje de al menos el 60 % de la primera zona.
+WARN ?ch<0.6*rf|Zona de Fresnel obstruida: sube antenas.
+PLOT Potencia recibida (dBm)|Pr+20*log(d/x);S|d/10|3*d|d (km)|señal;sensib.
+MARK d|Pr|
+#END-MODULE

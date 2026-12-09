@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Unión atornillada
+#CATEGORY: Mecánica
+IMAGE img/tornillo.bmp
+TEXT Precarga, par de apriete y seguridad de un tornillo con carga exterior de tracción (rosca métrica ISO).
+H Datos
+CHOICE d|Tornillo|4|M5=5|M6=6|M8=8|M10=10|M12=12|M16=16|M20=20|M24=24
+FIELD p|Paso|mm|1.5|0.2|6
+CHOICE sy|Calidad|3|5.6=300|6.8=480|8.8=640|10.9=900|12.9=1080
+FIELD pr|Precarga sobre límite|%|70|10|95
+FIELD K|Coeficiente de apriete K||0.2|0.05|0.5
+FIELD F|Carga exterior por tornillo|kN|10|0|10000
+FIELD C|Constante de rigidez C||0.25|0.01|1
+BUTTON CALC|CALCULAR
+RESULTS
+LET As|pi/4*(d-0.9382*p)^2
+LET Fv|pr/100*sy*As/1000
+LET Ta|K*Fv*d
+LET Fb|Fv+C*F
+LET sg|Fb*1000/As
+LET Fs|Fv/(1-C+0.000001)
+H Apriete
+FORMULA T = K·Fv·d
+OUT Sección resistente|As|mm²
+OUT Fuerza de precarga|Fv|kN
+OUT Par de apriete|Ta|N·m
+H En servicio
+OUT Fuerza en el tornillo|Fb|kN
+OUT Tensión|sg|MPa
+OUT Coeficiente al límite elástico|sy/sg||4
+OUT Carga que separa la unión|Fs|kN
+OK ?F<Fs|La unión no se separa.
+WARN ?F>=Fs|La unión se separa: aumenta precarga o diámetro.
+PLOT Fuerza en el tornillo (kN)|max(Fv+C*x,x);x|0|1.4*Fs|carga exterior (kN)|tornillo;carga
+MARK F|Fb|trabajo
+MARK Fs|Fv+C*Fs|separa
+#END-MODULE

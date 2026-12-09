@@ -1,0 +1,35 @@
+#SCALAR-MODULE: 2
+#MODULE: Preparación de disoluciones
+#CATEGORY: Química
+IMAGE img/disol.bmp
+TEXT Masa de soluto para preparar una disolución, o volumen que hay que tomar de una comercial concentrada.
+H Datos
+CHOICE Ms|Soluto|1|NaCl=58.44|NaOH=40|KOH=56.11|HCl=36.46|H2SO4=98.08|HNO3=63.01|Glucosa=180.16|CuSO4·5H2O=249.69
+FIELD c|Concentración final|mol/l|0.5|1u|50
+FIELD V|Volumen final|ml|250|0.01|1M
+FIELD pu|Riqueza del soluto|%|98|0.1|100
+FIELD de|Densidad (si es líquido)|g/ml|1.84|0.1|20
+FIELD ve|Volumen a diluir de ella|ml|10|0|1M
+FIELD Vf|Volumen tras diluir|ml|100|0.01|1M
+BUTTON CALC|CALCULAR
+RESULTS
+LET nm|c*V/1000
+LET mp|nm*Ms
+LET mr|mp*100/pu
+LET Cm|10*pu*de/Ms
+H Soluto sólido
+FORMULA m = c·V·M / riqueza
+OUT Cantidad de sustancia|nm|mol
+OUT Masa pura|mp|g
+OUT Masa a pesar|mr|g
+H Soluto líquido concentrado
+OUT Concentración comercial|Cm|mol/l
+OUT Volumen a tomar|1000*nm/Cm|ml
+WARN ?Cm<c|La disolución comercial es menos concentrada que la pedida.
+H Dilución de la preparada
+CHECK Vf>=ve|El volumen final debe superar al tomado
+OUT Concentración tras diluir|c*ve/Vf|mol/l
+BOX En masa: {mp/V*1000:4} g/l de {Ms:5} g/mol.
+PLOT Concentración al diluir (mol/l)|c*ve/x|max(ve,0.01)|max(10*ve,Vf)|V final (ml)
+MARK Vf|c*ve/Vf|
+#END-MODULE

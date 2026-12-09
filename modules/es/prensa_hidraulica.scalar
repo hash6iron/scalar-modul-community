@@ -1,0 +1,36 @@
+#SCALAR-MODULE: 2
+#MODULE: Prensa y cilindro hidráulico
+#CATEGORY: Hidráulica
+IMAGE img/prensa.bmp
+TEXT Principio de Pascal y cilindro accionado con bomba: fuerzas, velocidades y potencia.
+H Datos
+FIELD da|Diámetro émbolo menor|mm|20|0.1|5000
+FIELD db|Diámetro émbolo mayor|mm|100|0.1|5000
+FIELD F1|Fuerza F1|N|300|0.001|10M
+FIELD s1|Carrera s1|mm|150|0.1|10000
+FIELD re|Rendimiento|%|90|10|100
+FIELD p|Bomba: presión|bar|160|0.1|2000
+FIELD q|Bomba: caudal|l/min|20|0.001|10000
+FIELD eb|Rendimiento de la bomba|%|85|10|100
+BUTTON CALC|CALCULAR
+RESULTS
+LET A1|pi*da^2/4
+LET A2|pi*db^2/4
+LET pp|F1/A1
+LET F2|F1*A2/A1*re/100
+LET Fc|p*0.1*A2*re/100
+H Prensa manual
+FORMULA F2 = F1·A2/A1
+OUT Presión|pp*10|bar
+OUT Fuerza F2|F2/1000|kN
+OUT Multiplicación|A2/A1||5
+OUT Avance por embolada|s1*A1/A2|mm
+H Con la bomba en el cilindro mayor
+OUT Fuerza|Fc/1000|kN
+OUT Masa equivalente|Fc/9806.65|t
+OUT Velocidad de avance|q*1000000/60/A2|mm/s
+OUT Potencia hidráulica|p*q/600|kW
+OUT Potencia del motor|p*q/600*100/eb|kW
+PLOT Fuerza (kN) según la presión|x*0.1*A2*re/100000|0|1.5*p|p (bar)
+MARK p|Fc/1000|
+#END-MODULE

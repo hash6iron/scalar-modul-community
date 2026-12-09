@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Filtro activo Sallen-Key
+#CATEGORY: Comunicaciones
+IMAGE img/sallen.bmp
+TEXT Paso bajo de segundo orden con ganancia unidad: componentes a partir de la frecuencia y el tipo de respuesta.
+H Datos
+FIELD fc|Frecuencia de corte|Hz|1k|0.01|10M
+CHOICE Q|Respuesta|1|Butterworth=0.7071|Bessel=0.5773|Chebyshev 1 dB=0.9565|Chebyshev 3 dB=1.3049
+FIELD R|Resistencia R (ambas)|Ω|10k|1|100M
+FIELD fs|Frecuencia a evaluar|Hz|5k|0.001|1G
+FIELD gb|GBW del operacional|Hz|1M|1|100G
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET kf|u(0.6-Q)*1.2736+u(Q-0.6)*u(0.8-Q)
+LET kf|kf+u(Q-0.8)*u(1-Q)*0.8623+u(Q-1)*0.8414
+LET f0|fc*kf
+LET C1|2*Q/(2*pi*f0*R)
+LET C2|1/(2*Q*2*pi*f0*R)
+LET r|fs/f0
+LET H|1/sqrt((1-r^2)^2+(r/Q)^2)
+LET de|1-r^2
+LET ph|-2*atan(r/Q/(de+sqrt(de^2+(r/Q)^2)))*180/pi
+H Componentes
+OUT Frecuencia natural f0|f0|Hz
+OUT C1 (realimentación)|C1*1000000000|nF
+OUT C2 (a masa)|C2*1000000000|nF
+OUT Relación C1/C2|4*Q^2||4
+H A {fs} Hz
+OUT Ganancia|20*log(H)|dB
+OUT Fase|ph|°
+OK ?gb>100*f0*Q|El operacional es suficiente.
+WARN ?gb<=100*f0*Q|Conviene un GBW mayor de {100*f0*Q/1000000:3} MHz.
+LET l0|log(f0)
+LET wq|sqrt(max(1-1/(4*Q^2),0.000001))
+FN q|10^(x-l0)
+PLOT Ganancia (dB)|-10*log((1-q^2)^2+(q/Q)^2)|l0-1.5|l0+1.5|log f (Hz)
+MARK log(fs)|20*log(H)|f
+PLOT Escalón|1-exp(-x/(2*Q))*(cos(wq*x)+sin(wq*x)/(2*Q*wq))|0|15|ω0·t
+#END-MODULE

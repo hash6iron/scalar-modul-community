@@ -1,0 +1,34 @@
+#SCALAR-MODULE: 2
+#MODULE: Dilatación térmica
+#CATEGORY: Materiales
+IMAGE img/dilata.bmp
+TEXT Alargamiento de una barra por temperatura y tensión si un tope le impide dilatarse.
+H Datos
+CHOICE al|Material|1|Acero=12|Inoxidable=17|Aluminio=23|Cobre=17.01|Hormigón=10|PVC=70|Vidrio=9
+FIELD Em|Módulo E|GPa|210|0.01|1000
+FIELD L|Longitud L0|m|10|0.0001|100000
+FIELD ta|Temperatura inicial|°C|15|-273|3000
+FIELD tb|Temperatura final|°C|60|-273|3000
+FIELD ho|Holgura g|mm|2|0|10000
+FIELD A|Sección|mm²|500|0.001|10M
+FIELD fy|Límite elástico|MPa|235|0.1|10000
+BUTTON CALC|CALCULAR
+RESULTS
+LET dT|tb-ta
+LET dL|al*0.001*L*dT
+LET dr|max(dL-ho,0)
+LET s|Em*dr/L
+H Resultados
+FORMULA ΔL = α·L0·ΔT
+OUT Salto térmico|dT|°C
+OUT Dilatación libre|dL|mm
+OUT Longitud final libre|L+dL/1000|m|8
+OUT Dilatación impedida|dr|mm
+OUT Tensión de compresión|s|MPa
+OUT Fuerza sobre el tope|s*A/1000|kN
+OK ?dr<=0|No llega a tocar el tope.
+WARN ?s>fy|Supera el límite elástico ({100*s/fy:3} %).
+BOX ?dr>0|El contacto empieza a {ta+ho/(al*0.001*L):4} °C.
+PLOT Tensión (MPa) según la temperatura|Em*max(al*0.001*L*(x-ta)-ho,0)/L|min(ta,tb)-1|max(ta,tb)+30|T (°C)
+MARK tb|s|
+#END-MODULE

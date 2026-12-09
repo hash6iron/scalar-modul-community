@@ -1,0 +1,50 @@
+#SCALAR-MODULE: 2
+#MODULE: Kalman filter
+#CATEGORY: Control
+IMAGE img/filtro.bmp
+TEXT Estimation of a quantity that follows a first-order response, with a noisy measurement. The noise is pseudo-random and repeatable.
+H Data
+FIELD vf|True final value||10|-1M|1M
+FIELD ta|Time constant|s|20|0.001|1M
+FIELD Ts|Sampling period|s|0.5|0.0001|1M
+FIELD sr|Measurement std. dev.||1.5|0.000001|1M
+FIELD sq|Process std. dev.||0.05|0.000001|1M
+FIELD p0|Initial variance||25|0.000001|1G
+FIELD se|Noise seed||1|1|100000
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET a|exp(-Ts/ta)
+LET Q|sq^2
+LET R|sr^2
+LET M|min(ceil(5*ta/Ts),1500)
+LET v|0
+LET h|0
+LET P|p0
+LET j|0
+LET s1|0
+LET s2|0
+STEP j|j+1
+STEP v|a*v+(1-a)*vf
+STEP r1|sin((j+se*7.31)*12.9898)*43758.5453
+STEP r2|sin((j+se*3.17)*78.233)*12543.1234
+STEP r1|r1-floor(r1)
+STEP r2|r2-floor(r2)
+STEP z|v+sr*sqrt(-2*ln(r1+0.000001))*cos(2*pi*r2)
+STEP hm|a*h+(1-a)*vf
+STEP Pm|a^2*P+Q
+STEP kg|Pm/(Pm+R)
+STEP h|hm+kg*(z-hm)
+STEP P|(1-kg)*Pm
+STEP s1|s1+(z-v)^2
+STEP s2|s2+(h-v)^2
+SIM Measurement, estimate and true value|z;h;v|Ts|M|t (s)|meas.;est.;true
+H Results
+FORMULA K = P/(P + R)
+OUT Final gain K|kg||4
+OUT Final variance|P|
+OUT Measurement RMS error|sqrt(s1/M)|
+OUT Filter RMS error|sqrt(s2/M)|
+OUT Improvement|sqrt(s1/max(s2,0.000000000001))||4
+OK ?s2<s1|The filter reduces the error {sqrt(s1/max(s2,0.000000000001)):3} times.
+#END-MODULE

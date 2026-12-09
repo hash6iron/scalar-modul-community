@@ -1,0 +1,41 @@
+#SCALAR-MODULE: 2
+#MODULE: Dosis de radiación y blindaje
+#CATEGORY: Biomedicina
+IMAGE img/blindaje.bmp
+TEXT Tasa de dosis de una fuente gamma puntual con decaimiento, distancia y blindaje. Estimación educativa.
+H Datos
+CHOICE G|Isótopo (µSv·m²/h·MBq)|1|Co-60=0.351|Cs-137=0.0927|Ir-192=0.130|I-131=0.0595|Tc-99m=0.0195
+FIELD A0|Actividad inicial|MBq|1000|0.000001|1G
+FIELD th|Semivida|días|1925|0.0001|1G
+FIELD t|Tiempo transcurrido|días|365|0|1G
+FIELD d|Distancia|m|2|0.01|10000
+FIELD hv|Espesor de semirreducción|cm|1.2|0.001|1000
+FIELD g|Espesor de blindaje|cm|3|0|1000
+FIELD te|Tiempo de exposición|h|2|0|10000
+FIELD li|Tasa deseada|µSv/h|2.5|0.000001|1M
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET A|A0*2^(-t/th)
+LET H0|G*A/d^2
+LET T|2^(-g/hv)
+LET H|H0*T
+H Fuente
+OUT Actividad actual|A|MBq
+OUT Actividad|A/37000|Ci
+OUT Constante de desintegración|ln(2)/(th*86400)|1/s
+H Dosis
+FORMULA H = Γ·A/d² · 2^(-e/x½)
+OUT Tasa sin blindaje|H0|µSv/h
+OUT Transmisión del blindaje|100*T|%|4
+OUT Tasa con blindaje|H|µSv/h
+OUT Dosis en {te} h|H*te|µSv
+OUT Parte del límite anual (1 mSv)|H*te/10|%|4
+H Para {li} µSv/h
+OUT Distancia con este blindaje|sqrt(G*A*T/li)|m
+OUT Blindaje a esta distancia|max(hv*log(H0/li)/log(2),0)|cm
+OK ?H<=li|La tasa está por debajo de la deseada.
+WARN ?H>li|La tasa supera la deseada.
+PLOT Tasa (µSv/h) según la distancia|G*A*T/x^2;li|d/2|4*d|d (m)|tasa;deseada
+MARK d|H|
+#END-MODULE

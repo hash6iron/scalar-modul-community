@@ -1,0 +1,47 @@
+#SCALAR-MODULE: 2
+#MODULE: Control de nivel de un depósito
+#CATEGORY: Automática
+IMAGE img/nivel.bmp
+TEXT Depósito con salida por gravedad y control PI sobre el caudal de entrada. Simulación no lineal con saturación y antiwindup.
+H Datos
+FIELD A|Sección del depósito|m²|0.5|0.0001|100000
+FIELD d|Diámetro de salida|mm|30|0.1|5000
+FIELD Qm|Caudal máximo de entrada|l/s|5|0.0001|100000
+FIELD hr|Consigna de nivel|m|1|0.001|1000
+FIELD h0|Nivel inicial|m|0.2|0|1000
+FIELD ts|Asentamiento deseado|s|200|0.1|1M
+FIELD p|Fuga añadida a mitad|l/s|0.5|0|100000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET k|0.61*pi*(d/1000)^2/4*sqrt(2*9.80665)
+LET Qo|k*sqrt(hr)
+LET ta|2*A*sqrt(hr)/k
+LET wn|4/(0.8*ts)
+LET Kp|1.6*wn*A-A/ta
+LET Ki|A*wn^2
+H Punto de trabajo
+OUT Caudal de equilibrio|Qo*1000|l/s
+OUT Constante de tiempo|ta|s
+OUT Nivel máximo alcanzable|(Qm/1000/k)^2|m
+WARN ?Qo*1000>Qm|La entrada no puede mantener la consigna.
+H Controlador PI
+OUT Kp|Kp*1000|l/s·m
+OUT Ti|Kp/Ki|s
+WARN ?Kp<=0|El depósito ya es más rápido: reduce el tiempo de asentamiento.
+LET T|max(4*ts,2*ta)
+LET dt|T/800
+LET h|h0
+LET I|0
+LET pk|0
+STEP v|Kp*(hr-h)+I
+STEP q|max(0,min(Qm/1000,v))
+STEP I|I+Ki*(hr-h)*dt*u(0.000000001-abs(v-q))
+STEP qs|k*sqrt(max(h,0))+p/1000*u(x-T/2)*u(h-0.01)
+STEP h|max(h+dt/A*(q-qs),0)
+STEP pk|max(pk,h)
+SIM Nivel h (m)|h;hr|dt|800|t (s)|nivel;consigna
+OUT Nivel máximo|pk|m
+OUT Nivel final|h|m
+OUT Caudal final|q*1000|l/s
+#END-MODULE

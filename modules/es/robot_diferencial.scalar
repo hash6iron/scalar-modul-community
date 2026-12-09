@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: Robot diferencial
+#CATEGORY: Robótica
+IMAGE img/diferencial.bmp
+TEXT Trayectoria de un robot con dos ruedas motrices a velocidad constante y odometría por pulsos.
+H Datos
+FIELD wi|Rueda izquierda|rpm|60|-10000|10000
+FIELD wd|Rueda derecha|rpm|75|-10000|10000
+FIELD rr|Radio de rueda|mm|33|0.1|10000
+FIELD b|Distancia entre ruedas|mm|160|1|10000
+FIELD t|Tiempo|s|5|0.001|10000
+FIELD th|Orientación inicial|°|0|-360|360
+FIELD pr|Pulsos por vuelta||360|1|1M
+BUTTON CALC|CALCULAR
+RESULTS
+LET k|2*pi/60*rr/1000
+LET vi|wi*k
+LET vd|wd*k
+LET v|(vi+vd)/2
+LET w|(vd-vi)*1000/b
+LET w2|w+0.000000001*u(0.000000001-abs(w))
+LET h|th*pi/180
+LET R|v/w2
+H Movimiento
+FORMULA v = (vd + vi)/2   ω = (vd - vi)/b
+OUT Velocidad de avance|v|m/s
+OUT Velocidad de giro|w*180/pi|°/s
+OUT Radio de giro|min(abs(R),1000000)|m
+H Posición tras {t} s
+OUT x|R*(sin(h+w2*t)-sin(h))|m
+OUT y|R*(cos(h)-cos(h+w2*t))|m
+OUT Orientación|th+w*t*180/pi|°
+OUT Distancia recorrida|abs(v)*t|m
+H Odometría
+OUT Pulsos izquierda|wi/60*t*pr||6
+OUT Pulsos derecha|wd/60*t*pr||6
+OUT Resolución|2*pi*rr/pr|mm/pulso
+FN X2|R*(sin(h+w2*x)-sin(h))
+FN Y2|R*(cos(h)-cos(h+w2*x))
+PLOTXY Trayectoria y (m)|X2|Y2|0|t|x (m)
+MARK 0|0|inicio
+MARK R*(sin(h+w2*t)-sin(h))|R*(cos(h)-cos(h+w2*t))|final
+#END-MODULE

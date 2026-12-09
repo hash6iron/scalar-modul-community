@@ -1,0 +1,61 @@
+#SCALAR-MODULE: 2
+#MODULE: PID tuning
+#CATEGORY: Control
+IMAGE img/lazo.bmp
+TEXT PID parameters for a first-order plus dead-time plant, G(s) = K·e^(-θs)/(τs + 1), and closed-loop simulation.
+H Plant
+FIELD K|Gain K||2|-1M|1M
+FIELD ta|Time constant τ|s|10|0.0001|1M
+FIELD th|Dead time θ|s|2|0.0001|1M
+H Tuning
+CHOICE me|Method|3|Ziegler-Nichols=1|Cohen-Coon=2|IMC=3|SIMC (PI)=4
+FIELD la|λ or τc (IMC, SIMC)|s|2|0.0001|1M
+FIELD r|Setpoint step||1|-1M|1M
+FIELD um|Action limit ±||10|0.000001|1G
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK abs(K)>0|The gain cannot be zero
+LET m1|u(1.5-me)
+LET m2|u(me-1.5)*u(2.5-me)
+LET m3|u(me-2.5)*u(3.5-me)
+LET m4|u(me-3.5)
+LET q|th/ta
+LET k2|(4/3+q/4)/q
+LET k3|(ta+th/2)/(la+th/2)
+LET k4|ta/(la+th)
+LET Kp|(m1*1.2/q+m2*k2+m3*k3+m4*k4)/K
+LET i2|th*(32+6*q)/(13+8*q)
+LET i4|min(ta,4*(la+th))
+LET Ti|m1*2*th+m2*i2+m3*(ta+th/2)+m4*i4
+LET d2a|4*th/(11+2*q)
+LET Td|m1*th/2+m2*d2a+m3*ta*th/(2*ta+th)
+H Parameters
+FORMULA u = Kp·(e + (1/Ti)·integral(e) + Td·de/dt)
+OUT Kp|Kp|
+OUT Ti|Ti|s
+OUT Td|Td|s
+OUT Ki = Kp/Ti|Kp/Ti|
+OUT Kd = Kp·Td|Kp*Td|
+OUT Ratio θ/τ|q||4
+WARN ?q>1|Dead-time dominant: consider a Smith predictor or predictive control.
+LET Hz|5*ta+8*th
+LET dt|max(min(th,ta)/15,Hz/1500)
+LET Tf|Td/10+2*dt
+LET y|0
+LET z|0
+LET I|0
+LET yf|0
+LET pk|0
+STEP v|Kp*(r-y)+I-Kp*Td*(y-yf)/Tf
+STEP c|max(-um,min(um,v))
+STEP I|I+Kp/Ti*(r-y)*dt+(c-v)*min(dt/Ti,1)
+STEP yf|yf+(y-yf)*dt/Tf
+STEP z|z+2/th*(c-z)*dt
+STEP y|y+dt/ta*(K*(2*z-c)-y)
+STEP pk|max(pk,y/(r+0.000000001))
+SIM Closed loop|y;r|dt|Hz/dt|t (s)|output;setpoint
+OUT Simulated overshoot|100*max(pk-1,0)|%|4
+OUT Final error|r-y|
+TEXT The simulation approximates the dead time with a first-order Padé (hence the small initial dip).
+#END-MODULE

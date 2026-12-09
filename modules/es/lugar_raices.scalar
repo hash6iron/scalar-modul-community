@@ -1,0 +1,50 @@
+#SCALAR-MODULE: 2
+#MODULE: Lugar de las raíces
+#CATEGORY: Automática
+IMAGE img/polos.bmp
+TEXT Lazo cerrado unitario con G(s) = K/(s·(s + a)·(s + b)): polos para una ganancia, ganancia crítica y lugar completo.
+H Datos
+FIELD a|Polo a||1|0.0001|1M
+FIELD b|Polo b||4|0.0001|1M
+FIELD K|Ganancia K||3|0.0001|1T
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET s|a+b
+LET Kc|a*b*s
+LET sb|(-s+sqrt(s^2-3*a*b))/3
+LET Kb|-sb*(sb+a)*(sb+b)
+LET p|BISECT(x*(x+a)*(x+b)+K,-s-K^(1/3)-1,-max(a,b))
+LET sg|-(s+p)/2
+LET wq|K/(-p)-sg^2
+LET wd|sqrt(max(wq,0))
+LET wn|sqrt(K/(-p))
+H Polos en lazo cerrado
+FORMULA s³ + (a+b)·s² + a·b·s + K = 0
+OUT Polo real|p|
+BOX ?wq>0|Par complejo: {sg:5} ± j{wd:5}.
+BOX ?wq<=0|Los otros dos polos son reales: {sg+sqrt(max(-wq,0)):5} y {sg-sqrt(max(-wq,0)):5}.
+OUT Pulsación natural|wn|rad/s
+OUT Amortiguamiento|-sg/wn||4
+H Estabilidad
+OUT Ganancia crítica|Kc|
+OUT Oscilación crítica|sqrt(a*b)|rad/s
+OUT Punto de ruptura|sb|
+OUT Ganancia en la ruptura|Kb|
+OUT Centro de las asíntotas|-s/3|
+OK ?K<Kc|Estable: puedes multiplicar la ganancia por {Kc/K:4}.
+WARN ?K>=Kc|Inestable: supera la ganancia crítica.
+FN w2|sqrt(max(a*b+3*x^2+2*x*s,0))
+PLOTXY Rama compleja del lugar|x|w2;-w2|sb|0.35*s/2|Re
+MARK sg|wd|polo
+MARK 0|sqrt(a*b)|K crítica
+LET dt|min(0.05/wn,0.2/(-p))
+LET T|min(12/max(abs(sg),0.03*wn),1200*dt)
+LET y|0
+LET v|0
+LET c|0
+STEP c|c+dt*(K*(1-y)-s*c-a*b*v)
+STEP v|v+dt*c
+STEP y|y+dt*v
+SIM Respuesta al escalón|y;1|dt|T/dt|t (s)|salida;consigna
+#END-MODULE

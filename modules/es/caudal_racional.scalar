@@ -1,0 +1,39 @@
+#SCALAR-MODULE: 2
+#MODULE: Caudal de avenida (racional)
+#CATEGORY: Infraestructura
+IMAGE img/cuenca.bmp
+TEXT Método racional con tiempo de concentración de Kirpich y diámetro de colector a sección llena.
+H Datos
+FIELD A|Superficie|ha|12|0.001|100000
+FIELD C|Coef. de escorrentía||0.6|0.01|1
+FIELD L|Longitud del cauce|m|600|1|100000
+FIELD S|Pendiente del cauce|m/m|0.02|0.0001|1
+FIELD I1|Intensidad horaria I1|mm/h|30|0.1|500
+FIELD k|Torrencialidad I1/Id||10|2|15
+FIELD i|Pendiente del colector|m/m|0.01|0.0001|1
+CHOICE n|Material|1|Hormigón=0.014|PVC=0.01|Corrugado=0.022
+BUTTON CALC|CALCULAR
+RESULTS
+LET tc|0.0195*L^0.77*S^(-0.385)
+LET th|max(tc,5)/60
+LET ee|(28^0.1-th^0.1)/(28^0.1-1)
+LET It|I1/k*k^ee
+LET Q|C*It*A/360
+LET D|(Q*n*4^(5/3)/(pi*sqrt(i)))^0.375
+LET v|Q/(pi*D^2/4)
+H Resultados
+FORMULA Q = C·I·A / 360
+OUT Tiempo de concentración|tc|min
+OUT Intensidad de cálculo|It|mm/h
+OUT Caudal de punta|Q|m³/s
+OUT Caudal específico|Q*1000/A|l/s·ha
+H Colector
+OUT Diámetro a sección llena|D*1000|mm
+OUT Velocidad|v|m/s
+WARN ?v>5|Velocidad alta (más de 5 m/s): riesgo de erosión.
+WARN ?v<0.6|Velocidad baja (menos de 0.6 m/s): riesgo de sedimentos.
+FN hx|x/60
+FN eh|(28^0.1-hx^0.1)/(28^0.1-1)
+PLOT Intensidad (mm/h) según la duración|I1/k*k^eh|5|120|t (min)
+MARK max(tc,5)|It|tc
+#END-MODULE

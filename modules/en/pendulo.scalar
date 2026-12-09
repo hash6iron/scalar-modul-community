@@ -1,0 +1,33 @@
+#SCALAR-MODULE: 2
+#MODULE: Simple pendulum
+#CATEGORY: Physics
+IMAGE img/pendulo.bmp
+TEXT Exact period (arithmetic-geometric mean) and approximate period, speed and string tension.
+H Data
+FIELD L|Length L|m|1|0.001|1000
+FIELD m|Mass|kg|0.5|0.0001|10000
+FIELD t0|Amplitude θ|°|30|0.1|170
+CHOICE g|Location|1|Earth=9.80665|Moon=1.62|Mars=3.71|Jupiter=24.79
+BUTTON CALC|CALCULATE
+RESULTS
+LET ar|t0*pi/180
+LET a0|(1+cos(ar/2))/2
+LET b0|sqrt(cos(ar/2))
+LET a1|(a0+b0)/2
+LET b1|sqrt(a0*b0)
+LET Ta|2*pi*sqrt(L/g)
+LET Tx|Ta*2/(a1+b1)
+LET vm|sqrt(2*g*L*(1-cos(ar)))
+H Period
+FORMULA T ≈ 2π·√(L/g)
+OUT Approximate period|Ta|s
+OUT Exact period|Tx|s
+OUT Approximation error|100*(Tx-Ta)/Tx|%|3
+H Dynamics
+OUT Maximum speed|vm|m/s
+OUT Maximum tension|m*g+m*vm^2/L|N
+OUT Energy|m*g*L*(1-cos(ar))|J
+FN hx|x*pi/180
+PLOT String tension (N)|m*g*(3*cos(hx)-2*cos(ar))|-t0|t0|θ (°)
+MARK 0|m*g*(3-2*cos(ar))|max
+#END-MODULE

@@ -1,0 +1,46 @@
+#SCALAR-MODULE: 2
+#MODULE: Spectrum (FFT) and windows
+#CATEGORY: Signals
+IMAGE img/espectro.bmp
+TEXT Spectrum an FFT of two tones would show, depending on the number of samples and the window: resolution and leakage.
+H Data
+FIELD fs|Sampling frequency|Hz|8000|0.001|1G
+FIELD N|Samples N||64|8|65536
+CHOICE ve|Window|2|Rectangular=0|Hann=1
+FIELD fa|Tone 1: frequency|Hz|1000|0|1G
+FIELD Aa|Tone 1: amplitude||1|0.000001|1M
+FIELD fb|Tone 2: frequency|Hz|1500|0|1G
+FIELD Ab|Tone 2: amplitude||0.1|0.000001|1M
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK max(fa,fb)<fs/2|The tones must be below fs/2
+LET df|fs/N
+LET mw|df*(2+2*ve)
+H Resolution
+OUT Resolution fs/N|df|Hz
+OUT Capture duration|N/fs*1000|ms
+OUT Main lobe width|mw|Hz
+OUT Bin of tone 1|fa/df||5
+OUT Bin of tone 2|fb/df||5
+OUT Maximum amplitude error|3.92-2.5*ve|dB|3
+OUT Highest side lobe|-13.3-18.2*ve|dB|3
+OUT FFT processing gain|10*log(N/2)|dB|4
+OK ?abs(fa-fb)>=mw|The tones can be resolved.
+WARN ?abs(fa-fb)<mw|The tones merge: you need N of at least {ceil((2+2*ve)*fs/max(abs(fa-fb),0.000001)):6}.
+LET g|0.5*ve+(1-ve)
+FN ka|(x-fa)/df+0.0000001
+FN kb|(x-fb)/df+0.0000001
+FN a0|sin(pi*ka)/(N*sin(pi*ka/N))
+FN a1|-sin(pi*ka)/(N*sin(pi*(ka-1)/N))
+FN a2|-sin(pi*ka)/(N*sin(pi*(ka+1)/N))
+FN b0|sin(pi*kb)/(N*sin(pi*kb/N))
+FN b1|-sin(pi*kb)/(N*sin(pi*(kb-1)/N))
+FN b2|-sin(pi*kb)/(N*sin(pi*(kb+1)/N))
+FN Ka|Aa*(g*a0+ve*0.25*(a1+a2))/g
+FN Kb|Ab*(g*b0+ve*0.25*(b1+b2))/g
+PLOT Spectrum (dB)|max(10*log(Ka^2+Kb^2+0.0000000001),-80)|0|fs/2|f (Hz)
+MARK fa|20*log(Aa)|1
+MARK fb|20*log(Ab)|2
+PLOT Time-domain signal|Aa*sin(2*pi*fa*x/1000)+Ab*sin(2*pi*fb*x/1000)|0|min(N/fs,8/max(min(fa,fb),1))*1000|t (ms)
+#END-MODULE

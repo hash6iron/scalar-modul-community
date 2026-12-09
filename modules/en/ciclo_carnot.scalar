@@ -1,0 +1,40 @@
+#SCALAR-MODULE: 2
+#MODULE: Carnot cycle
+#CATEGORY: Thermal engineering
+IMAGE img/carnot.bmp
+TEXT Maximum efficiency of a heat engine, or maximum performance of a refrigerator or heat pump.
+H Data
+CHOICE mo|Machine|1|Heat engine=1|Refrigerator=2|Heat pump=3
+FIELD tc|Hot reservoir|°C|500|-272|5000
+FIELD tf|Cold reservoir|°C|25|-273|5000
+FIELD Q|Heat (Qh; refrigerator Qc)|kW|100|0.000001|10M
+FIELD re|Real/ideal ratio|%|55|1|100
+BUTTON CALC|CALCULATE
+RESULTS
+CHECK tc>tf|The hot reservoir must be at a higher temperature
+LET Tc|tc+273.15
+LET Tf|tf+273.15
+LET et|1-Tf/Tc
+LET m1|u(1.5-mo)
+LET m2|u(mo-1.5)*u(2.5-mo)
+LET m3|u(mo-2.5)
+LET ci|m1*et+m2*Tf/(Tc-Tf)+m3*Tc/(Tc-Tf)
+LET cr|ci*re/100
+LET W|m1*Q*cr+(m2+m3)*Q/cr
+H Results
+BOX ?mo<1.5|Engine: efficiency = work / heat absorbed.
+BOX ?mo>2.5|Heat pump: COP = heat delivered / work.
+BOX ?m2>0.5|Refrigerator: EER = heat extracted / work.
+FORMULA η = 1 - Tc/Th
+OUT Carnot efficiency (engine)|100*et|%
+OUT Ideal performance|ci||5
+OUT Real performance|cr||5
+OUT Mechanical power|W|kW
+OUT Heat rejected|m1*(Q-W)+m2*(Q+W)+m3*Q|kW
+LET g1|(Q-W)/Tf-Q/Tc
+LET g2|(Q+W)/Tc-Q/Tf
+LET g3|Q/Tc-(Q-W)/Tf
+OUT Entropy generation|m1*g1+m2*g2+m3*g3|kW/K
+PLOT Carnot efficiency (%)|100*(1-Tf/(x+273.15))|tf+1|1.5*tc+50|hot reservoir (°C)
+MARK tc|100*et|
+#END-MODULE

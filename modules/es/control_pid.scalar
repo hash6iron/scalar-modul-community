@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Control PID de posición
+#CATEGORY: Robótica
+IMAGE img/lazo.bmp
+TEXT Sintonía PD por asignación de polos para un eje con inercia y rozamiento: G(s) = 1/(J·s² + B·s). Respuesta al escalón.
+H Datos
+FIELD J|Inercia J|kg·m²|0.02|1n|1M
+FIELD B|Rozamiento B|N·m·s|0.05|0|1M
+FIELD ts|Tiempo de asentamiento|s|0.5|0.0001|10000
+FIELD ze|Amortiguamiento deseado||0.7|0.1|0.99
+FIELD ref|Escalón|rad|1|-1000|1000
+FIELD Tm|Periodo de muestreo|ms|5|0.001|100000
+BUTTON CALC|CALCULAR
+RESULTS
+LET wn|4/(ze*ts)
+LET Kp|J*wn^2
+LET Kd|2*ze*wn*J-B
+LET wd|wn*sqrt(1-ze^2)
+LET Mp|exp(-pi*ze/sqrt(1-ze^2))
+H Ganancias
+FORMULA Kp = J·ωn²    Kd = 2·ζ·ωn·J - B
+OUT Kp|Kp|N·m/rad
+OUT Kd (sobre la medida)|Kd|N·m·s/rad
+OUT Ki orientativa (Kp·ωn/10)|Kp*wn/10|
+WARN ?Kd<0|El rozamiento ya amortigua más de lo pedido: baja el tiempo de asentamiento.
+H Respuesta
+OUT Pulsación natural|wn|rad/s
+OUT Sobreimpulso|100*Mp|%|4
+OUT Tiempo de pico|pi/wd|s
+OUT Par inicial|Kp*abs(ref)|N·m
+OK ?Tm/1000<0.1/wn|El muestreo es suficiente.
+WARN ?Tm/1000>=0.1/wn|Muestreo lento: usa menos de {100/wn:3} ms.
+FN ex|exp(-ze*wn*x)
+FN os|cos(wd*x)+ze*wn/wd*sin(wd*x)
+PLOT Posición (rad)|ref*(1-ex*os);ref|0|1.8*ts|t (s)|salida;consigna
+MARK pi/wd|ref*(1+Mp)|pico
+#END-MODULE

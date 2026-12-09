@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Pérdida de carga en tubería
+#CATEGORY: Hidráulica
+IMAGE img/tuberia.bmp
+TEXT Darcy-Weisbach. Resuelve la ecuación de Colebrook en régimen turbulento y usa 64/Re en laminar.
+H Datos
+FIELD Q|Caudal|m³/h|20|0.000001|1M
+FIELD D|Diámetro interior|mm|80|0.5|20000
+FIELD L|Longitud|m|100|0.001|1M
+FIELD ks|Rugosidad|mm|0.05|0|50
+FIELD K|Suma de coef. singulares||5|0|10000
+CHOICE nu|Fluido|2|Agua 10 °C=1.307|Agua 20 °C=1.004|Agua 60 °C=0.474|Aceite VG46=46
+CHOICE rh|Densidad|1|Agua=998|Aceite=870
+BUTTON CALC|CALCULAR
+RESULTS
+LET d|D/1000
+LET v|Q/3600/(pi*d^2/4)
+LET Re|v*d/(nu*0.000001)
+LET r|ks/D/3.7
+LET tu|u(Re-2300)
+LET y|BISECT(x+2*ln(r+2.51*x/max(Re,2300))/ln(10),1,20)
+LET f|tu/y^2+(1-tu)*64/Re
+LET h1|f*L/d*v^2/19.6133
+LET h2|K*v^2/19.6133
+LET h|h1+h2
+H Resultados
+FORMULA h = (f·L/D + ΣK)·v²/2g
+OUT Velocidad|v|m/s
+OUT Número de Reynolds|Re||5
+BOX ?Re<2300|Régimen laminar.
+BOX ?Re>=4000|Régimen turbulento.
+WARN ?tu*u(4000-Re)>0.5|Zona de transición: resultado orientativo.
+OUT Factor de fricción f|f||4
+OUT Pérdida lineal|h1|m
+OUT Pérdida en accesorios|h2|m
+OUT Pérdida total|h|m
+OUT Caída de presión|rh*9.80665*h/1000|kPa
+OUT Potencia perdida|rh*9.80665*h*Q/3600|W
+WARN ?v>3|Velocidad alta para una instalación (más de 3 m/s).
+PLOT Pérdida (m) según el caudal (f constante)|h*(x/Q)^2|0|2*Q|Q (m³/h)
+MARK Q|h|actual
+#END-MODULE

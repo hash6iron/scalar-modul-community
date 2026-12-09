@@ -1,0 +1,60 @@
+#SCALAR-MODULE: 2
+#MODULE: VAN, TIR y plazo de recuperación
+#CATEGORY: Economía y finanzas
+IMAGE img/flujos.bmp
+TEXT Análisis de una inversión con hasta ocho flujos anuales.
+H Datos
+FIELD z|Inversión inicial|€|100000|0.01|1T
+FIELD r|Tasa de descuento|%|8|-50|200
+FIELD a|Flujo año 1|€|25000|-1T|1T
+FIELD b|Flujo año 2|€|30000|-1T|1T
+FIELD c|Flujo año 3|€|35000|-1T|1T
+FIELD d|Flujo año 4|€|30000|-1T|1T
+FIELD f|Flujo año 5|€|20000|-1T|1T
+FIELD g|Flujo año 6|€|0|-1T|1T
+FIELD h|Flujo año 7|€|0|-1T|1T
+FIELD j|Flujo año 8 + residual|€|5000|-1T|1T
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET q|1/(1+r/100)
+LET A|a*q+b*q^2+c*q^3+d*q^4
+LET B|f*q^5+g*q^6+h*q^7+j*q^8
+LET V|A+B-z
+LET ts|a+b+c+d+f+g+h+j
+CHECK ts>z|Los flujos no recuperan la inversión
+LET x1|BISECT(x*(a+x*(b+x*(c+x*(d+x*(f+x*(g+x*(h+x*j)))))))-z,.01,1)
+LET ti|100*(1/x1-1)
+H Resultados
+FORMULA VAN = -C + Σ Ft/(1+r)^t
+OUT VAN|V|€|7
+OUT TIR|ti|%|5
+OUT Índice de rentabilidad|(A+B)/z||5
+OUT Flujos sin descontar|ts-z|€|7
+OK ?V>0|Rentable a la tasa pedida.
+WARN ?V<=0|No alcanza la tasa pedida.
+LET k|0
+LET s|-z
+LET sd|-z
+LET pb|0
+LET pd|0
+STEP k|k+1
+STEP a1|u(1.5-k)*a+u(k-1.5)*u(2.5-k)*b
+STEP a2|u(k-2.5)*u(3.5-k)*c+u(k-3.5)*u(4.5-k)*d
+STEP a3|u(k-4.5)*u(5.5-k)*f+u(k-5.5)*u(6.5-k)*g
+STEP a4|u(k-6.5)*u(7.5-k)*h+u(k-7.5)*j
+STEP y|a1+a2+a3+a4
+STEP pb|pb+u(-s-0.000001)*min(1,-s/max(y,0.000001))
+STEP pd|pd+u(-sd-0.000001)*min(1,-sd/max(y*q^k,0.000001))
+STEP s|s+y
+STEP sd|sd+y*q^k
+SIM Flujo acumulado (€)|s;sd;0|1|8|año|simple;descontado
+OUT Plazo de recuperación|pb|años|4
+OUT Plazo con descuento|pd|años|4
+FN w|1/(1+x/100)
+FN b1|a*w+b*w^2+c*w^3+d*w^4
+FN b2|f*w^5+g*w^6+h*w^7+j*w^8
+PLOT VAN (€) según la tasa|b1+b2-z;0|0|2*max(ti,r)|tasa (%)
+MARK ti|0|TIR
+MARK r|V|VAN
+#END-MODULE

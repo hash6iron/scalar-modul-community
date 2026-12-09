@@ -1,0 +1,39 @@
+#SCALAR-MODULE: 2
+#MODULE: Oscilador masa-muelle
+#CATEGORY: Física
+IMAGE img/muelle.bmp
+TEXT Vibración libre de una masa con muelle y amortiguador, soltada desde x0 con velocidad v0.
+H Datos
+FIELD m|Masa m|kg|2|0.000001|1M
+FIELD k|Rigidez k|N/m|200|0.000001|1G
+FIELD c|Amortiguamiento c|N·s/m|6|0|1M
+FIELD x0|Posición inicial x0|m|0.1|-1000|1000
+FIELD v0|Velocidad inicial v0|m/s|0|-1000|1000
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET wn|sqrt(k/m)
+LET ze|c/(2*sqrt(k*m))
+LET wd|wn*sqrt(abs(1-ze^2))
+H Parámetros
+FORMULA m·x'' + c·x' + k·x = 0
+OUT Pulsación natural ωn|wn|rad/s
+OUT Frecuencia natural|wn/(2*pi)|Hz
+OUT Factor de amortiguamiento|ze||4
+OUT Amortiguamiento crítico|2*sqrt(k*m)|N·s/m
+OK ?ze<1|Subamortiguado: oscila con {wd/(2*pi):4} Hz y la amplitud decae.
+WARN ?ze>=1|Crítico o sobreamortiguado: vuelve sin oscilar.
+LET w1|max(wd,0.000001*wn)
+LET os|u(1-ze)
+LET B|(v0+ze*wn*x0)/w1
+LET T|6/(max(ze,0.05)*wn)
+LET Tf|min(T,12*pi/wn)
+FN ee|exp(-ze*wn*x)
+FN cc|os*cos(w1*x)+(1-os)*cosh(min(w1*x,300))
+FN ss|os*sin(w1*x)+(1-os)*sinh(min(w1*x,300))
+H Respuesta
+PLOT Posición x(t) (m)|ee*(x0*cc+B*ss)|0|Tf|t (s)
+OUT Energía inicial|k*x0^2/2+m*v0^2/2|J
+OUT Decremento logarítmico|os*2*pi*ze/sqrt(max(1-ze^2,0.000001))||4
+OUT Tiempo de asentamiento 2 %|4/max(ze*wn,0.000000001)|s
+#END-MODULE

@@ -1,0 +1,36 @@
+#SCALAR-MODULE: 2
+#MODULE: Temporizador 555 astable
+#CATEGORY: Electrónica
+IMAGE img/ne555.bmp
+TEXT Oscilador astable con el 555 y cálculo inverso de las resistencias para una frecuencia deseada.
+H Datos
+FIELD Ra|RA|Ω|10k|100|100M
+FIELD Rb|RB|Ω|47k|100|100M
+FIELD C|C|F|10n|10p|1
+FIELD Vc|Alimentación|V|9|2|18
+FIELD fd|Frecuencia deseada|Hz|1k|1u|1M
+FIELD dd|Ciclo de trabajo deseado|%|60|50.5|99
+BUTTON CALC|CALCULAR
+RESULTS
+LET th|ln(2)*(Ra+Rb)*C
+LET tl|ln(2)*Rb*C
+LET T|th+tl
+LET D|100*th/T
+H Con esos componentes
+FORMULA f = 1.443/((RA + 2·RB)·C)
+OUT Frecuencia|1/T|Hz
+OUT Tiempo a nivel alto|th*1000|ms
+OUT Tiempo a nivel bajo|tl*1000|ms
+OUT Ciclo de trabajo|D|%
+H Para la frecuencia deseada
+LET Td|1/fd
+OUT RA necesaria|(2*dd/100-1)*Td/(ln(2)*C)|Ω
+OUT RB necesaria|(1-dd/100)*Td/(ln(2)*C)|Ω
+LET t1|(Ra+Rb)*C
+LET t2|Rb*C
+FN m|x-T*floor(x/T)
+FN up|u(th-m)
+FN ca|Vc*(1-2/3*exp(-m/t1))
+FN cb|Vc*2/3*exp(-(m-th)/t2)
+PLOT Tensión en C y salida (V)|up*ca+(1-up)*min(cb,Vc);up*(Vc-1.5)|0|3*T|t (s)|C;salida
+#END-MODULE

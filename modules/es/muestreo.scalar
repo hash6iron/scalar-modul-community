@@ -1,0 +1,42 @@
+#SCALAR-MODULE: 2
+#MODULE: Muestreo, alias y cuantificación
+#CATEGORY: Señales
+IMAGE img/muestreo.bmp
+TEXT Frecuencia alias al muestrear, relación señal-ruido de cuantificación, filtro antialias y fluctuación del reloj.
+H Datos
+FIELD f|Frecuencia de la señal|Hz|900|0.000001|1T
+FIELD fs|Frecuencia de muestreo|Hz|1000|0.000001|1T
+FIELD b|Bits del convertidor||12|1|32
+FIELD Vr|Margen de entrada|V|3.3|0.000001|10000
+FIELD A|Amplitud de pico|V|1.5|0.000001|10000
+FIELD fp|Banda útil|Hz|200|0.000001|1T
+FIELD at|Atenuación del alias|dB|60|1|200
+FIELD ji|Fluctuación del reloj|ps|50|0|1T
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET fa|abs(f-fs*round(f/fs))
+LET q|Vr/2^b
+LET sn|6.0206*b+1.7609+20*log(2*A/Vr)
+LET sj|-20*log(2*pi*f*max(ji,0.000001)*0.000000000001)
+LET st|-10*log(10^(-sn/10)+10^(-sj/10))
+LET n|log(10^(at/10)-1)/(2*log((fs-fp)/fp))
+H Muestreo
+OUT Frecuencia de Nyquist|fs/2|Hz
+OUT Frecuencia aparente|fa|Hz
+OK ?f<fs/2|Sin alias: se cumple el teorema de muestreo.
+WARN ?f>=fs/2|Hay alias: la señal se ve como {fa:5} Hz.
+H Cuantificación
+OUT Escalón|q*1000|mV
+OUT SNR de cuantificación|sn|dB|4
+OUT SNR por fluctuación|sj|dB|4
+OUT SNR total|st|dB|4
+OUT Bits efectivos|(st-1.7609)/6.0206||4
+WARN ?2*A>Vr|La señal satura el convertidor.
+H Filtro antialias (Butterworth)
+CHECK fs>2*fp|La banda útil debe ser menor que fs/2
+OUT Orden necesario|ceil(n-0.000001)||4
+OUT Orden exacto|n||4
+LET T|6/max(min(f,max(fa,f/20)),0.000001)
+PLOT Señal y alias|sin(2*pi*f*x);sin(2*pi*(f-fs*round(f/fs))*x)|0|min(T,12/f)|t (s)|señal;alias
+#END-MODULE

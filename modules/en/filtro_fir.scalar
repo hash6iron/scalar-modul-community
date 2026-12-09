@@ -1,0 +1,49 @@
+#SCALAR-MODULE: 2
+#MODULE: 11-tap FIR filter
+#CATEGORY: Signals
+IMAGE img/retardos.bmp
+TEXT Linear-phase windowed-sinc filter. Returns the coefficients and the response.
+H Data
+FIELD fs|Sampling frequency|Hz|8000|0.001|1G
+FIELD fc|Cut-off frequency|Hz|1000|0.0001|1G
+CHOICE ti|Type|1|Low-pass=0|High-pass=1
+CHOICE ve|Window|2|Rectangular=0|Hamming=0.46|Hann=0.5
+FIELD fe|Frequency to evaluate|Hz|3000|0|1G
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+CHECK fc<fs/2|The cut-off must be below fs/2
+LET w|2*pi*fc/fs
+LET c0|w/pi
+LET c1|sin(w)/pi*(1-ve+ve*cos(pi/5))
+LET c2|sin(2*w)/(2*pi)*(1-ve+ve*cos(2*pi/5))
+LET c3|sin(3*w)/(3*pi)*(1-ve+ve*cos(3*pi/5))
+LET c4|sin(4*w)/(4*pi)*(1-ve+ve*cos(4*pi/5))
+LET c5|sin(5*w)/(5*pi)*(1-2*ve)
+LET s|c0+2*(c1+c2+c3+c4+c5)
+LET k|(1-2*ti)/s
+LET h0|ti+k*c0
+LET h1|k*c1
+LET h2|k*c2
+LET h3|k*c3
+LET h4|k*c4
+LET h5|k*c5
+H Coefficients (symmetric)
+OUT h[5] (centre)|h0||6
+OUT h[4] = h[6]|round(h1*1000000000)/1000000000||6
+OUT h[3] = h[7]|round(h2*1000000000)/1000000000||6
+OUT h[2] = h[8]|round(h3*1000000000)/1000000000||6
+OUT h[1] = h[9]|round(h4*1000000000)/1000000000||6
+OUT h[0] = h[10]|round(h5*1000000000)/1000000000||6
+OUT Group delay|5/fs*1000|ms
+LET v|2*pi*fe/fs
+LET ya|h0+2*(h1*cos(v)+h2*cos(2*v)+h3*cos(3*v))
+LET yb|ya+2*(h4*cos(4*v)+h5*cos(5*v))
+OUT Gain at {fe} Hz|20*log(max(abs(yb),0.000001))|dB
+FN t|2*pi*x/fs
+FN ra|h0+2*(h1*cos(t)+h2*cos(2*t)+h3*cos(3*t))
+FN rb|ra+2*(h4*cos(4*t)+h5*cos(5*t))
+PLOT Response (dB)|max(20*log(abs(rb)+0.000001),-80)|0|fs/2|f (Hz)
+MARK fe|max(20*log(abs(yb)+0.000001),-80)|f
+PLOT Linear response|rb;0|0|fs/2|f (Hz)
+#END-MODULE

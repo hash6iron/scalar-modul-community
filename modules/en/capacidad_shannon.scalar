@@ -1,0 +1,37 @@
+#SCALAR-MODULE: 2
+#MODULE: Shannon capacity
+#CATEGORY: Communications
+IMAGE img/canalsh.bmp
+TEXT Maximum capacity of a noisy channel, thermal noise, system temperature and Nyquist limit.
+H Data
+FIELD B|Bandwidth|MHz|20|0.000001|1M
+FIELD S|Received power|dBm|-80|-200|60
+FIELD F|Noise figure|dB|6|0|60
+FIELD Ta|Antenna temperature|K|290|1|100000
+FIELD M|Levels per symbol||16|2|65536
+FIELD R|Target bit rate|Mbit/s|100|0.000001|1T
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET Ts|Ta+290*(10^(F/10)-1)
+LET N|10*log(1.380649*Ts*B)-140
+LET sn|S-N
+LET C|B*log(1+10^(sn/10))/log(2)
+LET se|R/B
+LET sr|10*log(2^se-1)
+H Noise
+OUT System temperature|Ts|K
+OUT Noise power|N|dBm
+OUT Signal-to-noise ratio|sn|dB
+H Capacity
+FORMULA C = B·log2(1 + S/N)
+OUT Capacity|C|Mbit/s
+OUT Maximum efficiency|C/B|bit/s/Hz|4
+OUT Nyquist with {M} levels|2*B*log(M)/log(2)|Mbit/s
+OUT Minimum S/N for {R} Mbit/s|sr|dB|4
+OUT Minimum Eb/N0|sr-10*log(se)|dB|4
+OK ?C>=R|The channel supports the target bit rate.
+WARN ?C<R|Impossible: increase the signal or the bandwidth.
+PLOT Capacity (Mbit/s) vs S/N|B*log(1+10^(x/10))/log(2);R|-10|40|S/N (dB)|C;target
+MARK sn|C|
+#END-MODULE

@@ -1,0 +1,46 @@
+#SCALAR-MODULE: 2
+#MODULE: Dipole and Yagi-Uda
+#CATEGORY: Antennas and RF
+IMAGE img/yagi.bmp
+TEXT Dimensions of a dipole and of a 3 to 6 element Yagi (starting values), and the antenna in a link.
+H Data
+FIELD f|Frequency|MHz|144.5|0.1|100000
+FIELD vf|Velocity factor||0.95|0.5|1
+CHOICE ne|Yagi elements|3|3=3|4=4|5=5|6=6
+FIELD P|Power|W|50|0.000001|1M
+FIELD d|Distance|m|100|0.01|10M
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET la|299.792458/f
+LET di|la/2*vf
+LET G|(u(3.5-ne)*7.6+u(ne-3.5)*u(4.5-ne)*8.9+u(ne-4.5)*u(5.5-ne)*10)
+LET G|G+u(ne-5.5)*10.9
+LET bo|la*(0.2+0.19*(ne-2))
+LET Es|sqrt(30*P*10^(G/10))/d
+H Dipole
+OUT Wavelength|la|m
+OUT Half-wave dipole|di*100|cm
+OUT Each arm|di*50|cm
+OUT Quarter-wave monopole|di*50|cm
+TEXT The dipole presents 73 Ω and 2.15 dBi in free space.
+H {ne}-element Yagi
+OUT Reflector|la*49.5|cm
+OUT Driven element|la*47|cm
+OUT First director|la*44.5|cm
+OUT Last director|la*(44.5-0.7*(ne-3))|cm
+OUT Reflector-driven spacing|la*20|cm
+OUT Spacing between directors|la*19|cm
+OUT Boom length|bo*100|cm
+OUT Typical gain|G|dBi|4
+OUT Effective aperture|10^(G/10)*la^2/(4*pi)|m²
+OUT -3 dB beamwidth (approx.)|sqrt(32400/10^(G/10))|°
+H Field at {d} m
+OUT Electric field|Es|V/m
+OUT Power density|Es^2/377|W/m²
+WARN ?Es>28|Exceeds 28 V/m (public reference level, 10 to 400 MHz).
+TEXT Values for thin elements insulated from the boom; fine-tune with an SWR meter.
+FN tr|x*pi/180
+FN dp|cos(pi/2*sin(tr))/max(abs(cos(tr)),0.001)
+PLOT Dipole pattern|abs(dp)|-90|90|angle (°)
+#END-MODULE

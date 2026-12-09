@@ -1,0 +1,39 @@
+#SCALAR-MODULE: 2
+#MODULE: Nivel sonoro y exposición
+#CATEGORY: Óptica y acústica
+IMAGE img/sonido.bmp
+TEXT Suma de fuentes, atenuación con la distancia y exposición diaria al ruido.
+H Datos
+FIELD L1|Fuente 1|dB|85|-20|250
+FIELD L2|Fuente 2|dB|82|-20|250
+FIELD L3|Fuente 3 (0 = no hay)|dB|0|-20|250
+FIELD r0|Distancia de medida|m|1|0.001|100000
+FIELD r|Distancia al oyente|m|10|0.001|1M
+CHOICE pr|Propagación|1|Puntual=20|Lineal=10
+FIELD ai|Aislamiento|dB|0|0|150
+FIELD t|Horas de exposición|h|6|0.01|24
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET s|10^(L1/10)+10^(L2/10)+u(L3-0.1)*10^(L3/10)
+LET Ls|10*log(s)
+LET Lr|Ls-pr*log(r/r0)-ai
+LET Le|Lr+10*log(t/8)
+LET Lt|Ls+10*log(t/8)
+H Niveles
+FORMULA L = 10·log(Σ 10^(Li/10))
+OUT Suma de las fuentes|Ls|dB
+OUT Nivel en el oyente|Lr|dB
+OUT Presión sonora|20*10^(Lr/20)/1000000|Pa
+OUT Intensidad|10^(Lr/10-12)|W/m²
+BARS Niveles (dB)|Fuente 1=L1;Fuente 2=L2;Suma=Ls;Oyente=Lr
+H Exposición diaria equivalente (8 h)
+OUT Junto a la fuente|Lt|dB
+OUT En el oyente|Le|dB
+OK ?Le<80|Por debajo de 80 dB.
+WARN ?u(Le-80)*u(84.9999-Le)>0.5|Entre 80 y 85 dB: ofrece protección auditiva.
+WARN ?Le>=85|85 dB o más: protección obligatoria.
+OUT Tiempo hasta 85 dB equivalentes|8*10^((85-Lr)/10)|h|4
+PLOT Nivel (dB) según la distancia|Ls-pr*log(x/r0)-ai|r0|2*r+r0|r (m)
+MARK r|Lr|oyente
+#END-MODULE

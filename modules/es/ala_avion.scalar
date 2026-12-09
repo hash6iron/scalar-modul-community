@@ -1,0 +1,55 @@
+#SCALAR-MODULE: 2
+#MODULE: Sustentación y prestaciones
+#CATEGORY: Navegación y aviación
+IMAGE img/ala.bmp
+TEXT Velocidad de pérdida, polar parabólica, planeo, potencia y viraje de un avión.
+H Datos
+FIELD m|Masa|kg|1000|0.001|1M
+FIELD S|Superficie alar|m²|16|0.001|10000
+FIELD A|Alargamiento||7.4|0.5|60
+FIELD eo|Factor de Oswald||0.78|0.3|1
+FIELD c0|Cd0||0.03|0.001|1
+FIELD cm|CL máximo||1.6|0.1|5
+FIELD r|Densidad del aire|kg/m³|1.225|0.01|2
+FIELD V|Velocidad|km/h|180|1|3000
+FIELD et|Rendimiento de hélice|%|78|10|100
+FIELD al|Alabeo en viraje|°|30|0|85
+BUTTON CALC|CALCULAR
+BUTTON RESET|RESTABLECER
+RESULTS
+LET W|m*9.80665
+LET k|1/(pi*A*eo)
+LET v|V/3.6
+LET q|r*v^2/2
+LET CL|W/(q*S)
+LET CD|c0+k*CL^2
+LET D|q*S*CD
+LET vs|sqrt(2*W/(r*S*cm))
+LET cg|sqrt(c0/k)
+LET vg|sqrt(2*W/(r*S*cg))
+LET Em|1/(2*sqrt(c0*k))
+LET n|1/cos(al*pi/180)
+H A {V} km/h
+OUT CL|CL||4
+OUT CD|CD||4
+OUT Fineza L/D|CL/CD||4
+OUT Resistencia|D|N
+OUT Potencia útil|D*v/1000|kW
+OUT Potencia del motor|D*v/10/et|kW
+WARN ?CL>cm|Por debajo de la velocidad de pérdida.
+H Velocidades
+OUT Pérdida|vs*3.6|km/h
+OUT Mejor planeo|vg*3.6|km/h
+OUT Mínima potencia|vg*3.6/1.31607|km/h
+OUT Fineza máxima|Em||4
+OUT Planeo desde 1000 m|Em|km
+H Viraje a {al}°
+OUT Factor de carga|n|g|4
+OUT Pérdida en viraje|vs*3.6*sqrt(n)|km/h
+OUT Radio|v^2/(9.80665*max(tan(al*pi/180),0.000001))|m
+FN qq|r*(x/3.6)^2/2
+FN pq|qq*S*c0
+FN iq|k*W^2/(qq*S)
+PLOT Resistencia (N)|pq+iq;pq;iq|0.9*vs*3.6|max(1.3*V,3*vs*3.6)|V (km/h)|total;parásita;inducida
+MARK V|D|
+#END-MODULE

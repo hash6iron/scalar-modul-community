@@ -1,0 +1,35 @@
+#SCALAR-MODULE: 2
+#MODULE: Cinética y Arrhenius
+#CATEGORY: Química
+IMAGE img/arrh.bmp
+TEXT Energía de activación a partir de dos constantes de velocidad y evolución de una reacción de orden 1 o 2.
+H Datos
+FIELD ta|Temperatura 1|°C|25|-270|3000
+FIELD ka|Constante k1|1/s|1m|1f|1T
+FIELD tb|Temperatura 2|°C|35|-270|3000
+FIELD kb|Constante k2|1/s|2.1m|1f|1T
+FIELD tc|Temperatura de trabajo|°C|50|-270|3000
+FIELD c0|Concentración inicial|mol/l|1|1u|1000
+CHOICE od|Orden|1|Primero=1|Segundo=2
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK abs(ta-tb)>0.0001|Las dos temperaturas deben ser distintas
+LET R|8.314462618
+LET T1|ta+273.15
+LET T2|tb+273.15
+LET T3|tc+273.15
+LET Ea|R*ln(kb/ka)/(1/T1-1/T2)
+LET k|ka*exp(Ea/R*(1/T1-1/T3))
+LET th|(2-od)*ln(2)/k+(od-1)/(k*c0)
+H Resultados
+FORMULA k = A·e^(-Ea/RT)
+OUT Energía de activación|Ea/1000|kJ/mol
+OUT ln(A)|ln(ka)+Ea/(R*T1)||5
+OUT Constante a {tc} °C|k|
+OUT Semivida|th|s
+OUT Tiempo para el 99 %|(2-od)*ln(100)/k+(od-1)*99/(k*c0)|s
+BOX Cada 10 °C desde {tc} °C la velocidad se multiplica por {exp(Ea/R*(1/T3-1/(T3+10))):3}.
+PLOT Concentración (mol/l)|(2-od)*c0*exp(-k*x)+(od-1)*c0/(1+k*c0*x)|0|5*th|t (s)
+MARK th|c0/2|semivida
+TABLE Constante según temperatura|T (°C)|ta|tc|6|k=ka*exp(Ea/R*(1/T1-1/(x+273.15)))
+#END-MODULE

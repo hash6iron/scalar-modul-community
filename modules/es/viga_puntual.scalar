@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: Viga con carga puntual
+#CATEGORY: Mecánica
+IMAGE img/viga.bmp
+TEXT Viga biapoyada de sección rectangular con una carga puntual P a distancia a del apoyo A.
+H Datos
+FIELD P|Carga P|kN|20|0|10000
+FIELD L|Luz L|m|6|0.1|100
+FIELD a|Distancia a|m|2|0|100
+FIELD bs|Ancho de la sección b|mm|200|1|5000
+FIELD hs|Canto de la sección h|mm|400|1|5000
+CHOICE Em|Material|1|Acero=210|Hormigón=30|Aluminio=70|Madera=11
+CHOICE fl|Flecha límite|2|L/200=200|L/300=300|L/400=400|L/500=500
+BUTTON CALC|CALCULAR
+RESULTS
+CHECK a<=L|La carga debe estar dentro de la viga
+LET b|L-a
+LET RA|P*b/L
+LET RB|P*a/L
+LET MM|P*a*b/L
+LET In|bs*hs^3/12
+LET EI|Em*In/1000000
+H Reacciones y esfuerzos
+OUT Reacción RA|RA|kN
+OUT Reacción RB|RB|kN
+OUT Momento máximo|MM|kN·m
+PLOT Esfuerzo cortante V (kN)|RA-P*u(x-a)|0|L|x (m)
+PLOT Momento flector M (kN·m)|RA*x-P*(x-a)*u(x-a)|0|L|x (m)
+MARK a|MM|Mmáx
+H Tensión en la sección
+IMAGE img/seccion.bmp
+FORMULA σmáx = M·(h/2)/I = 6M/(b·h²)
+OUT Momento de inercia I|In|mm⁴
+OUT Tensión máxima σ|MM*1000000*(hs/2)/In|MPa
+H Flecha
+LET m|min(a,b)
+LET d|P*m*(L^2-m^2)^1.5/(9*sqrt(3)*EI*L)
+LET dl|L*1000/fl
+OUT Flecha máxima|d*1000|mm
+OUT Flecha admisible|dl|mm
+OK ?d*1000<=dl|Cumple la limitación de flecha ({d*100000/dl:3} % del límite).
+WARN ?d*1000>dl|No cumple la limitación de flecha ({d*100000/dl:3} % del límite): aumenta el canto.
+#END-MODULE

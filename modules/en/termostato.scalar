@@ -1,0 +1,43 @@
+#SCALAR-MODULE: 2
+#MODULE: On-off control (thermostat)
+#CATEGORY: Control
+IMAGE img/termostato.bmp
+TEXT Heater with thermostat and hysteresis: period, duty cycle and consumption, analytical and simulated.
+H Data
+FIELD P|Power|W|2000|0.001|10M
+FIELD R|Thermal resistance|K/W|0.02|0.000001|1000
+FIELD C|Thermal capacity|kJ/K|500|0.001|1M
+FIELD Te|Outdoor temperature|°C|5|-100|1000
+FIELD Tr|Setpoint|°C|21|-100|2000
+FIELD hi|Total hysteresis|°C|1|0.001|100
+FIELD T0|Initial temperature|°C|15|-100|2000
+BUTTON CALC|CALCULATE
+BUTTON RESET|RESET
+RESULTS
+LET Tf|Te+P*R
+LET Ta|Tr+hi/2
+LET Tb|Tr-hi/2
+CHECK Tf>Ta|The power cannot reach the setpoint
+CHECK Tb>Te|The setpoint must be above the outdoor temperature
+LET ta|R*C*1000
+LET t1|ta*ln((Tf-Tb)/(Tf-Ta))
+LET t2|ta*ln((Ta-Te)/(Tb-Te))
+LET dc|t1/(t1+t2)
+H Cycle
+OUT Maximum possible temperature|Tf|°C
+OUT Time constant|ta/3600|h
+OUT On time|t1/60|min
+OUT Off time|t2/60|min
+OUT Duty cycle|100*dc|%|4
+OUT Starts per hour|3600/(t1+t2)||4
+OUT Average power|P*dc|W
+OUT Daily consumption|P*dc*0.024|kWh
+WARN ?t1+t2<360|More than 10 starts per hour: increase the hysteresis.
+LET Tt|min(6*(t1+t2)+2*ta*u(Tb-T0)*0.5,8*ta)
+LET dt|max(min(t1,t2)/25,Tt/1800)
+LET T|T0
+LET on|1
+STEP on|max(u(Tb-T),on*u(Ta-T))
+STEP T|T+dt/ta*(Te+on*P*R-T)
+SIM Temperature (°C)|T;Ta;Tb|dt/60|Tt/dt|t (min)|T;max.;min.
+#END-MODULE
