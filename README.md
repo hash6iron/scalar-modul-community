@@ -66,12 +66,12 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 ---
 
 <p align="center">
-  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=scalarcalc%40gmail.com&currency_code=EUR&item_name=SCALAR">
+  <a href="https://www.paypal.me/scalarsoft">
     <img src="https://img.shields.io/badge/Donate%20%2F%20Donar-PayPal-0070ba?logo=paypal&logoColor=white&style=for-the-badge" alt="Donate with PayPal / Donar con PayPal">
   </a>
 </p>
 
 <p align="center">
-  Support SCALAR with PayPal (<i>Friends and family</i>) to <b>scalarcalc@gmail.com</b><br>
-  Apoya SCALAR con PayPal (<i>Amigos y familiares</i>) a <b>scalarcalc@gmail.com</b>
+  Support SCALAR with PayPal: choose <i>Friends and family</i> (scalarcalc@gmail.com)<br>
+  Apoya SCALAR con PayPal: elige <i>Amigos y familiares</i> (scalarcalc@gmail.com)
 </p>
